@@ -17,7 +17,7 @@ export const SETX = { show: 0, gabinete: 200, rua: 400, palacio: 600, escola: 80
 export const SET_DE = { palco: 'show', show: 'show', fas: 'show', final: 'show', cadeira: 'gabinete', segunda: 'gabinete', quem: 'gabinete', fila: 'rua', urna: 'rua', posse: 'palacio', turne: 'palacio', escola: 'escola', praca: 'praca' };
 export const EV = {
   drop: 0.0, empurra: 5.6, cai: 7.4, show: 9.0, gritos: [9.4, 13.6, 27.4, 55.2], voto: 23.4, cem: 24.0, posse: 27.1, confete: 28.0,
-  segunda: 32.4, sinal: 36.5, estatua: 41.4, flash: [42.2, 42.9, 43.5, 44.1, 44.8], aviao: 46.2, decola: 47.0, panico: 48.4, fa: 51.0, enquete: 55.3, volta: 59.6,
+  segunda: 32.4, sinal: 36.5, estatua: 41.4, flash: [42.2, 42.9, 43.5, 44.1, 44.8], aviao: 46.2, decola: 47.0, panico: 48.4, fa: 51.0, enquete: 55.3, volta: 60.9,
 };
 export const cenaAt = (t) => CENAS.find(([, a, b]) => t >= a && t < b) || CENAS[CENAS.length - 1];
 export const beat = (t) => t * BPM / 60;
@@ -52,7 +52,7 @@ export function shot(t) {
     case 'praca': { const ang = 0.6 + 1.0 * k; return { nome, cam: [[Math.sin(ang) * 8, 1.4, Math.cos(ang) * 8], [0, 3.6, 0], 56] }; }
     case 'turne': { const p = aviaoPos(t); return { nome, cam: [[0, 1.4, 12], [p[0] * 0.6, Math.max(2.6, p[1] - 0.6), -2], 56] }; }
     case 'quem': return { nome, cam: [[1.6 - 0.8 * k, 1.6, 0.4 - 0.6 * k], [0, 1.15, -3.4], 48 - 8 * k] };
-    default: { const k2 = smooth(55, 62, t); return { nome: 'final', cam: [[2.5 * Math.sin(k2 * 1.5), 2.8, 7.5 - 1.5 * k2], [0, 2.4, -3.6], 52] }; }
+    default: { const k2 = smooth(55, 62, t); return { nome: 'final', cam: [[1.2 * Math.sin(k2 * 1.5), 2.2, 6.6 - 0.6 * k2], [0, 3.0, -3.6], 60] }; }
   }
 }
 

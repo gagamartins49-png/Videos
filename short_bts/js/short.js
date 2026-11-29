@@ -21,6 +21,8 @@ export async function createShort({ cfg, envelope = null }) {
   const ctx = comp.getContext('2d');
   const scene3d = await createScene({ width: W, height: H, quality: cfg.qualidade3d || 0.8 });
   const mascot = await createInterrogador({ width: 540, height: 960, quality: 0.5, corner: 560, levels: [] });
+  const bl = document.createElement('canvas'); bl.width = W / 4; bl.height = H / 4; const blx = bl.getContext('2d');
+  function bloom(t, info) { blx.filter = 'brightness(1.25) contrast(3.2) blur(5px)'; blx.globalCompositeOperation = 'copy'; blx.drawImage(comp, 0, 0, bl.width, bl.height); ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = info.set === 'show' || info.set === 'praca' ? 0.38 : 0.16; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(bl, 0, 0, W, H); ctx.restore(); }
   const grains = Array.from({ length: 4 }, (_, k) => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), im = g.createImageData(256, 256); for (let i = 0; i < 256 * 256; i++) { const v = (hash(i * 0.731 + k * 91.7) * 255) | 0; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; } g.putImageData(im, 0, 0); return c; });
 
   const talkAt = (t) => {
@@ -91,15 +93,16 @@ export async function createShort({ cfg, envelope = null }) {
     aviso('LEI Nº 3', 'LIGHTSTICK VIRA MONUMENTO', 41.4, 45.3, t, '#c8a8ff');
     carimbo('PRESIDENTE EM TURNÊ', L.EV.panico - 0.4, 49.9, t, '#ff3b3b');
     aviso('PRESIDENTE INTERINA', 'CARGO: FÃ NÚMERO 1', 50.6, 54.6, t, '#ff8ad8');
-    const c = smooth(L.EV.enquete, L.EV.enquete + 0.5, t) * (1 - smooth(59.2, 59.6, t));
+    const c = smooth(L.EV.enquete, L.EV.enquete + 0.5, t) * (1 - smooth(61.0, 61.5, t));
     if (c > 0) {
-      ctx.save(); ctx.globalAlpha = c; ctx.translate(W / 2, 300); const s = 1 + 0.1 * Math.exp(-(t - L.EV.enquete) * 7); ctx.scale(s, s); ctx.rotate(-0.02);
-      roundRect(-460, -140, 920, 380, 36); ctx.fillStyle = 'rgba(8,5,18,0.86)'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#c8a8ff'; ctx.stroke();
-      ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#fff'; fitFont('MELHOR GOVERNO', 400, 76, F_TITLE, 820); ctx.fillText('MELHOR GOVERNO', 0, -50); ctx.fillStyle = '#ffd23f'; fitFont('OU MAIOR CAOS?', 400, 80, F_TITLE, 820); ctx.fillText('OU MAIOR CAOS?', 0, 35);
-      const k1 = smooth(L.EV.enquete + 0.4, L.EV.enquete + 0.7, t), k2 = smooth(L.EV.enquete + 0.6, L.EV.enquete + 0.9, t);
-      coracao(-230, 125, 46 * k1 + 0.01, '#b07aff'); xis(90, 125, 70 * k2 + 0.01, '#ff3b3b');
-      ctx.font = `800 34px ${F_MONO}`; ctx.textAlign = 'left'; ctx.fillStyle = '#fff'; ctx.globalAlpha = c * k1; ctx.fillText('VOTARIA', -170, 138); ctx.globalAlpha = c * k2; ctx.fillText('NÃO', 150, 138);
-      ctx.globalAlpha = c; ctx.textAlign = 'center'; ctx.fillStyle = '#c8a8ff'; ctx.fillText('COMENTA ⤵', 0, 215); ctx.restore();
+      ctx.save(); ctx.globalAlpha = c; ctx.translate(W / 2, 290); const s = 1 + 0.1 * Math.exp(-(t - L.EV.enquete) * 7); ctx.scale(s, s); ctx.rotate(-0.02);
+      roundRect(-470, -140, 940, 390, 36); ctx.fillStyle = 'rgba(8,5,18,0.86)'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#c8a8ff'; ctx.stroke();
+      ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#fff'; fitFont('QUAL MEMBRO SERIA', 400, 76, F_TITLE, 840); ctx.fillText('QUAL MEMBRO SERIA', 0, -50); ctx.fillStyle = '#c8a8ff'; fitFont('O MELHOR PRESIDENTE?', 400, 80, F_TITLE, 860); ctx.fillText('O MELHOR PRESIDENTE?', 0, 35);
+      const k1 = smooth(L.EV.enquete + 1.5, L.EV.enquete + 1.8, t), k2 = smooth(L.EV.enquete + 1.7, L.EV.enquete + 2.0, t);
+      ctx.font = `800 30px ${F_MONO}`; ctx.fillStyle = '#ffd23f'; ctx.globalAlpha = c * k1; ctx.fillText('E VOCÊ, VOTARIA?', 0, 95);
+      coracao(-200, 150, 32 * k1 + 0.01, '#b07aff'); xis(70, 150, 48 * k2 + 0.01, '#ff3b3b');
+      ctx.font = `800 30px ${F_MONO}`; ctx.textAlign = 'left'; ctx.fillStyle = '#fff'; ctx.globalAlpha = c * k1; ctx.fillText('SIM', -160, 161); ctx.globalAlpha = c * k2; ctx.fillText('NÃO', 112, 161);
+      ctx.globalAlpha = c; ctx.textAlign = 'center'; ctx.fillStyle = '#c8a8ff'; ctx.font = `800 32px ${F_MONO}`; ctx.fillText('COMENTA O NÚMERO ⤵', 0, 222); ctx.restore();
     }
   }
   function drawMascot(t) {
@@ -153,6 +156,7 @@ export async function createShort({ cfg, envelope = null }) {
     const { canvas, info } = scene3d.renderFrame(t);
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
     ctx.drawImage(canvas, 0, 0, W, H);
+    bloom(t, info);
     grade(t, info);
     drawTitle(t);
     relogio(t);

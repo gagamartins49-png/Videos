@@ -33,7 +33,7 @@ await page.goto(`http://127.0.0.1:${server.address().port}/short_bts/index.html?
 await page.waitForFunction(() => window.APP && window.APP.ready === true, null, { timeout: 300000 });
 console.log(`Quadros ${f0}..${f1 - 1} (${f1 - f0}) -> ${OUT}  [envelope da voz: ${(await page.evaluate(() => window.APP.hasEnvelope)) ? 'sim' : 'NÃO'}]`);
 const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
-  '-c:v', 'libx264', '-preset', 'medium', '-crf', args.crf || '18', '-pix_fmt', 'yuv420p', '-r', String(FPS), '-g', String(FPS * 2), OUT], { stdio: ['pipe', 'inherit', 'inherit'] });
+  '-c:v', 'libx264', '-preset', 'medium', '-crf', args.crf || '15', '-pix_fmt', 'yuv420p', '-r', String(FPS), '-g', String(FPS * 2), OUT], { stdio: ['pipe', 'inherit', 'inherit'] });
 const done = new Promise((res, rej) => ff.on('close', (c) => (c === 0 ? res() : rej(new Error('ffmpeg saiu com código ' + c)))));
 const write = (buf) => new Promise((res) => (ff.stdin.write(buf) ? res() : ff.stdin.once('drain', res)));
 const t0 = Date.now();

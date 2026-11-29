@@ -33,6 +33,8 @@ on:
       - '.github/workflows/render-short-brasil.yml'
       - 'short_naruto/**'
       - '.github/workflows/render-short-naruto.yml'
+      - 'short_bts/**'
+      - '.github/workflows/render-short-bts.yml'
       - '.github/workflows/render-short-shopping.yml'
       - '.github/workflows/render-short-tempo.yml'
       - 'shorts_gta2d/**'

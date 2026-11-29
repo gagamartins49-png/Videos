@@ -1,0 +1,12 @@
+{
+  "name": "projeto-e-se-short-bts",
+  "private": true,
+  "type": "module",
+  "description": "Renderiza o Short 9:16 'E se o BTS virasse presidente do Brasil?' (low poly) (Playwright + FFmpeg via pipe).",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}

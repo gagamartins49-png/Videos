@@ -2,7 +2,7 @@ name: Renderizar Short — e se as ARMYs fundassem um país? (low poly, 9:16, 62
 
 # Projeto E se? • Experimento #026 • protagonista: O Interrogador.
 # Quadros JPEG vão direto (stdin/pipe) para o FFmpeg — nada é salvo em disco.
-# O vídeo é dividido em partes paralelas e unido no final em short_army_gta6.mp4.
+# O vídeo é dividido em partes paralelas e unido no final em short_army_pais.mp4.
 
 on:
   workflow_dispatch:
@@ -10,10 +10,10 @@ on:
     branches: [main]
     paths:
       - 'short_army/**'
-      - '.github/workflows/render-short-army-gta.yml'
+      - '.github/workflows/render-short-army.yml'
 
 concurrency:
-  group: render-short-army-gta-${{ github.ref }}
+  group: render-short-army-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -118,7 +118,7 @@ jobs:
           retention-days: 2
 
   montar:
-    name: Montar short_army_gta6.mp4
+    name: Montar short_army_pais.mp4
     needs: [audio, render]
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -151,7 +151,7 @@ jobs:
           ls build/partes/parte_*.mp4 | sort -V | sed "s#^#file '$PWD/#; s#\$#'#" > build/lista.txt
           cat build/lista.txt
           ffmpeg -y -v error -f concat -safe 0 -i build/lista.txt -c copy build/video_mudo.mp4
-          for pair in "audio_short.wav:short_army_gta6.mp4" "audio_short_sem_narracao.wav:short_army_gta6_sem_narracao.mp4"; do
+          for pair in "audio_short.wav:short_army_pais.mp4" "audio_short_sem_narracao.wav:short_army_pais_sem_narracao.mp4"; do
             a="${pair%%:*}"; o="${pair##*:}"
             ffmpeg -y -v error -i build/video_mudo.mp4 -i "build/audio/$a" -map 0:v:0 -map 1:a:0 -c:v copy \
               -c:a aac -b:a 192k -ar 44100 -t 62 -movflags +faststart "$o"
@@ -160,10 +160,10 @@ jobs:
       - name: Salvar MP4 como Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: short_army_gta6
+          name: short_army_pais
           path: |
-            short_army_gta6.mp4
-            short_army_gta6_sem_narracao.mp4
+            short_army_pais.mp4
+            short_army_pais_sem_narracao.mp4
           compression-level: 0
           retention-days: 30
       - name: Publicar na Release "short-army" (download direto no celular)
@@ -171,7 +171,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete short-army --yes --cleanup-tag -R "$GITHUB_REPOSITORY" || true
-          gh release create short-army short_army_gta6.mp4 short_army_gta6_sem_narracao.mp4 -R "$GITHUB_REPOSITORY" \
+          gh release create short-army short_army_pais.mp4 short_army_pais_sem_narracao.mp4 -R "$GITHUB_REPOSITORY" \
             --target "${GITHUB_SHA}" \
             --title "Projeto E se? #026 — E se as ARMYs fundassem um país? (Short 9:16, low poly)" \
-            --notes "Renderizado automaticamente a partir do commit ${GITHUB_SHA}. short_army_gta6.mp4 = com narração; short_army_gta6_sem_narracao.mp4 = só música e efeitos. Bonecos genéricos, sem logos oficiais; música própria. Número de fãs: comunidade oficial no app de fãs (+30 mi, 2025)."
+            --notes "Renderizado automaticamente a partir do commit ${GITHUB_SHA}. short_army_pais.mp4 = com narração; short_army_pais_sem_narracao.mp4 = só música e efeitos. Bonecos genéricos, sem logos oficiais; música própria. Número de fãs: comunidade oficial no app de fãs (+30 mi, 2025)."

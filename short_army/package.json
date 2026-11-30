@@ -1,0 +1,12 @@
+{
+  "name": "projeto-e-se-short-army",
+  "private": true,
+  "type": "module",
+  "description": "Renderiza o Short 9:16 'E se as ARMYs fundassem um país?' (low poly) (Playwright + FFmpeg via pipe).",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}

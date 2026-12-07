@@ -39,6 +39,7 @@ on:
       - '.github/workflows/render-short-bts-gta.yml'
       - 'short_army/**'
       - '.github/workflows/render-short-army.yml'
+      - 'trombone/**'
       - '.github/workflows/render-short-shopping.yml'
       - '.github/workflows/render-short-tempo.yml'
       - 'shorts_gta2d/**'

@@ -4,7 +4,7 @@ Editor dos vídeos de Trombone Champ (TikTok, 9:16, em inglês).
 
 Foco na gameplay ruim: narração curta e "confiante demais" (voz edge-tts, opcional) contrastando
 com os erros, legendas de meme curtas, zoom e tremor nos erros,
-efeitos sonoros gerados por código (nenhum áudio de meme protegido), contador de erros,
+efeitos sonoros gerados por código (nenhum áudio de meme protegido), contador de erros opcional,
 gancho no início e chamada no final. Fundo = a própria gameplay desfocada (não é tela dividida).
 
 Uso: python trombone/editar.py trombone/videos/idol_p1.json <gravacao.mp4> <saida.mp4>
@@ -209,7 +209,7 @@ def main():
     trem = "+".join(f"between(t,{a},{a + 0.45})*22*sin(t*95)*exp(-(t-{a})*7)" for a in cfg["tremor"]) or "0"
 
     # contador de erros (drawtext com soma de degraus)
-    conta = "+".join(f"gte(t,{e})" for e in cfg["erros"])
+    conta = "+".join(f"gte(t,{e})" for e in cfg.get("erros", [])) or "0"
     f_esc = F_TEXTO.replace(":", "\\:")
 
     entradas += ["-ss", str(t0), "-t", str(dur), "-i", src]
@@ -225,8 +225,11 @@ def main():
         g.append(f"[{i}:v]format=rgba,fade=in:st={a}:d=0.12:alpha=1,fade=out:st={max(a, b - 0.15)}:d=0.15:alpha=1[i{i}]")
         g.append(f"[{cur}][i{i}]overlay=x=0:y='{y}+18*exp(-(t-{a})*14)*gte(t,{a})':enable='between(t,{a},{b})'[v{i}]")
         cur = f"v{i}"
-    g.append(f"[{cur}]drawtext=fontfile='{f_esc}':text='fails\\: %{{eif\\:{conta}\\:d}}':x=w-tw-48:y={GY - 74}:fontsize=42:"
-             f"fontcolor=0xff5a5a:borderw=6:bordercolor=black:enable='gte(t,2.9)*lt(t,{cfg['cta_inicio']})'[vout]")
+    if cfg.get("contador"):   # contador de erros (desligado por padrão)
+        g.append(f"[{cur}]drawtext=fontfile='{f_esc}':text='fails\\: %{{eif\\:{conta}\\:d}}':x=w-tw-48:y={GY - 74}:fontsize=42:"
+                 f"fontcolor=0xff5a5a:borderw=6:bordercolor=black:enable='gte(t,2.9)*lt(t,{cfg['cta_inicio']})'[vout]")
+    else:
+        g.append(f"[{cur}]null[vout]")
 
     # áudio: jogo + efeitos
     n = int(dur * SR)

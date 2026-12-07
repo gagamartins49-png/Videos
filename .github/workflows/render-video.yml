@@ -40,6 +40,7 @@ on:
       - 'short_army/**'
       - '.github/workflows/render-short-army.yml'
       - 'trombone/**'
+      - '.github/workflows/render-trombone.yml'
       - '.github/workflows/render-short-shopping.yml'
       - '.github/workflows/render-short-tempo.yml'
       - 'shorts_gta2d/**'

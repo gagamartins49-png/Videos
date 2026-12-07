@@ -1,0 +1,73 @@
+name: Editar vídeos de Trombone Champ (TikTok, inglês)
+
+# Baixa a gravação original da Release "trombone", edita (narração confiante + legendas de meme,
+# zoom, contador de erros, efeitos) com trombone/editar.py e publica em "trombone-editados".
+# Quais vídeos editar: trombone/fila.json (nomes dos arquivos em trombone/videos/, sem .json).
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'trombone/**'
+      - '.github/workflows/render-trombone.yml'
+
+concurrency:
+  group: render-trombone-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  lista:
+    runs-on: ubuntu-latest
+    outputs:
+      videos: ${{ steps.f.outputs.videos }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: f
+        run: echo "videos=$(jq -c . trombone/fila.json)" >> "$GITHUB_OUTPUT"
+
+  editar:
+    needs: lista
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        video: ${{ fromJSON(needs.lista.outputs.videos) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Instalar FFmpeg
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg || {
+            curl -fsSL --retry 5 -o /tmp/ffmpeg.tar.xz https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz
+            mkdir -p /tmp/ff && tar -xJf /tmp/ffmpeg.tar.xz -C /tmp/ff --strip-components=1 && sudo cp /tmp/ff/bin/ff* /usr/local/bin/; }
+          ffmpeg -version | head -1
+      - name: Dependências Python
+        run: pip install numpy scipy pillow edge-tts
+      - name: Baixar gravação original
+        run: |
+          FONTE=$(jq -r .fonte "trombone/videos/${{ matrix.video }}.json")
+          mkdir -p trombone/build/src
+          gh release download trombone -R "$GITHUB_REPOSITORY" -p "$FONTE" -D trombone/build/src --clobber
+          ls -la trombone/build/src
+      - name: Editar (narração + legendas + zoom + efeitos)
+        run: |
+          CFG="trombone/videos/${{ matrix.video }}.json"
+          FONTE=$(jq -r .fonte "$CFG"); SAIDA=$(jq -r .saida "$CFG")
+          python trombone/editar.py "$CFG" "trombone/build/src/$FONTE" "trombone/build/$SAIDA"
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,nb_frames -of compact "trombone/build/$SAIDA"
+      - name: Publicar na Release "trombone-editados"
+        run: |
+          SAIDA=$(jq -r .saida "trombone/videos/${{ matrix.video }}.json")
+          gh release view trombone-editados -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create trombone-editados -R "$GITHUB_REPOSITORY" --title "Trombone Champ — vídeos editados (TikTok)" \
+              --notes "Vídeos editados automaticamente a partir das gravações da Release 'trombone'."
+          gh release upload trombone-editados "trombone/build/$SAIDA" -R "$GITHUB_REPOSITORY" --clobber

@@ -2,7 +2,8 @@
 """
 Editor dos vídeos de Trombone Champ (TikTok, 9:16, em inglês).
 
-Foco na gameplay ruim: sem narração, só legendas de meme curtas, zoom e tremor nos erros,
+Foco na gameplay ruim: narração curta e "confiante demais" (voz edge-tts, opcional) contrastando
+com os erros, legendas de meme curtas, zoom e tremor nos erros,
 efeitos sonoros gerados por código (nenhum áudio de meme protegido), contador de erros,
 gancho no início e chamada no final. Fundo = a própria gameplay desfocada (não é tela dividida).
 
@@ -47,6 +48,53 @@ def _partes(s):
         else: out.append((buf, emo)); buf = ch
         emo = e; i += 1
     if buf: out.append((buf, emo))
+    return out
+
+
+def caixa_png(txt, tam=52, larg_max=880):
+    """Legenda da narração: caixa branca arredondada com texto preto (estilo 'texto' do TikTok)."""
+    fnt = ImageFont.truetype(F_TEXTO, tam)
+    pal, linhas, atual = txt.split(" "), [], ""
+    for p in pal:
+        t = (atual + " " + p).strip()
+        if fnt.getlength(t) > larg_max and atual: linhas.append(atual); atual = p
+        else: atual = t
+    linhas.append(atual)
+    lh = int(tam * 1.25); pad = 22
+    img = Image.new("RGBA", (W, lh * len(linhas) + 2 * pad + 20), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    for k, l in enumerate(linhas):
+        w = fnt.getlength(l); x = (W - w) / 2; y = 10 + pad // 2 + k * lh
+        d.rounded_rectangle((x - pad, y - 8, x + w + pad, y + lh - 2), radius=18, fill=(255, 255, 255, 245))
+        d.text((x, y), l, font=fnt, fill=(15, 15, 20))
+    return img
+
+
+def narracao(cfg, tmp, dur):
+    """Gera cada fala com edge-tts; devolve [(ini, fim, texto, wav)] e registra os tempos (checagem de sobreposição)."""
+    falas = cfg.get("narracao") or []
+    if not falas: return []
+    import asyncio
+    import edge_tts
+    out, prox_livre = [], 0.0
+    for k, (t, txt) in enumerate(falas):
+        mp3, wav = tmp / f"voz{k}.mp3", tmp / f"voz{k}.wav"
+        for tent in range(4):
+            try:
+                asyncio.run(edge_tts.Communicate(txt, cfg.get("voz", "en-US-BrianNeural"), rate=cfg.get("velocidade", "+0%")).save(str(mp3))); break
+            except Exception as e:  # rede instável: tenta de novo
+                print("tts falhou, tentando de novo:", e, flush=True)
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(mp3), "-ar", str(SR), "-ac", "1", str(wav)], check=True)
+        sr, x = wavfile.read(wav); d = len(x) / sr
+        ini = max(t, prox_livre)
+        if ini > t: print(f"  AVISO: fala {k} empurrada de {t:.2f}s para {ini:.2f}s (sobreposição)", flush=True)
+        fim = ini + d
+        if fim > dur: print(f"  AVISO: fala {k} passa do fim do vídeo ({fim:.2f}s > {dur:.2f}s)", flush=True)
+        print(f"  [{k:02d}] {ini:6.2f}s  dur {d:4.2f}s  -> {fim:6.2f}s  {txt}", flush=True)
+        out.append((ini, fim, txt, wav)); prox_livre = fim + 0.15
+    for a, b, txt in cfg.get("legendas", []):
+        for ini, fim, t2, _ in out:
+            if a < fim and b > ini: print(f"  AVISO: legenda '{txt}' ({a}-{b}) cruza a fala '{t2}' ({ini:.1f}-{fim:.1f})", flush=True)
     return out
 
 
@@ -131,7 +179,8 @@ def main():
     tmp = Path(tempfile.mkdtemp(prefix="tromb_"))
     entradas, filtros = [], []
 
-    # imagens (gancho, cabeçalho, legendas, chamada final)
+    falas = narracao(cfg, tmp, dur)
+    # imagens (gancho, cabeçalho, legendas, falas, chamada final)
     imgs = []   # (arquivo, y, ini, fim)
     def add_img(png, y, a, b):
         p = tmp / f"img{len(imgs)}.png"; png.save(p); imgs.append((p, y, a, b))
@@ -139,6 +188,9 @@ def main():
     add_img(texto_png([cfg["cabecalho"]], 40, contorno=7), GY - 78, 2.9, cfg["cta_inicio"])
     for a, b, txt in cfg["legendas"]:
         add_img(texto_png([txt], 70, contorno=10, larg_max=860), GY + GH + 40, a, b)
+    for ini, fim, txt, _ in falas:
+        if ini < 2.9: continue   # a fala do gancho já está no título
+        add_img(caixa_png(txt), GY + GH + 40, ini, min(dur, fim + 0.25))
     add_img(texto_png([cfg["cta"][0]], 80, F_TITULO, contorno=12, destaque=(255, 214, 64)), 250, cfg["cta_inicio"], dur)
     add_img(texto_png([cfg["cta"][1]], 46, contorno=8), 400, cfg["cta_inicio"] + 0.4, dur)
 
@@ -182,11 +234,16 @@ def main():
     for (a, tipo) in cfg["sfx"]:
         s = sfx(tipo); i0 = int(a * SR); m = min(len(s), n - i0)
         if m > 0: fx[i0:i0 + m] += s[:m]
+    for ini, fim, txt, wav in falas:
+        sr, x = wavfile.read(wav); x = x.astype(np.float32) / 32768 * 1.25
+        i0 = int(ini * SR); m = min(len(x), n - i0)
+        if m > 0: fx[i0:i0 + m] += x[:m]
     wavfile.write(tmp / "fx.wav", SR, (np.clip(fx, -1, 1) * 32767).astype(np.int16))
     entradas += ["-i", str(tmp / "fx.wav")]
     ia = len(imgs) + 1
     duck = "+".join(f"between(t,{a},{a + 0.6})" for a, _ in cfg["sfx"]) or "0"
-    g.append(f"[0:a]aresample={SR},volume='1-0.35*min(1,{duck})':eval=frame[ga]")
+    duckv = "+".join(f"between(t,{ini - 0.1},{fim + 0.1})" for ini, fim, *_ in falas) or "0"
+    g.append(f"[0:a]aresample={SR},volume='(1-0.35*min(1,{duck}))*(1-0.55*min(1,{duckv}))':eval=frame[ga]")
     g.append(f"[{ia}:a]aresample={SR},volume=1.1[fa]")
     g.append("[ga][fa]amix=inputs=2:normalize=0,alimiter=limit=0.95[aout]")
 

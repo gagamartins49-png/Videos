@@ -1,0 +1,256 @@
+{
+  "titulo": "E se os fandoms de K-pop fizessem uma Copa do Mundo?",
+  "projeto": "PROJETO E SE?",
+  "experimento": "027",
+  "arquivo": "short_copa_kpop",
+  "largura": 1080,
+  "altura": 1920,
+  "fps": 30,
+  "duracao": 62,
+  "qualidade3d": 1.0,
+  "voz": "pt-BR-AntonioNeural",
+  "velocidade": "+2%",
+  "tom": "+0Hz",
+  "narracao_natural": true,
+  "frases": [
+    {
+      "inicio": 0.0,
+      "fim": 3.8,
+      "texto": "E se os fandoms de K-pop fizessem uma Copa do Mundo?"
+    },
+    {
+      "inicio": 4.2,
+      "fim": 8.6,
+      "texto": "Cada fandom vira uma seleção. E a camisa é da cor do lightstick."
+    },
+    {
+      "inicio": 9.0,
+      "fim": 13.2,
+      "texto": "A torcida não canta o hino... canta o fan chant inteiro, sem errar.",
+      "legenda": "A torcida não canta o hino... canta o fanchant inteiro, sem errar."
+    },
+    {
+      "inicio": 13.6,
+      "fim": 17.6,
+      "texto": "E a grande final? Ármi contra Blink.",
+      "legenda": "E a grande final? ARMY contra BLINK."
+    },
+    {
+      "inicio": 18.0,
+      "fim": 22.3,
+      "texto": "Os jogadores driblam... em coreografia sincronizada."
+    },
+    {
+      "inicio": 22.7,
+      "fim": 26.9,
+      "texto": "Gol! E a comemoração foi ensaiada por três meses."
+    },
+    {
+      "inicio": 27.3,
+      "fim": 31.5,
+      "texto": "O VAR não confere impedimento. Confere se a dança tava sincronizada."
+    },
+    {
+      "inicio": 31.9,
+      "fim": 36.1,
+      "texto": "Cartão amarelo pra quem errou o passo."
+    },
+    {
+      "inicio": 36.5,
+      "fim": 40.7,
+      "texto": "No intervalo tem show... e ninguém quer voltar pro segundo tempo."
+    },
+    {
+      "inicio": 41.1,
+      "fim": 45.3,
+      "texto": "E o placar ainda ganha pontos por votação online."
+    },
+    {
+      "inicio": 45.7,
+      "fim": 49.9,
+      "texto": "Empate. Pênalti decisivo... e a bola para em cima da linha."
+    },
+    {
+      "inicio": 50.3,
+      "fim": 54.6,
+      "texto": "Até hoje ninguém sabe quem ficou com a taça."
+    },
+    {
+      "inicio": 55.0,
+      "fim": 60.6,
+      "texto": "Qual fandom ganharia essa Copa? Comenta!"
+    },
+    {
+      "inicio": 60.7,
+      "fim": 62.0,
+      "texto": "E se fosse de verdade?",
+      "ancorarFim": true
+    }
+  ],
+  "humor": [
+    [
+      0,
+      1.4
+    ],
+    [
+      4.2,
+      0.8
+    ],
+    [
+      9,
+      1.4
+    ],
+    [
+      13.6,
+      1.6
+    ],
+    [
+      18,
+      1.0
+    ],
+    [
+      22.7,
+      2.0
+    ],
+    [
+      27.3,
+      1.2
+    ],
+    [
+      31.9,
+      0.8
+    ],
+    [
+      36.5,
+      1.6
+    ],
+    [
+      41.1,
+      1.0
+    ],
+    [
+      45.7,
+      0.6
+    ],
+    [
+      48.6,
+      1.8
+    ],
+    [
+      50.3,
+      1.0
+    ],
+    [
+      55,
+      0.8
+    ],
+    [
+      62,
+      1.4
+    ]
+  ],
+  "panico": [
+    [
+      0,
+      0
+    ],
+    [
+      45.7,
+      0
+    ],
+    [
+      46.5,
+      0.7
+    ],
+    [
+      48.6,
+      0.9
+    ],
+    [
+      49.6,
+      0.3
+    ],
+    [
+      50.2,
+      0
+    ],
+    [
+      62,
+      0
+    ]
+  ],
+  "balanca": [
+    [
+      0,
+      0
+    ],
+    [
+      9,
+      0
+    ],
+    [
+      9.4,
+      0.6
+    ],
+    [
+      13,
+      0.6
+    ],
+    [
+      13.4,
+      0
+    ],
+    [
+      36.5,
+      0
+    ],
+    [
+      36.9,
+      0.7
+    ],
+    [
+      40.6,
+      0.7
+    ],
+    [
+      41,
+      0
+    ],
+    [
+      62,
+      0
+    ]
+  ],
+  "abaixa": [
+    [
+      0,
+      0
+    ],
+    [
+      47.0,
+      0
+    ],
+    [
+      47.4,
+      0.8
+    ],
+    [
+      48.6,
+      0.8
+    ],
+    [
+      49.0,
+      0
+    ],
+    [
+      62,
+      0
+    ]
+  ],
+  "sustos": [
+    0.3,
+    24.9,
+    33.0,
+    48.6
+  ]
+}

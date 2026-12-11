@@ -1,0 +1,12 @@
+{
+  "name": "projeto-e-se-short-copa",
+  "private": true,
+  "type": "module",
+  "description": "Renderiza o Short 9:16 'E se os fandoms de K-pop fizessem uma Copa do Mundo?' (low poly) (Playwright + FFmpeg via pipe).",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}

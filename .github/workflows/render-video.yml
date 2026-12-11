@@ -41,6 +41,8 @@ on:
       - '.github/workflows/render-short-army.yml'
       - 'trombone/**'
       - '.github/workflows/render-trombone.yml'
+      - 'short_copa/**'
+      - '.github/workflows/render-short-copa.yml'
       - '.github/workflows/render-short-shopping.yml'
       - '.github/workflows/render-short-tempo.yml'
       - 'shorts_gta2d/**'

@@ -24,18 +24,18 @@ export const KX = -2.3, BX = 2.3;
 
 export function shot(t) {
   const [nome, a, b] = cenaAt(t), k = smooth(a, b, t);
-  const time = (x, d = 5.0, fov = 46) => [[x + 0.6 * (x > 0 ? -1 : 1), 1.9, d], [x, 1.95, 0], fov];
+  const time = (x, d = 5.6, fov = 44) => [[x + 0.6 * (x > 0 ? -1 : 1), 2.1, d], [x, 2.25, 0], fov];
   switch (nome) {
     case 'gancho': return { nome, cam: [[0.6 * Math.sin(k * 2), 5.0 - 1.6 * k, 16 - 4 * k], [0, 2.3, -2], 50] };
-    case 'apresenta': return { nome, cam: t < 6.6 ? time(KX, 5.2 - 0.4 * k) : time(BX, 5.2 - 0.4 * k) };
+    case 'apresenta': return { nome, cam: t < 6.6 ? time(KX, 5.8 - 0.4 * k) : time(BX, 5.8 - 0.4 * k) };
     case 'grito': return { nome, cam: [[0, 2.8, 12.5 - 1.0 * k], [0, 2.5, -1], 52] };
-    case 'silencio': return { nome, cam: t < 15.6 ? time(BX, 4.8, 44) : time(KX, 4.8, 44) };
+    case 'silencio': return { nome, cam: t < 15.6 ? time(BX, 5.5) : time(KX, 5.5) };
     case 'coreo': { const ang = -0.45 + 0.9 * k; return { nome, cam: [[Math.sin(ang) * 12, 3.0, 2 + Math.cos(ang) * 10], [0, 1.9, 0.6], 52] }; }
-    case 'choro': return { nome, cam: time(BX, 4.6 - 0.4 * k, 42) };
+    case 'choro': return { nome, cam: time(BX, 5.4 - 0.4 * k) };
     case 'luz': return { nome, cam: [[0, 2.8 + 0.6 * k, 12 - 1 * k], [0, 2.2, 0], 52] };
-    case 'fila': return { nome, cam: [[3.4, 1.7, 7.0 - 1 * k], [0.4, 1.0, 1.4], 48] };
-    case 'placar': return { nome, cam: [[0, 4.5 - 1 * k, 11 - 3 * k], [0, 5.0, -9], 50] };
-    case 'desempate': return { nome, cam: [[0.5, 1.9, 5.4 - 0.5 * k], [0, 2.0, 1.6], 42] };
+    case 'fila': return { nome, cam: [[-4.4 + 0.4 * k, 2.1, 10.4 - 0.6 * k], [-0.5, 1.25, 4.3], 53] };
+    case 'placar': return { nome, cam: [[0, 3.4 - 0.6 * k, 11 - 3 * k], [0, 3.0, -3.4], 50] };
+    case 'desempate': return { nome, cam: [[0.5, 2.05, 6.3 - 0.5 * k], [0, 2.15, 1.6], 42] };
     case 'troca': { const ang = 0.4 - 0.8 * k; return { nome, cam: [[Math.sin(ang) * 10, 2.3, 1 + Math.cos(ang) * 9], [0, 2.0, 0], 52] }; }
     case 'festa': { const ang = -0.8 + 1.6 * k; return { nome, cam: [[Math.sin(ang) * 8, 3.2, 2 + Math.cos(ang) * 7], [0, 1.6, 0.5], 54] }; }
     default: { const k2 = smooth(55, 62, t); return { nome: 'final', cam: [[1.2 * Math.sin(k2 * 1.5), 4.0, 13 - 2 * k2], [0, 2.6, -3], 52] }; }

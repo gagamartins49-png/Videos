@@ -22,7 +22,7 @@ export async function createShort({ cfg, envelope = null }) {
   const scene3d = await createScene({ width: W, height: H, quality: cfg.qualidade3d || 0.8 });
   const mascot = await createInterrogador({ width: 540, height: 960, quality: 0.5, corner: 560, levels: [] });
   const bl = document.createElement('canvas'); bl.width = W / 4; bl.height = H / 4; const blx = bl.getContext('2d');
-  function bloom(t, info) { blx.filter = 'brightness(1.25) contrast(3.2) blur(5px)'; blx.globalCompositeOperation = 'copy'; blx.drawImage(comp, 0, 0, bl.width, bl.height); ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = info.noite ? 0.4 : 0.2; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(bl, 0, 0, W, H); ctx.restore(); }
+  function bloom(t, info) { blx.filter = 'brightness(1.25) contrast(3.2) blur(5px)'; blx.globalCompositeOperation = 'copy'; blx.drawImage(comp, 0, 0, bl.width, bl.height); ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = info.noite ? 0.35 : 0.09; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(bl, 0, 0, W, H); ctx.restore(); }
   const grains = Array.from({ length: 4 }, (_, k) => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), im = g.createImageData(256, 256); for (let i = 0; i < 256 * 256; i++) { const v = (hash(i * 0.731 + k * 91.7) * 255) | 0; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; } g.putImageData(im, 0, 0); return c; });
 
   const talkAt = (t) => {
@@ -132,7 +132,9 @@ export async function createShort({ cfg, envelope = null }) {
   }
   function grade(t, info) {
     const vg = ctx.createRadialGradient(W / 2, H * 0.45, Math.min(W, H) * 0.3, W / 2, H * 0.5, Math.max(W, H) * 0.66);
-    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.6)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+    vg.addColorStop(0, 'rgba(70,40,60,0)'); vg.addColorStop(1, info.noite ? 'rgba(20,14,40,0.55)' : 'rgba(90,50,70,0.32)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+    // brilho dourado do pôr do sol vazando pelo canto (luz quente e suave)
+    if (!info.noite) { const lk = ctx.createRadialGradient(W * 0.05, H * 0.28, 0, W * 0.05, H * 0.28, W * 1.1); lk.addColorStop(0, 'rgba(255,190,120,0.30)'); lk.addColorStop(1, 'rgba(255,190,120,0)'); ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = lk; ctx.fillRect(0, 0, W, H); ctx.restore(); }
     const fr = Math.floor(t * FPS), g = grains[fr % 4];
     ctx.save(); ctx.globalAlpha = 0.06; ctx.globalCompositeOperation = 'overlay'; const ox = (hash(fr) * 256) | 0, oy = (hash(fr + 9) * 256) | 0; for (let y = -oy; y < H; y += 256) for (let x = -ox; x < W; x += 256) ctx.drawImage(g, x, y); ctx.restore();
     // apagão no provador (gancho) e fim do loop

@@ -1,0 +1,255 @@
+{
+  "titulo": "E se os fãs de K-pop competissem com os fãs da Billie Eilish?",
+  "projeto": "PROJETO E SE?",
+  "experimento": "030",
+  "arquivo": "short_kpop_x_billie_gincana",
+  "largura": 1080,
+  "altura": 1920,
+  "fps": 30,
+  "duracao": 62,
+  "qualidade3d": 1.5,
+  "voz": "pt-BR-AntonioNeural",
+  "velocidade": "+2%",
+  "tom": "+0Hz",
+  "narracao_natural": true,
+  "frases": [
+    {
+      "inicio": 0.0,
+      "fim": 3.8,
+      "texto": "E se os fãs de K-pop competissem com os fãs da Bíli Áilich?",
+      "legenda": "E se os fãs de K-pop competissem com os fãs da Billie Eilish?"
+    },
+    {
+      "inicio": 4.2,
+      "fim": 8.6,
+      "texto": "De um lado, lightstick e coreografia. Do outro, moletom e voz baixinha."
+    },
+    {
+      "inicio": 9.0,
+      "fim": 13.2,
+      "texto": "Prova um: quem grita mais alto. Fan chant de cento e vinte decibéis.",
+      "legenda": "Prova 1: quem grita mais alto. Fanchant de 120 decibéis."
+    },
+    {
+      "inicio": 13.6,
+      "fim": 17.6,
+      "texto": "Prova dois: silêncio total. Os fãs da Bíli quase dormem em pé.",
+      "legenda": "Prova 2: silêncio total. Os fãs da Billie quase dormem em pé."
+    },
+    {
+      "inicio": 18.0,
+      "fim": 22.3,
+      "texto": "Prova três: coreografia sincronizada. Ponto pro K-pop.",
+      "legenda": "Prova 3: coreografia sincronizada. Ponto pro K-pop."
+    },
+    {
+      "inicio": 22.7,
+      "fim": 26.9,
+      "texto": "Prova quatro: música triste. Ninguém chora igual aos fãs da Bíli.",
+      "legenda": "Prova 4: música triste. Ninguém chora igual aos fãs da Billie."
+    },
+    {
+      "inicio": 27.3,
+      "fim": 31.5,
+      "texto": "Prova cinco: apagaram as luzes... e os lightsticks iluminaram tudo.",
+      "legenda": "Prova 5: apagaram as luzes... e os lightsticks iluminaram tudo."
+    },
+    {
+      "inicio": 31.9,
+      "fim": 36.1,
+      "texto": "Prova seis: acampar na fila. Os fãs da Bíli já estavam lá.",
+      "legenda": "Prova 6: acampar na fila. Os fãs da Billie já estavam lá."
+    },
+    {
+      "inicio": 36.5,
+      "fim": 40.7,
+      "texto": "Placar final: três a três. Empate total.",
+      "legenda": "Placar final: 3 a 3. Empate total."
+    },
+    {
+      "inicio": 41.1,
+      "fim": 45.3,
+      "texto": "O desempate? Os dois fandoms trocam de lugar."
+    },
+    {
+      "inicio": 45.7,
+      "fim": 49.9,
+      "texto": "Moletom no fã de K-pop... lightstick no fã da Bíli.",
+      "legenda": "Moletom no fã de K-pop... lightstick no fã da Billie."
+    },
+    {
+      "inicio": 50.3,
+      "fim": 54.6,
+      "texto": "E no fim, todo mundo dançando junto."
+    },
+    {
+      "inicio": 55.0,
+      "fim": 60.6,
+      "texto": "Quem ganharia essa competição? Comenta!"
+    },
+    {
+      "inicio": 60.7,
+      "fim": 62.0,
+      "texto": "E se fosse de verdade?",
+      "ancorarFim": true
+    }
+  ],
+  "humor": [
+    [
+      0,
+      1.4
+    ],
+    [
+      4.2,
+      1.0
+    ],
+    [
+      9,
+      1.8
+    ],
+    [
+      13.6,
+      0.6
+    ],
+    [
+      18,
+      1.4
+    ],
+    [
+      22.7,
+      0.4
+    ],
+    [
+      27.3,
+      1.6
+    ],
+    [
+      31.9,
+      1.0
+    ],
+    [
+      36.5,
+      1.6
+    ],
+    [
+      41.1,
+      1.2
+    ],
+    [
+      45.7,
+      1.4
+    ],
+    [
+      50.3,
+      1.8
+    ],
+    [
+      55,
+      0.8
+    ],
+    [
+      62,
+      1.4
+    ]
+  ],
+  "panico": [
+    [
+      0,
+      0
+    ],
+    [
+      62,
+      0
+    ]
+  ],
+  "balanca": [
+    [
+      0,
+      0
+    ],
+    [
+      18,
+      0
+    ],
+    [
+      18.4,
+      0.7
+    ],
+    [
+      22.2,
+      0.7
+    ],
+    [
+      22.6,
+      0
+    ],
+    [
+      50.3,
+      0
+    ],
+    [
+      50.7,
+      0.7
+    ],
+    [
+      54.6,
+      0.7
+    ],
+    [
+      55,
+      0
+    ],
+    [
+      62,
+      0
+    ]
+  ],
+  "abaixa": [
+    [
+      0,
+      0
+    ],
+    [
+      13.6,
+      0
+    ],
+    [
+      14.0,
+      0.5
+    ],
+    [
+      17.4,
+      0.5
+    ],
+    [
+      17.8,
+      0
+    ],
+    [
+      22.7,
+      0
+    ],
+    [
+      23.1,
+      0.4
+    ],
+    [
+      26.8,
+      0.4
+    ],
+    [
+      27.2,
+      0
+    ],
+    [
+      62,
+      0
+    ]
+  ],
+  "sustos": [
+    0.3,
+    9.8,
+    27.4,
+    36.8
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "projeto-e-se-short-gincana",
+  "private": true,
+  "type": "module",
+  "description": "Renderiza o Short 9:16 'E se os fãs de K-pop competissem com os fãs da Billie Eilish?' (low poly) (Playwright + FFmpeg via pipe).",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}

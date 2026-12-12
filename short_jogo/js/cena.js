@@ -18,6 +18,14 @@ function canvasTex(w, h, draw, repeat) {
 }
 const ROXO = 0x7a3ad8, ROSA = 0xff5aa8;
 
+// ambiente de estúdio gerado por código (reflexos e luz de preenchimento suaves) — sem arquivos externos
+function ambiente(THREE, renderer, cores) {
+  const env = new THREE.Scene(); env.background = new THREE.Color(cores[0]);
+  const painel = (c, w, h, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m); };
+  painel(cores[1], 8, 3, 0, 7, 3); painel(cores[2], 5, 5, -7, 2, 1); painel(cores[3], 5, 5, 7, 2, -2); painel(0x101014, 30, 30, 0, -6, 0);
+  const pm = new THREE.PMREMGenerator(renderer); const tex = pm.fromScene(env, 0.04).texture; pm.dispose(); return tex;
+}
+
 export async function createScene({ width = 1080, height = 1920, quality = 1 }) {
   const W = width, H = height;
   const glCanvas = document.createElement('canvas');
@@ -25,8 +33,9 @@ export async function createScene({ width = 1080, height = 1920, quality = 1 }) 
   renderer.setPixelRatio(1); renderer.setSize(Math.round(W * quality), Math.round(H * quality), false);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.08;
+  const ENV = ambiente(THREE, renderer, [0x1a1830, 0xffffff, 0xc8b8ff, 0xd8ffe0]);
   const camera = new THREE.PerspectiveCamera(50, W / H, 0.05, 600);
-  const scene = new THREE.Scene();
+  const scene = new THREE.Scene(); scene.environment = ENV;
   const std = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.75, metalness: 0, flatShading: true, ...extra });
   const glow = (color) => new THREE.MeshBasicMaterial({ color });
   const mesh = (geo, mat, x, y, z, par = scene, sombra = true) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = sombra; m.receiveShadow = true; par.add(m); return m; };
@@ -38,7 +47,7 @@ export async function createScene({ width = 1080, height = 1920, quality = 1 }) 
   scene.background = canvasTex(16, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#04030c'); gr.addColorStop(0.55, '#140c34'); gr.addColorStop(1, '#3a1a5a'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
   scene.fog = new THREE.FogExp2(0x1a1236, 0.006);
   const hemi = new THREE.HemisphereLight(0xb8c8ff, 0x2a3a2a, 0.75); scene.add(hemi);
-  const sol = new THREE.DirectionalLight(0xfff6e8, 2.6); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); sol.shadow.bias = -0.0004; sol.shadow.normalBias = 0.03;
+  const sol = new THREE.DirectionalLight(0xfff6e8, 2.6); sol.castShadow = true; sol.shadow.mapSize.set(4096, 4096); sol.shadow.bias = -0.0004; sol.shadow.normalBias = 0.03;
   Object.assign(sol.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 140 }); scene.add(sol, sol.target);
   const fill = new THREE.DirectionalLight(0xc8d8ff, 0.9); fill.position.set(-30, 40, 30); scene.add(fill);
   const rim = new THREE.DirectionalLight(0xd8b8ff, 1.0); scene.add(rim, rim.target);
@@ -92,7 +101,7 @@ export async function createScene({ width = 1080, height = 1920, quality = 1 }) 
     const faixa = mesh(new THREE.BoxGeometry(dx ? 0.2 : larg + 30, 0.3, dx ? larg + 30 : 0.2), new THREE.MeshStandardMaterial({ color: 0xd8b8ff, emissive: 0xb08aff, emissiveIntensity: 1.5 }), dx * (d - 0.4), 0.9, dz * (d - 0.4), scene, false);
   });
   const NT = lugares.length;
-  const tCorpo = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.2, 0.25, 0.75, 7), std(0xffffff), NT), tCab = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.15, 1), std(0xffffff), NT), tLuz = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.09, 0), new THREE.MeshBasicMaterial({ color: 0xffffff }), NT);
+  const tCorpo = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.2, 0.38, 4, 12), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8 }), NT), tCab = new THREE.InstancedMesh(new THREE.SphereGeometry(0.15, 16, 12), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 }), NT), tLuz = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.09, 0), new THREE.MeshBasicMaterial({ color: 0xffffff }), NT);
   lugares.forEach(([x, y, z, li, r, i], k) => { const lado = (li === 0 || li === 2) ? (hash(k) < 0.85 ? 'roxo' : 'rosa') : (hash(k) < 0.85 ? 'rosa' : 'roxo'); lugares[k].push(lado); tCorpo.setColorAt(k, corC.set(lado === 'roxo' ? [0xb89aff, 0xff8ac8, 0xffffff, 0x7a3ad8][k % 4] : [0x26262c, 0x1a1a1e, 0x3a4a30, 0x9aff3a][k % 4])); tCab.setColorAt(k, corC.set([0xe8c09a, 0xc8946a, 0x8a5a3a, 0xf0d0b0, 0x2a1a12][k % 5])); tLuz.setColorAt(k, corC.set(lado === 'roxo' ? (k % 2 ? 0xc8a8ff : 0xff9ad8) : 0xeaffd8)); });
   scene.add(tCorpo, tCab, tLuz);
   function atualizaTorcida(t, pulo, modo) {

@@ -16,6 +16,14 @@ function canvasTex(w, h, draw) {
 }
 const PELES = [0xe8c09a, 0xc8946a, 0x8a5a3a, 0xf0d0b0, 0xd8a878, 0x6a4028];
 
+// ambiente de estúdio gerado por código (reflexos e luz de preenchimento suaves) — sem arquivos externos
+function ambiente(THREE, renderer, cores) {
+  const env = new THREE.Scene(); env.background = new THREE.Color(cores[0]);
+  const painel = (c, w, h, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m); };
+  painel(cores[1], 8, 3, 0, 7, 3); painel(cores[2], 5, 5, -7, 2, 1); painel(cores[3], 5, 5, 7, 2, -2); painel(0x101014, 30, 30, 0, -6, 0);
+  const pm = new THREE.PMREMGenerator(renderer); const tex = pm.fromScene(env, 0.04).texture; pm.dispose(); return tex;
+}
+
 export async function createScene({ width = 1080, height = 1920, quality = 1 }) {
   const W = width, H = height;
   const glCanvas = document.createElement('canvas');
@@ -23,8 +31,9 @@ export async function createScene({ width = 1080, height = 1920, quality = 1 }) 
   renderer.setPixelRatio(1); renderer.setSize(Math.round(W * quality), Math.round(H * quality), false);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
+  const ENV = ambiente(THREE, renderer, [0x10101a, 0xe8f0ff, 0xc8a8ff, 0xb8ffd0]);
   const camera = new THREE.PerspectiveCamera(50, W / H, 0.05, 300);
-  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x05040a); scene.fog = new THREE.FogExp2(0x07060e, 0.03);
+  const scene = new THREE.Scene(); scene.environment = ENV; scene.background = new THREE.Color(0x05040a); scene.fog = new THREE.FogExp2(0x07060e, 0.03);
   const std = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.75, metalness: 0, flatShading: true, ...extra });
   const mesh = (geo, mat, x, y, z, par = scene, sombra = true) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = sombra; m.receiveShadow = true; par.add(m); return m; };
   const DOT = canvasTex(64, 64, (g) => { const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
@@ -32,7 +41,7 @@ export async function createScene({ width = 1080, height = 1920, quality = 1 }) 
   const dm = new THREE.Object3D(), corC = new THREE.Color();
 
   const hemi = new THREE.HemisphereLight(0x8a8ab8, 0x1a1a24, 0.5); scene.add(hemi);
-  const key = new THREE.DirectionalLight(0xffffff, 1.6); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.03;
+  const key = new THREE.DirectionalLight(0xffffff, 1.6); key.castShadow = true; key.shadow.mapSize.set(4096, 4096); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.03;
   Object.assign(key.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 80 }); scene.add(key, key.target);
   const rim = new THREE.DirectionalLight(0xffffff, 1.2); scene.add(rim, rim.target);
 
@@ -56,10 +65,11 @@ export async function createScene({ width = 1080, height = 1920, quality = 1 }) 
   const NP = 1300, pts = [];
   for (let i = 0; i < NP; i++) { const x = (hash(i) - 0.5) * 26, z = -4.6 + hash(i + 5) * 26; if (Math.abs(x - L.GRUPO_K[0]) < 2.3 && Math.abs(z - L.GRUPO_K[1]) < 1.8) continue; if (Math.abs(x - L.GRUPO_B[0]) < 2.3 && Math.abs(z - L.GRUPO_B[1]) < 1.8) continue; pts.push([x, z, hash(i + 9) * 6, hash(i + 11)]); }
   const N = pts.length;
-  const corpos = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.21, 0.26, 0.85, 7), std(0xffffff), N), cabs = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.16, 1), std(0xffffff), N), luzP = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.085, 0), new THREE.MeshBasicMaterial({ color: 0xffffff }), N);
+  const corpos = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.21, 0.42, 4, 12), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8 }), N), cabs = new THREE.InstancedMesh(new THREE.SphereGeometry(0.16, 16, 12), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 }), N), luzP = new THREE.InstancedMesh(new THREE.SphereGeometry(0.085, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }), N);
   pts.forEach(([x, z, ph, r], k) => cabs.setColorAt(k, corC.set(PELES[k % 6])));
   scene.add(corpos, cabs, luzP);
-  function atualizaPista(t, m, cx, cz) {
+  function atualizaPista(t, m, cx, cz, cy = 5) {
+    const raio2 = cy < 3 ? 17 : 6.5;
     const b = L.beat(t), pulse = 0.5 + 0.5 * Math.abs(Math.sin(b * Math.PI));
     pts.forEach(([x, z, ph, r], k) => {
       // quem é quem: na 1ª parte, pista = fãs chill (escuros, celular); fãs de K-pop entram e a onda espalha lightsticks.
@@ -69,7 +79,7 @@ export async function createScene({ width = 1080, height = 1920, quality = 1 }) 
       const pulo = m === 'chill' ? (t > L.EV.grito ? 0.08 : 0.0) : m === 'balada' ? 0.0 : 0.16;
       const j = (kpopFan ? 1 : 0.35) * pulo * Math.abs(Math.sin(b * Math.PI + ph));
       corpos.setColorAt(k, corC.set(kpopFan ? [0xb89aff, 0xff8ac8, 0xffffff, 0x7a3ad8, 0x5ad8ff][k % 5] : [0x1e1e24, 0x2a2a32, 0x16161a, 0x34343e][k % 4]));
-      const perto = (x - cx) * (x - cx) + (z - cz) * (z - cz) < 6.5;   // some quem estiver colado na câmera
+      const perto = (x - cx) * (x - cx) + (z - cz) * (z - cz) < raio2;   // some quem estiver colado na câmera
       dm.rotation.set(0, 0, 0); dm.scale.setScalar(perto ? 0.0001 : 1); dm.position.set(x, 0.43 + j, z); dm.updateMatrix(); corpos.setMatrixAt(k, dm.matrix);
       dm.position.set(x, 1.0 + j, z); dm.updateMatrix(); cabs.setMatrixAt(k, dm.matrix);
       const sw = temLS ? 0.3 * Math.sin(b * Math.PI * 0.5 + (m === 'chill' && t > L.EV.onda ? -z * 0.4 : ph)) : 0.05 * Math.sin(t + ph);
@@ -130,7 +140,7 @@ export async function createScene({ width = 1080, height = 1920, quality = 1 }) 
     luzes.forEach((l, i) => { l.color.setHex(m === 'chill' ? 0x3aff7a : m === 'balada' ? 0x3a8aff : coresK[i]); l.intensity = escuro ? 14 : 40 * (0.4 + 0.6 * (Math.floor(b) % 4 === i ? 1 : 0.3)); });
     haze.forEach((h, i) => { h.material.color.setHex(m === 'chill' ? 0x3aff7a : m === 'balada' ? 0x3a8aff : coresK[i % 4]); h.material.opacity = 0.06 + 0.04 * Math.sin(t * 0.7 + i); });
     borda.material.emissive.setHex(m === 'chill' ? 0x3aff7a : m === 'balada' ? 0x3a8aff : 0xff5aa8);
-    atualizaPista(t, m, cam[0][0], cam[0][2]);
+    atualizaPista(t, m, cam[0][0], cam[0][2], cam[0][1]);
     // ---- palco
     const palcoChill = t < 27.2;
     cantora.root.visible = palcoChill; mic.visible = palcoChill;

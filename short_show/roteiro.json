@@ -1,0 +1,265 @@
+{
+  "titulo": "E se os fãs de K-pop fossem num show da Billie Eilish (e vice-versa)?",
+  "projeto": "PROJETO E SE?",
+  "experimento": "028",
+  "arquivo": "short_fandoms_trocam_show",
+  "largura": 1080,
+  "altura": 1920,
+  "fps": 30,
+  "duracao": 62,
+  "qualidade3d": 1.0,
+  "voz": "pt-BR-AntonioNeural",
+  "velocidade": "+2%",
+  "tom": "+0Hz",
+  "narracao_natural": true,
+  "frases": [
+    {
+      "inicio": 0.0,
+      "fim": 3.8,
+      "texto": "E se os fãs de K-pop fossem num show da Bíli Áilich?",
+      "legenda": "E se os fãs de K-pop fossem num show da Billie Eilish?"
+    },
+    {
+      "inicio": 4.2,
+      "fim": 8.6,
+      "texto": "Lá, o show é assim: luz baixa, voz sussurrada e todo mundo em silêncio."
+    },
+    {
+      "inicio": 9.0,
+      "fim": 13.2,
+      "texto": "Aí chegam os fãs de K-pop... com lightstick, faixa e projeto."
+    },
+    {
+      "inicio": 13.6,
+      "fim": 17.6,
+      "texto": "No meio da música mais calma, eles gritam o fan chant inteiro.",
+      "legenda": "No meio da música mais calma, eles gritam o fanchant inteiro."
+    },
+    {
+      "inicio": 18.0,
+      "fim": 22.3,
+      "texto": "E a plateia vira um mar de luz sincronizada."
+    },
+    {
+      "inicio": 22.7,
+      "fim": 26.9,
+      "texto": "Resultado: o show sussurrado virou show de K-pop."
+    },
+    {
+      "inicio": 27.3,
+      "fim": 31.5,
+      "texto": "Agora o contrário: os fãs dela num show de K-pop."
+    },
+    {
+      "inicio": 31.9,
+      "fim": 36.1,
+      "texto": "Todo mundo de moletom preto... no meio de um arco-íris."
+    },
+    {
+      "inicio": 36.5,
+      "fim": 40.7,
+      "texto": "Eles tentam o fan chant... mas sai sussurrado.",
+      "legenda": "Eles tentam o fanchant... mas sai sussurrado."
+    },
+    {
+      "inicio": 41.1,
+      "fim": 45.3,
+      "texto": "Alguém empresta um lightstick. Eles seguram igual vela."
+    },
+    {
+      "inicio": 45.7,
+      "fim": 49.9,
+      "texto": "Mas na música lenta... ninguém chora melhor que eles."
+    },
+    {
+      "inicio": 50.3,
+      "fim": 54.6,
+      "texto": "No fim, os dois fandoms descobrem que se completam."
+    },
+    {
+      "inicio": 55.0,
+      "fim": 60.6,
+      "texto": "Qual fandom se adaptaria melhor? Comenta!"
+    },
+    {
+      "inicio": 60.7,
+      "fim": 62.0,
+      "texto": "E se fosse de verdade?",
+      "ancorarFim": true
+    }
+  ],
+  "humor": [
+    [
+      0,
+      1.0
+    ],
+    [
+      4.2,
+      0.3
+    ],
+    [
+      9,
+      1.2
+    ],
+    [
+      13.6,
+      2.0
+    ],
+    [
+      18,
+      1.6
+    ],
+    [
+      22.7,
+      1.4
+    ],
+    [
+      27.3,
+      1.2
+    ],
+    [
+      31.9,
+      0.8
+    ],
+    [
+      36.5,
+      1.2
+    ],
+    [
+      41.1,
+      1.0
+    ],
+    [
+      45.7,
+      0.4
+    ],
+    [
+      50.3,
+      1.6
+    ],
+    [
+      55,
+      0.8
+    ],
+    [
+      62,
+      1.0
+    ]
+  ],
+  "panico": [
+    [
+      0,
+      0
+    ],
+    [
+      13.8,
+      0
+    ],
+    [
+      14.2,
+      0.6
+    ],
+    [
+      16,
+      0.6
+    ],
+    [
+      16.4,
+      0
+    ],
+    [
+      62,
+      0
+    ]
+  ],
+  "balanca": [
+    [
+      0,
+      0
+    ],
+    [
+      18,
+      0
+    ],
+    [
+      18.4,
+      0.7
+    ],
+    [
+      22.2,
+      0.7
+    ],
+    [
+      22.6,
+      0
+    ],
+    [
+      50.3,
+      0
+    ],
+    [
+      50.7,
+      0.7
+    ],
+    [
+      54.6,
+      0.7
+    ],
+    [
+      55,
+      0
+    ],
+    [
+      62,
+      0
+    ]
+  ],
+  "abaixa": [
+    [
+      0,
+      0
+    ],
+    [
+      4.2,
+      0
+    ],
+    [
+      4.6,
+      0.5
+    ],
+    [
+      8.5,
+      0.5
+    ],
+    [
+      8.9,
+      0
+    ],
+    [
+      45.7,
+      0
+    ],
+    [
+      46.1,
+      0.4
+    ],
+    [
+      49.8,
+      0.4
+    ],
+    [
+      50.2,
+      0
+    ],
+    [
+      62,
+      0
+    ]
+  ],
+  "sustos": [
+    0.3,
+    14.2,
+    23.4,
+    37.4
+  ]
+}

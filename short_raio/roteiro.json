@@ -1,0 +1,246 @@
+{
+  "titulo": "E se um raio caísse a 10 metros de você?",
+  "projeto": "PROJETO E SE?",
+  "experimento": "031",
+  "arquivo": "short_raio_10_metros",
+  "largura": 1080,
+  "altura": 1920,
+  "fps": 30,
+  "duracao": 62,
+  "qualidade3d": 1.5,
+  "voz": "pt-BR-AntonioNeural",
+  "velocidade": "+2%",
+  "tom": "+0Hz",
+  "narracao_natural": true,
+  "frases": [
+    {
+      "inicio": 0.0,
+      "fim": 3.6,
+      "texto": "E se um raio caísse a dez metros de você?",
+      "legenda": "E se um raio caísse a 10 metros de você?"
+    },
+    {
+      "inicio": 3.8,
+      "fim": 8.0,
+      "texto": "Campo aberto, tempestade. E o robô é a coisa mais alta."
+    },
+    {
+      "inicio": 8.2,
+      "fim": 12.4,
+      "texto": "Em câmera lenta: o clarão chega na hora."
+    },
+    {
+      "inicio": 12.6,
+      "fim": 16.2,
+      "texto": "E o trovão vem quase junto. Um estrondo que bate no peito."
+    },
+    {
+      "inicio": 16.4,
+      "fim": 20.0,
+      "texto": "O ar fica carregado... até o cabelo do robô fica em pé."
+    },
+    {
+      "inicio": 20.2,
+      "fim": 22.4,
+      "texto": "Mas o perigo não acaba ali."
+    },
+    {
+      "inicio": 22.6,
+      "fim": 25.6,
+      "texto": "A corrente se espalha pelo chão molhado, em círculos."
+    },
+    {
+      "inicio": 25.8,
+      "fim": 29.2,
+      "texto": "Com os pés afastados, cada pé fica num círculo."
+    },
+    {
+      "inicio": 29.4,
+      "fim": 32.4,
+      "texto": "E a corrente sobe por uma perna e desce pela outra."
+    },
+    {
+      "inicio": 32.6,
+      "fim": 35.8,
+      "texto": "Erro clássico. E correr de passo largo é pior ainda."
+    },
+    {
+      "inicio": 40.2,
+      "fim": 44.2,
+      "texto": "Sem abrigo? Último recurso: agacha, pés juntos, cabeça baixa."
+    },
+    {
+      "inicio": 44.4,
+      "fim": 47.4,
+      "texto": "Pés juntos, a corrente quase não tem por onde subir."
+    },
+    {
+      "inicio": 47.6,
+      "fim": 51.6,
+      "texto": "Outro raio, lá longe. Três segundos até o trovão: um quilômetro.",
+      "legenda": "Outro raio, lá longe. 3 segundos até o trovão: 1 km."
+    },
+    {
+      "inicio": 51.8,
+      "fim": 55.1,
+      "texto": "Na primeira chance, abrigo: carro fechado ou prédio."
+    },
+    {
+      "inicio": 55.3,
+      "fim": 60.4,
+      "texto": "Você saberia o que fazer... ou ia sair correndo? Comenta!"
+    },
+    {
+      "inicio": 60.6,
+      "fim": 62.0,
+      "texto": "Olha o clarão..."
+    }
+  ],
+  "humor": [
+    [
+      0,
+      0.2
+    ],
+    [
+      3.8,
+      0.6
+    ],
+    [
+      8.2,
+      0.4
+    ],
+    [
+      12.6,
+      0.2
+    ],
+    [
+      16.4,
+      0.5
+    ],
+    [
+      20.2,
+      0.4
+    ],
+    [
+      25.8,
+      0.3
+    ],
+    [
+      32.6,
+      0.1
+    ],
+    [
+      40.2,
+      0.8
+    ],
+    [
+      47.6,
+      0.6
+    ],
+    [
+      51.8,
+      1.2
+    ],
+    [
+      55.3,
+      1.4
+    ],
+    [
+      62,
+      0.2
+    ]
+  ],
+  "panico": [
+    [
+      0,
+      1
+    ],
+    [
+      3.6,
+      0.4
+    ],
+    [
+      12.6,
+      1
+    ],
+    [
+      14.5,
+      0.4
+    ],
+    [
+      16.4,
+      0.7
+    ],
+    [
+      20,
+      0.3
+    ],
+    [
+      29.4,
+      0.8
+    ],
+    [
+      35,
+      1
+    ],
+    [
+      40.2,
+      0.3
+    ],
+    [
+      47.9,
+      0.6
+    ],
+    [
+      49,
+      0.2
+    ],
+    [
+      62,
+      0.6
+    ]
+  ],
+  "balanca": [
+    [
+      0,
+      0
+    ],
+    [
+      62,
+      0
+    ]
+  ],
+  "abaixa": [
+    [
+      0,
+      0
+    ],
+    [
+      40.0,
+      0
+    ],
+    [
+      40.4,
+      0.8
+    ],
+    [
+      51.6,
+      0.8
+    ],
+    [
+      51.8,
+      0
+    ],
+    [
+      62,
+      0
+    ]
+  ],
+  "sustos": [
+    0.45,
+    8.7,
+    12.7,
+    32.6,
+    47.9
+  ]
+}

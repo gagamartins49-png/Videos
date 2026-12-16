@@ -1,0 +1,234 @@
+{
+  "titulo": "E se ARMY e BLINK trocassem de lugar por 1 dia?",
+  "projeto": "PROJETO E SE?",
+  "experimento": "030",
+  "arquivo": "short_army_blink_troca",
+  "largura": 1080,
+  "altura": 1920,
+  "fps": 30,
+  "duracao": 62,
+  "qualidade3d": 1.5,
+  "voz": "pt-BR-AntonioNeural",
+  "velocidade": "+2%",
+  "tom": "+0Hz",
+  "narracao_natural": true,
+  "frases": [
+    {
+      "inicio": 0.0,
+      "fim": 3.6,
+      "texto": "E se ármi e blínk trocassem de lugar por um dia?",
+      "legenda": "E se ARMY e BLINK trocassem de lugar por 1 dia?"
+    },
+    {
+      "inicio": 3.8,
+      "fim": 8.0,
+      "texto": "Meia-noite: o portal abre. Vinte e quatro horas de troca.",
+      "legenda": "Meia-noite: o portal abre. 24 horas de troca."
+    },
+    {
+      "inicio": 8.2,
+      "fim": 12.4,
+      "texto": "Sete da manhã. Ármi acorda no acampamento rosa.",
+      "legenda": "7 da manhã. ARMY acorda no acampamento rosa."
+    },
+    {
+      "inicio": 12.6,
+      "fim": 16.8,
+      "texto": "Na mão, um bastão rosa. E blínk, com o roxo.",
+      "legenda": "Na mão, um lightstick rosa. E BLINK, com o roxo."
+    },
+    {
+      "inicio": 17.0,
+      "fim": 21.0,
+      "texto": "Hora do canto da torcida... e sai tudo errado."
+    },
+    {
+      "inicio": 21.2,
+      "fim": 25.0,
+      "texto": "Nome trocado, ritmo trocado. O robô desistiu."
+    },
+    {
+      "inicio": 25.2,
+      "fim": 29.0,
+      "texto": "À tarde, votação ao vivo no programa de música."
+    },
+    {
+      "inicio": 29.2,
+      "fim": 34.0,
+      "texto": "Mas votar em quem? No grupo do outro... ou no seu?"
+    },
+    {
+      "inicio": 34.4,
+      "fim": 39.0,
+      "texto": "Resultado: empate. Cinquenta a cinquenta.",
+      "legenda": "Resultado: empate. 50 a 50."
+    },
+    {
+      "inicio": 39.2,
+      "fim": 41.6,
+      "texto": "Até a placa do robô entrou em pane."
+    },
+    {
+      "inicio": 41.8,
+      "fim": 45.0,
+      "texto": "Ninguém sabe mais pra quem torcer."
+    },
+    {
+      "inicio": 45.2,
+      "fim": 50.0,
+      "texto": "Mas à noite... ármi dança a música de blínk.",
+      "legenda": "Mas à noite... ARMY dança a música de BLINK."
+    },
+    {
+      "inicio": 50.2,
+      "fim": 55.0,
+      "texto": "E blínk dança a de ármi. Respeito total.",
+      "legenda": "E BLINK dança a de ARMY. Respeito total."
+    },
+    {
+      "inicio": 55.3,
+      "fim": 60.4,
+      "texto": "Quem sofreria mais nessa troca? Comenta aí!"
+    },
+    {
+      "inicio": 60.6,
+      "fim": 62.0,
+      "texto": "Meia-noite de novo..."
+    }
+  ],
+  "humor": [
+    [
+      0,
+      1.6
+    ],
+    [
+      3.8,
+      1.2
+    ],
+    [
+      8.2,
+      0.8
+    ],
+    [
+      12.6,
+      0.4
+    ],
+    [
+      17,
+      0.6
+    ],
+    [
+      21.2,
+      0.3
+    ],
+    [
+      25.2,
+      1.0
+    ],
+    [
+      29.2,
+      0.6
+    ],
+    [
+      34.4,
+      0.8
+    ],
+    [
+      39.2,
+      0.2
+    ],
+    [
+      45.2,
+      1.4
+    ],
+    [
+      50.2,
+      1.8
+    ],
+    [
+      55.3,
+      1.4
+    ],
+    [
+      62,
+      1.6
+    ]
+  ],
+  "panico": [
+    [
+      0,
+      0
+    ],
+    [
+      12.6,
+      0.3
+    ],
+    [
+      17,
+      0.5
+    ],
+    [
+      21.2,
+      0.8
+    ],
+    [
+      25,
+      0.2
+    ],
+    [
+      39.2,
+      1
+    ],
+    [
+      44.8,
+      0
+    ],
+    [
+      62,
+      0
+    ]
+  ],
+  "balanca": [
+    [
+      0,
+      0
+    ],
+    [
+      45.0,
+      0
+    ],
+    [
+      45.2,
+      0.7
+    ],
+    [
+      54.8,
+      0.7
+    ],
+    [
+      55,
+      0
+    ],
+    [
+      62,
+      0
+    ]
+  ],
+  "abaixa": [
+    [
+      0,
+      0
+    ],
+    [
+      62,
+      0
+    ]
+  ],
+  "sustos": [
+    0.3,
+    12.6,
+    19.0,
+    36.0,
+    39.2
+  ]
+}

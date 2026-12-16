@@ -1,0 +1,12 @@
+{
+  "name": "projeto-e-se-short-troca",
+  "private": true,
+  "type": "module",
+  "description": "Renderiza o Short 9:16 'E se ARMY e BLINK trocassem de lugar por 1 dia?' (low poly) (Playwright + FFmpeg via pipe).",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}

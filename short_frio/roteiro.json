@@ -1,0 +1,278 @@
+{
+  "titulo": "E se a temperatura caísse 30 graus em 1 hora?",
+  "projeto": "PROJETO E SE?",
+  "experimento": "027",
+  "arquivo": "short_menos_30_graus",
+  "largura": 1080,
+  "altura": 1920,
+  "fps": 30,
+  "duracao": 62,
+  "qualidade3d": 1.5,
+  "voz": "pt-BR-AntonioNeural",
+  "velocidade": "+2%",
+  "tom": "+0Hz",
+  "narracao_natural": true,
+  "frases": [
+    {
+      "inicio": 0.0,
+      "fim": 4.2,
+      "texto": "E se a temperatura caísse trinta graus em uma hora?",
+      "legenda": "E se a temperatura caísse 30 graus em 1 hora?"
+    },
+    {
+      "inicio": 4.4,
+      "fim": 7.8,
+      "texto": "Duas da tarde. Trinta e dois graus. Todo mundo de chinelo.",
+      "legenda": "Duas da tarde. 32 graus. Todo mundo de chinelo."
+    },
+    {
+      "inicio": 8.0,
+      "fim": 11.4,
+      "texto": "Minuto dez: chega um vento gelado.",
+      "legenda": "Minuto 10: chega um vento gelado."
+    },
+    {
+      "inicio": 11.6,
+      "fim": 15.6,
+      "texto": "Já caiu pra vinte e três graus. E ninguém trouxe casaco.",
+      "legenda": "Já caiu pra 23 graus. E ninguém trouxe casaco."
+    },
+    {
+      "inicio": 15.8,
+      "fim": 19.8,
+      "texto": "Tem gente usando o ar-condicionado como aquecedor."
+    },
+    {
+      "inicio": 20.0,
+      "fim": 23.8,
+      "texto": "Minuto trinta: dez graus, e caindo.",
+      "legenda": "Minuto 30: 10 graus, e caindo."
+    },
+    {
+      "inicio": 24.0,
+      "fim": 27.8,
+      "texto": "Cano velho não aguenta o choque e estoura."
+    },
+    {
+      "inicio": 28.0,
+      "fim": 32.0,
+      "texto": "Carro com bateria fraca não quer pegar."
+    },
+    {
+      "inicio": 32.2,
+      "fim": 36.2,
+      "texto": "E a cidade não tem roupa de frio pra todo mundo."
+    },
+    {
+      "inicio": 36.4,
+      "fim": 39.8,
+      "texto": "Vale toalha, cortina, o que tiver."
+    },
+    {
+      "inicio": 40.0,
+      "fim": 43.4,
+      "texto": "Minuto sessenta: dois graus.",
+      "legenda": "Minuto 60: 2 graus."
+    },
+    {
+      "inicio": 43.6,
+      "fim": 47.4,
+      "texto": "Geada no telhado, no carro e na grama."
+    },
+    {
+      "inicio": 47.6,
+      "fim": 51.4,
+      "texto": "O robô se enrolou num cobertor..."
+    },
+    {
+      "inicio": 51.6,
+      "fim": 54.8,
+      "texto": "...e a placa dele congelou."
+    },
+    {
+      "inicio": 55.0,
+      "fim": 59.8,
+      "texto": "Sua cidade aguentaria? Ou ia travar tudo? Comenta!"
+    },
+    {
+      "inicio": 60.6,
+      "fim": 62.0,
+      "texto": "Agora imagina..."
+    }
+  ],
+  "humor": [
+    [
+      0,
+      1.4
+    ],
+    [
+      4.4,
+      1.0
+    ],
+    [
+      8,
+      0.6
+    ],
+    [
+      15.8,
+      1.2
+    ],
+    [
+      20,
+      0.5
+    ],
+    [
+      24.4,
+      1.6
+    ],
+    [
+      28,
+      1.0
+    ],
+    [
+      32.2,
+      0.8
+    ],
+    [
+      40,
+      0.4
+    ],
+    [
+      47.6,
+      0.9
+    ],
+    [
+      51.6,
+      1.5
+    ],
+    [
+      55,
+      1.0
+    ],
+    [
+      62,
+      1.4
+    ]
+  ],
+  "panico": [
+    [
+      0,
+      0.3
+    ],
+    [
+      4.4,
+      0
+    ],
+    [
+      8,
+      0.5
+    ],
+    [
+      15.8,
+      0.2
+    ],
+    [
+      24.4,
+      0.9
+    ],
+    [
+      26,
+      0.3
+    ],
+    [
+      40,
+      0.6
+    ],
+    [
+      47.6,
+      0.3
+    ],
+    [
+      51.6,
+      0.8
+    ],
+    [
+      54.8,
+      0
+    ],
+    [
+      62,
+      0
+    ]
+  ],
+  "balanca": [
+    [
+      0,
+      0
+    ],
+    [
+      4.4,
+      0
+    ],
+    [
+      4.6,
+      0.7
+    ],
+    [
+      7.8,
+      0.7
+    ],
+    [
+      8,
+      0
+    ],
+    [
+      62,
+      0
+    ]
+  ],
+  "abaixa": [
+    [
+      0,
+      0
+    ],
+    [
+      7.8,
+      0
+    ],
+    [
+      8.2,
+      0.6
+    ],
+    [
+      11.4,
+      0.6
+    ],
+    [
+      11.8,
+      0
+    ],
+    [
+      40,
+      0
+    ],
+    [
+      40.4,
+      0.6
+    ],
+    [
+      47.4,
+      0.6
+    ],
+    [
+      47.8,
+      0
+    ],
+    [
+      62,
+      0
+    ]
+  ],
+  "sustos": [
+    0.3,
+    8.0,
+    24.4,
+    40.0,
+    51.6
+  ]
+}

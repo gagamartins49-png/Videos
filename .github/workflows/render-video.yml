@@ -55,6 +55,8 @@ on:
       - '.github/workflows/render-short-predio.yml'
       - 'short_frio/**'
       - '.github/workflows/render-short-frio.yml'
+      - 'short_grito/**'
+      - '.github/workflows/render-short-grito.yml'
       - '.github/workflows/render-short-shopping.yml'
       - '.github/workflows/render-short-tempo.yml'
       - 'shorts_gta2d/**'

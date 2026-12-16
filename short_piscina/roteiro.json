@@ -1,0 +1,306 @@
+{
+  "titulo": "E se você pulasse de 15 metros numa piscina?",
+  "projeto": "PROJETO E SE?",
+  "experimento": "025",
+  "arquivo": "short_pulo_15m_piscina",
+  "largura": 1080,
+  "altura": 1920,
+  "fps": 30,
+  "duracao": 62,
+  "qualidade3d": 1.5,
+  "voz": "pt-BR-AntonioNeural",
+  "velocidade": "+2%",
+  "tom": "+0Hz",
+  "narracao_natural": true,
+  "frases": [
+    {
+      "inicio": 0.0,
+      "fim": 3.2,
+      "texto": "E se você pulasse de quinze metros numa piscina?"
+    },
+    {
+      "inicio": 3.4,
+      "fim": 6.8,
+      "texto": "Quinze metros é o topo de um prédio de cinco andares."
+    },
+    {
+      "inicio": 7.0,
+      "fim": 11.2,
+      "texto": "Do trampolim de três metros: vinte e oito por hora. Tranquilo.",
+      "legenda": "Do trampolim de 3 metros: 28 km/h. Tranquilo."
+    },
+    {
+      "inicio": 11.4,
+      "fim": 15.4,
+      "texto": "Da plataforma olímpica, dez metros: cinquenta por hora. Já dói.",
+      "legenda": "Da plataforma olímpica, 10 metros: 50 km/h. Já dói."
+    },
+    {
+      "inicio": 15.6,
+      "fim": 19.8,
+      "texto": "Agora, quinze metros. Aqui a brincadeira acaba.",
+      "legenda": "Agora, 15 metros. Aqui a brincadeira acaba."
+    },
+    {
+      "inicio": 20.0,
+      "fim": 23.4,
+      "texto": "Você cai por quase dois segundos..."
+    },
+    {
+      "inicio": 23.6,
+      "fim": 27.4,
+      "texto": "e bate na água a sessenta e dois quilômetros por hora.",
+      "legenda": "e bate na água a 62 km/h."
+    },
+    {
+      "inicio": 28.0,
+      "fim": 32.4,
+      "texto": "De barriga, a água não tem tempo de sair da frente. Vira concreto."
+    },
+    {
+      "inicio": 32.6,
+      "fim": 36.4,
+      "texto": "Pode trincar costela e machucar os órgãos por dentro."
+    },
+    {
+      "inicio": 36.8,
+      "fim": 40.4,
+      "texto": "De pé, reto, braço colado no corpo: a chance muda."
+    },
+    {
+      "inicio": 40.8,
+      "fim": 44.4,
+      "texto": "Você corta a água e vai freando até parar."
+    },
+    {
+      "inicio": 44.6,
+      "fim": 49.2,
+      "texto": "Mas se a piscina tiver um metro e meio, o fundo chega antes de você frear.",
+      "legenda": "Mas se a piscina tiver 1,5 metro, o fundo chega antes de você frear."
+    },
+    {
+      "inicio": 49.6,
+      "fim": 54.6,
+      "texto": "Pra esse pulo, a piscina precisa ter uns cinco metros de fundo.",
+      "legenda": "Pra esse pulo, a piscina precisa ter uns 5 metros de fundo."
+    },
+    {
+      "inicio": 55.0,
+      "fim": 59.8,
+      "texto": "Você pularia de quinze metros? De pé ou de barriga? Comenta!",
+      "legenda": "Você pularia de 15 metros? De pé ou de barriga? Comenta!"
+    },
+    {
+      "inicio": 60.7,
+      "fim": 62.0,
+      "texto": "Olha a altura."
+    }
+  ],
+  "humor": [
+    [
+      0,
+      1.4
+    ],
+    [
+      3.4,
+      0.8
+    ],
+    [
+      7,
+      0.4
+    ],
+    [
+      11.4,
+      1.0
+    ],
+    [
+      15.6,
+      1.6
+    ],
+    [
+      20.4,
+      2.0
+    ],
+    [
+      28,
+      1.8
+    ],
+    [
+      36.8,
+      0.6
+    ],
+    [
+      40.8,
+      0.4
+    ],
+    [
+      44.6,
+      1.6
+    ],
+    [
+      49.6,
+      0.5
+    ],
+    [
+      55,
+      1.0
+    ],
+    [
+      62,
+      1.4
+    ]
+  ],
+  "panico": [
+    [
+      0,
+      0.2
+    ],
+    [
+      15.6,
+      0.4
+    ],
+    [
+      20.4,
+      1
+    ],
+    [
+      27.6,
+      1
+    ],
+    [
+      28,
+      0.6
+    ],
+    [
+      36.4,
+      0.6
+    ],
+    [
+      36.8,
+      0
+    ],
+    [
+      44.6,
+      0
+    ],
+    [
+      46.7,
+      1
+    ],
+    [
+      49.4,
+      1
+    ],
+    [
+      49.8,
+      0
+    ],
+    [
+      62,
+      0.2
+    ]
+  ],
+  "balanca": [
+    [
+      0,
+      0
+    ],
+    [
+      40.8,
+      0
+    ],
+    [
+      41.2,
+      0.7
+    ],
+    [
+      44.2,
+      0.7
+    ],
+    [
+      44.6,
+      0
+    ],
+    [
+      49.8,
+      0
+    ],
+    [
+      50.2,
+      0.7
+    ],
+    [
+      54.6,
+      0.7
+    ],
+    [
+      55,
+      0
+    ],
+    [
+      62,
+      0
+    ]
+  ],
+  "abaixa": [
+    [
+      0,
+      0
+    ],
+    [
+      27.4,
+      0
+    ],
+    [
+      27.6,
+      0.7
+    ],
+    [
+      28.3,
+      0.3
+    ],
+    [
+      29.5,
+      0.3
+    ],
+    [
+      29.7,
+      0.8
+    ],
+    [
+      32,
+      0.4
+    ],
+    [
+      36.4,
+      0
+    ],
+    [
+      46.6,
+      0
+    ],
+    [
+      46.8,
+      0.8
+    ],
+    [
+      48,
+      0.3
+    ],
+    [
+      49.4,
+      0
+    ],
+    [
+      62,
+      0
+    ]
+  ],
+  "sustos": [
+    0.3,
+    20.4,
+    27.5,
+    29.6,
+    46.75
+  ]
+}

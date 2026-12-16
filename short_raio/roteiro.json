@@ -67,18 +67,18 @@
     {
       "inicio": 40.2,
       "fim": 44.2,
-      "texto": "Sem abrigo? Último recurso: agacha, pés juntos, cabeça baixa."
+      "texto": "Sem abrigo? Agacha, pés juntos, cabeça baixa."
     },
     {
       "inicio": 44.4,
       "fim": 47.4,
-      "texto": "Pés juntos, a corrente quase não tem por onde subir."
+      "texto": "Pés juntos, a corrente quase não sobe."
     },
     {
       "inicio": 47.6,
       "fim": 51.6,
-      "texto": "Outro raio, lá longe. Três segundos até o trovão: um quilômetro.",
-      "legenda": "Outro raio, lá longe. 3 segundos até o trovão: 1 km."
+      "texto": "Outro raio. Três segundos até o trovão: um quilômetro.",
+      "legenda": "Outro raio. 3 segundos até o trovão: 1 km."
     },
     {
       "inicio": 51.8,

@@ -1,0 +1,274 @@
+{
+  "titulo": "E se todos os fandoms de K-pop morassem no mesmo prédio por 30 dias?",
+  "projeto": "PROJETO E SE?",
+  "experimento": "026",
+  "arquivo": "short_fandoms_mesmo_predio",
+  "largura": 1080,
+  "altura": 1920,
+  "fps": 30,
+  "duracao": 62,
+  "qualidade3d": 1.5,
+  "voz": "pt-BR-AntonioNeural",
+  "velocidade": "+2%",
+  "tom": "+0Hz",
+  "narracao_natural": true,
+  "frases": [
+    {
+      "inicio": 0.0,
+      "fim": 4.4,
+      "texto": "E se todos os fandoms de K-pop morassem no mesmo prédio por trinta dias?",
+      "legenda": "E se todos os fandoms de K-pop morassem no mesmo prédio por 30 dias?"
+    },
+    {
+      "inicio": 4.6,
+      "fim": 7.8,
+      "texto": "Um andar pra cada fandom. E um robô de síndico."
+    },
+    {
+      "inicio": 8.0,
+      "fim": 11.6,
+      "texto": "Dia um: festa no terraço. Todo mundo dançando junto.",
+      "legenda": "Dia 1: festa no terraço. Todo mundo dançando junto."
+    },
+    {
+      "inicio": 11.8,
+      "fim": 15.0,
+      "texto": "Lightstick de todas as cores, ninguém brigando."
+    },
+    {
+      "inicio": 15.4,
+      "fim": 19.6,
+      "texto": "Parecia o prédio perfeito... até a segunda semana."
+    },
+    {
+      "inicio": 20.0,
+      "fim": 24.4,
+      "texto": "Dia quinze: guerra de som. Cada andar tocando o seu grupo mais alto.",
+      "legenda": "Dia 15: guerra de som. Cada andar tocando o seu grupo mais alto."
+    },
+    {
+      "inicio": 24.6,
+      "fim": 26.8,
+      "texto": "O prédio inteiro tremendo."
+    },
+    {
+      "inicio": 27.0,
+      "fim": 30.6,
+      "texto": "No elevador, não cabe mais ninguém. Só lightstick."
+    },
+    {
+      "inicio": 31.0,
+      "fim": 35.0,
+      "texto": "E a fila do banheiro virou disputa de quem chegou primeiro."
+    },
+    {
+      "inicio": 35.4,
+      "fim": 39.6,
+      "texto": "Todo mundo jura que chegou antes."
+    },
+    {
+      "inicio": 40.0,
+      "fim": 42.6,
+      "texto": "Dia trinta: reunião de condomínio.",
+      "legenda": "Dia 30: reunião de condomínio."
+    },
+    {
+      "inicio": 42.8,
+      "fim": 45.4,
+      "texto": "O síndico já tá com a placa rachada."
+    },
+    {
+      "inicio": 45.6,
+      "fim": 48.8,
+      "texto": "Votação pra decidir quem sai do prédio..."
+    },
+    {
+      "inicio": 49.0,
+      "fim": 52.2,
+      "texto": "Deu empate: cada fandom votou em outro."
+    },
+    {
+      "inicio": 52.4,
+      "fim": 54.8,
+      "texto": "E o síndico desligou."
+    },
+    {
+      "inicio": 55.0,
+      "fim": 59.8,
+      "texto": "Qual fandom seria expulso primeiro? Comenta!"
+    },
+    {
+      "inicio": 60.7,
+      "fim": 62.0,
+      "texto": "Bem-vindo ao prédio."
+    }
+  ],
+  "humor": [
+    [
+      0,
+      1.4
+    ],
+    [
+      4.6,
+      1.0
+    ],
+    [
+      8,
+      1.6
+    ],
+    [
+      15.4,
+      0.8
+    ],
+    [
+      20,
+      1.8
+    ],
+    [
+      27,
+      1.4
+    ],
+    [
+      31,
+      1.2
+    ],
+    [
+      40,
+      0.8
+    ],
+    [
+      42.8,
+      1.2
+    ],
+    [
+      49,
+      1.8
+    ],
+    [
+      52.4,
+      0.6
+    ],
+    [
+      55,
+      1.0
+    ],
+    [
+      62,
+      1.4
+    ]
+  ],
+  "panico": [
+    [
+      0,
+      0
+    ],
+    [
+      20,
+      0
+    ],
+    [
+      24.6,
+      0.8
+    ],
+    [
+      27,
+      0.4
+    ],
+    [
+      40,
+      0
+    ],
+    [
+      49,
+      0.6
+    ],
+    [
+      52.4,
+      1
+    ],
+    [
+      54.8,
+      0
+    ],
+    [
+      62,
+      0
+    ]
+  ],
+  "balanca": [
+    [
+      0,
+      0
+    ],
+    [
+      8,
+      0
+    ],
+    [
+      8.4,
+      0.7
+    ],
+    [
+      15,
+      0.7
+    ],
+    [
+      15.4,
+      0
+    ],
+    [
+      62,
+      0
+    ]
+  ],
+  "abaixa": [
+    [
+      0,
+      0
+    ],
+    [
+      24.4,
+      0
+    ],
+    [
+      24.8,
+      0.6
+    ],
+    [
+      26.8,
+      0.6
+    ],
+    [
+      27.2,
+      0
+    ],
+    [
+      52.2,
+      0
+    ],
+    [
+      52.6,
+      0.6
+    ],
+    [
+      54.6,
+      0.6
+    ],
+    [
+      55,
+      0
+    ],
+    [
+      62,
+      0
+    ]
+  ],
+  "sustos": [
+    0.3,
+    20.0,
+    24.6,
+    42.8,
+    49.0,
+    52.4
+  ]
+}

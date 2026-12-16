@@ -1,0 +1,12 @@
+{
+  "name": "projeto-e-se-short-predio",
+  "private": true,
+  "type": "module",
+  "description": "Renderiza o Short 9:16 'E se todos os fandoms de K-pop morassem no mesmo prédio por 30 dias?' (low poly) (Playwright + FFmpeg via pipe).",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}

@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths-ignore:
       - 'README.md'
+      - '.github/entregas.json'
+      - '.github/workflows/entregar.yml'
       - '.gitignore'
       - 'compilacao/**'
       - '.github/workflows/render-compilation.yml'

@@ -49,6 +49,8 @@ on:
       - '.github/workflows/render-short-show.yml'
       - 'short_gincana/**'
       - '.github/workflows/render-short-gincana.yml'
+      - 'short_piscina/**'
+      - '.github/workflows/render-short-piscina.yml'
       - '.github/workflows/render-short-shopping.yml'
       - '.github/workflows/render-short-tempo.yml'
       - 'shorts_gta2d/**'

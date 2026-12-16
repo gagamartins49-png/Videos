@@ -1,0 +1,12 @@
+{
+  "name": "projeto-e-se-short-grito",
+  "private": true,
+  "type": "module",
+  "description": "Renderiza o Short 9:16 'E se o fandom mais barulhento ganhasse 1 milhão?' (low poly) (Playwright + FFmpeg via pipe).",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "titulo": "E se o fandom mais barulhento ganhasse 1 milhão?",
+  "projeto": "PROJETO E SE?",
+  "experimento": "028",
+  "arquivo": "short_fandom_barulhento",
+  "largura": 1080,
+  "altura": 1920,
+  "fps": 30,
+  "duracao": 62,
+  "qualidade3d": 1.5,
+  "voz": "pt-BR-AntonioNeural",
+  "velocidade": "+2%",
+  "tom": "+0Hz",
+  "narracao_natural": true,
+  "frases": [
+    {
+      "inicio": 0.0,
+      "fim": 3.4,
+      "texto": "E se o fandom mais barulhento ganhasse um milhão?",
+      "legenda": "E se o fandom mais barulhento ganhasse 1 milhão?"
+    },
+    {
+      "inicio": 3.6,
+      "fim": 7.4,
+      "texto": "Um estádio, cinco fandoms e um medidor gigante."
+    },
+    {
+      "inicio": 7.6,
+      "fim": 12.4,
+      "texto": "Primeiro, uãns: cento e oito decibéis. Já é show de rock.",
+      "legenda": "Primeiro, ONCE: 108 decibéis. Já é show de rock."
+    },
+    {
+      "inicio": 12.8,
+      "fim": 17.6,
+      "texto": "Stêi: cento e doze. O robô já tapou os ouvidos.",
+      "legenda": "STAY: 112. O robô já tapou os ouvidos."
+    },
+    {
+      "inicio": 18.0,
+      "fim": 22.8,
+      "texto": "Quérat: cento e dez. Quase empatou.",
+      "legenda": "CARAT: 110. Quase empatou."
+    },
+    {
+      "inicio": 23.2,
+      "fim": 28.0,
+      "texto": "Blínk: cento e vinte e um! Novo recorde.",
+      "legenda": "BLINK: 121! Novo recorde."
+    },
+    {
+      "inicio": 28.4,
+      "fim": 33.2,
+      "texto": "Ármi: cento e vinte e dois! Recorde de novo.",
+      "legenda": "ARMY: 122! Recorde de novo."
+    },
+    {
+      "inicio": 33.6,
+      "fim": 37.2,
+      "texto": "Final: ármi contra blínk, ao mesmo tempo.",
+      "legenda": "Final: ARMY contra BLINK, ao mesmo tempo."
+    },
+    {
+      "inicio": 37.6,
+      "fim": 41.2,
+      "texto": "O estádio inteiro tremendo..."
+    },
+    {
+      "inicio": 41.6,
+      "fim": 45.2,
+      "texto": "Cento e trinta decibéis. É o limite da dor.",
+      "legenda": "130 decibéis. É o limite da dor."
+    },
+    {
+      "inicio": 45.6,
+      "fim": 49.6,
+      "texto": "O confete tá pronto... mas quem levou?"
+    },
+    {
+      "inicio": 50.0,
+      "fim": 55.4,
+      "texto": "Qual fandom leva o milhão? Defende o teu nos comentários!"
+    },
+    {
+      "inicio": 55.8,
+      "fim": 59.6,
+      "texto": "Spoiler: ninguém vai aceitar perder."
+    },
+    {
+      "inicio": 60.6,
+      "fim": 62.0,
+      "texto": "Três, dois, um..."
+    }
+  ],
+  "humor": [
+    [
+      0,
+      1.6
+    ],
+    [
+      3.6,
+      1.2
+    ],
+    [
+      7.6,
+      1.4
+    ],
+    [
+      12.8,
+      0.8
+    ],
+    [
+      18,
+      1.0
+    ],
+    [
+      23.2,
+      1.8
+    ],
+    [
+      28.4,
+      1.8
+    ],
+    [
+      33.6,
+      1.4
+    ],
+    [
+      41.6,
+      0.6
+    ],
+    [
+      45.6,
+      1.2
+    ],
+    [
+      50,
+      1.0
+    ],
+    [
+      55.8,
+      1.6
+    ],
+    [
+      62,
+      1.6
+    ]
+  ],
+  "panico": [
+    [
+      0,
+      0
+    ],
+    [
+      10,
+      0.3
+    ],
+    [
+      15,
+      0.6
+    ],
+    [
+      23.2,
+      0.4
+    ],
+    [
+      26,
+      0.9
+    ],
+    [
+      28.4,
+      0.5
+    ],
+    [
+      31,
+      1
+    ],
+    [
+      33.6,
+      0.3
+    ],
+    [
+      41.6,
+      1
+    ],
+    [
+      45.2,
+      0
+    ],
+    [
+      62,
+      0
+    ]
+  ],
+  "balanca": [
+    [
+      0,
+      0
+    ],
+    [
+      3.6,
+      0
+    ],
+    [
+      3.8,
+      0.7
+    ],
+    [
+      7.4,
+      0.7
+    ],
+    [
+      7.6,
+      0
+    ],
+    [
+      62,
+      0
+    ]
+  ],
+  "abaixa": [
+    [
+      0,
+      0
+    ],
+    [
+      41.4,
+      0
+    ],
+    [
+      41.8,
+      0.6
+    ],
+    [
+      45.2,
+      0.6
+    ],
+    [
+      45.6,
+      0
+    ],
+    [
+      62,
+      0
+    ]
+  ],
+  "sustos": [
+    0.3,
+    25.6,
+    30.8,
+    41.6,
+    45.6
+  ]
+}

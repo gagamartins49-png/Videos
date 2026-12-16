@@ -1,16 +1,9 @@
 [
  {
-  "run": 49692595867,
-  "artifact": "short_fandoms_mesmo_predio",
-  "branch": "entrega-predio",
-  "tag": "short-predio",
-  "titulo": "Projeto E se? #026 — E se todos os fandoms de K-pop morassem no mesmo prédio por 30 dias?"
- },
- {
-  "run": 49696483325,
-  "artifact": "short_menos_30_graus",
-  "branch": "entrega-frio",
-  "tag": "short-frio",
-  "titulo": "Projeto E se? #027 — E se a temperatura caísse 30 graus em 1 hora?"
+  "run": 49699115250,
+  "artifact": "short_fandom_barulhento",
+  "branch": "entrega-grito",
+  "tag": "short-grito",
+  "titulo": "Projeto E se? #028 — E se o fandom mais barulhento ganhasse 1 milhão?"
  }
 ]

@@ -63,6 +63,8 @@ on:
       - '.github/workflows/render-short-troca.yml'
       - 'short_raio/**'
       - '.github/workflows/render-short-raio.yml'
+      - 'short_noel/**'
+      - '.github/workflows/render-short-noel.yml'
       - 'short_sono/**'
       - '.github/workflows/render-short-sono.yml'
       - '.github/workflows/render-short-shopping.yml'

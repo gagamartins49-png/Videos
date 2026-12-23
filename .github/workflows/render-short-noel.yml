@@ -2,7 +2,7 @@ name: Renderizar Short — e se o Papai Noel tivesse só 1 hora? (low poly, 9:16
 
 # Projeto E se? • Experimento #032 • protagonista: O Interrogador.
 # Quadros JPEG vão direto (stdin/pipe) para o FFmpeg — nada é salvo em disco.
-# O vídeo é dividido em partes paralelas e unido no final em short_noel_10_metros.mp4.
+# O vídeo é dividido em partes paralelas e unido no final em short_papai_noel_1_hora.mp4.
 
 on:
   workflow_dispatch:
@@ -118,7 +118,7 @@ jobs:
           retention-days: 2
 
   montar:
-    name: Montar short_noel_10_metros.mp4
+    name: Montar short_papai_noel_1_hora.mp4
     needs: [audio, render]
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -151,7 +151,7 @@ jobs:
           ls build/partes/parte_*.mp4 | sort -V | sed "s#^#file '$PWD/#; s#\$#'#" > build/lista.txt
           cat build/lista.txt
           ffmpeg -y -v error -f concat -safe 0 -i build/lista.txt -c copy build/video_mudo.mp4
-          for pair in "audio_short.wav:short_noel_10_metros.mp4" "audio_short_sem_narracao.wav:short_noel_10_metros_sem_narracao.mp4"; do
+          for pair in "audio_short.wav:short_papai_noel_1_hora.mp4" "audio_short_sem_narracao.wav:short_papai_noel_1_hora_sem_narracao.mp4"; do
             a="${pair%%:*}"; o="${pair##*:}"
             ffmpeg -y -v error -i build/video_mudo.mp4 -i "build/audio/$a" -map 0:v:0 -map 1:a:0 -c:v copy \
               -c:a aac -b:a 192k -ar 44100 -t 62 -movflags +faststart "$o"
@@ -160,10 +160,10 @@ jobs:
       - name: Salvar MP4 como Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: short_noel_10_metros
+          name: short_papai_noel_1_hora
           path: |
-            short_noel_10_metros.mp4
-            short_noel_10_metros_sem_narracao.mp4
+            short_papai_noel_1_hora.mp4
+            short_papai_noel_1_hora_sem_narracao.mp4
           compression-level: 0
           retention-days: 30
       - name: Entregar no branch "entrega-noel" (link direto, cópia leve < 100 MB)
@@ -172,7 +172,7 @@ jobs:
         run: |
           set -e
           rm -rf entrega && mkdir entrega
-          for f in short_noel_10_metros.mp4 short_noel_10_metros_sem_narracao.mp4; do
+          for f in short_papai_noel_1_hora.mp4 short_papai_noel_1_hora_sem_narracao.mp4; do
             ffmpeg -y -v error -i "$f" -c:v libx264 -preset slow -crf 20 -maxrate 10M -bufsize 20M -pix_fmt yuv420p -c:a copy -movflags +faststart "entrega/$f"
             if [ "$(stat -c %s "entrega/$f")" -gt 95000000 ]; then ffmpeg -y -v error -i "$f" -c:v libx264 -preset slow -crf 24 -maxrate 8M -bufsize 16M -pix_fmt yuv420p -c:a copy -movflags +faststart "entrega/$f"; fi
           done
@@ -186,7 +186,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete short-noel --yes --cleanup-tag -R "$GITHUB_REPOSITORY" || true
-          gh release create short-noel short_noel_10_metros.mp4 short_noel_10_metros_sem_narracao.mp4 -R "$GITHUB_REPOSITORY" \
+          gh release create short-noel short_papai_noel_1_hora.mp4 short_papai_noel_1_hora_sem_narracao.mp4 -R "$GITHUB_REPOSITORY" \
             --target "${GITHUB_SHA}" \
             --title "Projeto E se? #032 — E se o Papai Noel tivesse só 1 hora para entregar todos os presentes do mundo? (Short 9:16, 3D)" \
-            --notes "Renderizado automaticamente a partir do commit ${GITHUB_SHA}. short_noel_10_metros.mp4 = com narração; short_noel_10_metros_sem_narracao.mp4 = só música e efeitos. Personagens genéricos e estilizados (sem rostos reais), estúdio genérico, música própria."
+            --notes "Renderizado automaticamente a partir do commit ${GITHUB_SHA}. short_papai_noel_1_hora.mp4 = com narração; short_papai_noel_1_hora_sem_narracao.mp4 = só música e efeitos. Personagens genéricos e estilizados (sem rostos reais), estúdio genérico, música própria."

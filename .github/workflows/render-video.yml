@@ -65,6 +65,8 @@ on:
       - '.github/workflows/render-short-raio.yml'
       - 'short_noel/**'
       - '.github/workflows/render-short-noel.yml'
+      - 'short_bts_inicio/**'
+      - '.github/workflows/render-short-bts-inicio.yml'
       - 'short_sono/**'
       - '.github/workflows/render-short-sono.yml'
       - '.github/workflows/render-short-shopping.yml'

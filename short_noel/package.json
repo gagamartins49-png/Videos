@@ -1,0 +1,12 @@
+{
+  "name": "projeto-e-se-short-noel",
+  "private": true,
+  "type": "module",
+  "description": "Renderiza o Short 9:16 'E se o Papai Noel tivesse só 1 hora para entregar todos os presentes do mundo?' (low poly) (Playwright + FFmpeg via pipe).",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}

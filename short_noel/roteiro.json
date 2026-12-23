@@ -1,0 +1,254 @@
+{
+  "titulo": "E se o Papai Noel tivesse só 1 hora para entregar todos os presentes do mundo?",
+  "projeto": "PROJETO E SE?",
+  "experimento": "032",
+  "arquivo": "short_papai_noel_1_hora",
+  "largura": 1080,
+  "altura": 1920,
+  "fps": 30,
+  "duracao": 62,
+  "qualidade3d": 1.5,
+  "voz": "pt-BR-AntonioNeural",
+  "velocidade": "+2%",
+  "tom": "+0Hz",
+  "narracao_natural": true,
+  "frases": [
+    {
+      "inicio": 0.0,
+      "fim": 3.6,
+      "texto": "E se o Papai Noel tivesse só uma hora pra entregar tudo?",
+      "legenda": "E se o Papai Noel tivesse só 1 hora pra entregar tudo?"
+    },
+    {
+      "inicio": 3.9,
+      "fim": 8.0,
+      "texto": "Quase um bilhão de casas. Uma hora no relógio.",
+      "legenda": "Quase 1 bilhão de casas. 1 hora no relógio."
+    },
+    {
+      "inicio": 8.2,
+      "fim": 12.8,
+      "texto": "Pra dar tempo, o trenó precisa de trinta mil quilômetros por segundo.",
+      "legenda": "Pra dar tempo, o trenó precisa de 30 mil km por segundo."
+    },
+    {
+      "inicio": 13.0,
+      "fim": 15.4,
+      "texto": "Dez por cento da velocidade da luz.",
+      "legenda": "10% da velocidade da luz."
+    },
+    {
+      "inicio": 15.6,
+      "fim": 19.0,
+      "texto": "Tóquio: presentes caindo em fila, casa por casa."
+    },
+    {
+      "inicio": 19.2,
+      "fim": 23.0,
+      "texto": "Cairo, Paris, Londres... um país a cada piscada."
+    },
+    {
+      "inicio": 23.2,
+      "fim": 26.2,
+      "texto": "São quase trezentas mil casas por segundo.",
+      "legenda": "São quase 300 mil casas por segundo."
+    },
+    {
+      "inicio": 26.4,
+      "fim": 29.4,
+      "texto": "Mas nessa velocidade, o ar vira uma parede."
+    },
+    {
+      "inicio": 29.6,
+      "fim": 33.4,
+      "texto": "O atrito esquenta o trenó... e ele começa a pegar fogo."
+    },
+    {
+      "inicio": 33.6,
+      "fim": 37.6,
+      "texto": "Rio, Nova York, Cidade do México... faltam dez minutos.",
+      "legenda": "Rio, Nova York, Cidade do México... faltam 10 minutos."
+    },
+    {
+      "inicio": 37.8,
+      "fim": 41.0,
+      "texto": "As renas no limite. O saco quase vazio."
+    },
+    {
+      "inicio": 41.2,
+      "fim": 44.0,
+      "texto": "Último minuto. Falta uma casa só.",
+      "legenda": "Último minuto. Falta 1 casa só."
+    },
+    {
+      "inicio": 44.3,
+      "fim": 48.0,
+      "texto": "Ele chega exausto, com o trenó soltando fumaça..."
+    },
+    {
+      "inicio": 48.2,
+      "fim": 51.4,
+      "texto": "...e coloca o último presente faltando um segundo.",
+      "legenda": "...e coloca o último presente faltando 1 segundo."
+    },
+    {
+      "inicio": 51.6,
+      "fim": 55.1,
+      "texto": "Na física de verdade, o trenó teria derretido logo no começo."
+    },
+    {
+      "inicio": 55.3,
+      "fim": 60.4,
+      "texto": "Ele conseguiria? Comenta aí!"
+    },
+    {
+      "inicio": 60.6,
+      "fim": 62.0,
+      "texto": "Uma hora no relógio...",
+      "legenda": "1 hora no relógio..."
+    }
+  ],
+  "humor": [
+    [
+      0,
+      0.8
+    ],
+    [
+      3.8,
+      0.6
+    ],
+    [
+      8.2,
+      1.0
+    ],
+    [
+      15.4,
+      1.2
+    ],
+    [
+      26.2,
+      0.3
+    ],
+    [
+      33.4,
+      0.6
+    ],
+    [
+      41,
+      0.4
+    ],
+    [
+      48.6,
+      1.4
+    ],
+    [
+      51.6,
+      0.6
+    ],
+    [
+      55.3,
+      1.3
+    ],
+    [
+      62,
+      0.8
+    ]
+  ],
+  "panico": [
+    [
+      0,
+      0.3
+    ],
+    [
+      8.2,
+      0.6
+    ],
+    [
+      13,
+      0.4
+    ],
+    [
+      26.4,
+      0.8
+    ],
+    [
+      29.6,
+      1
+    ],
+    [
+      33.4,
+      0.5
+    ],
+    [
+      41,
+      0.9
+    ],
+    [
+      48.6,
+      0.2
+    ],
+    [
+      62,
+      0.3
+    ]
+  ],
+  "balanca": [
+    [
+      0,
+      0
+    ],
+    [
+      49.4,
+      0
+    ],
+    [
+      49.8,
+      0.8
+    ],
+    [
+      51.4,
+      0.8
+    ],
+    [
+      51.6,
+      0
+    ],
+    [
+      62,
+      0
+    ]
+  ],
+  "abaixa": [
+    [
+      0,
+      0
+    ],
+    [
+      29.6,
+      0
+    ],
+    [
+      30,
+      0.6
+    ],
+    [
+      33.2,
+      0.6
+    ],
+    [
+      33.4,
+      0
+    ],
+    [
+      62,
+      0
+    ]
+  ],
+  "sustos": [
+    1.5,
+    9.3,
+    29.6,
+    41.2,
+    49.6
+  ]
+}

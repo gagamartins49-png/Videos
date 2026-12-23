@@ -1,0 +1,225 @@
+{
+  "titulo": "Como eles começaram: Billie Eilish (parte 1)",
+  "projeto": "PROJETO E SE?",
+  "experimento": "034",
+  "arquivo": "short_como_comecou_billie_parte1",
+  "largura": 1080,
+  "altura": 1920,
+  "fps": 30,
+  "duracao": 70,
+  "qualidade3d": 1.5,
+  "voz": "pt-BR-AntonioNeural",
+  "velocidade": "+2%",
+  "tom": "+0Hz",
+  "narracao_natural": true,
+  "frases": [
+    {
+      "inicio": 0.0,
+      "fim": 3.6,
+      "texto": "Ela tinha treze anos e gravou uma música no quarto.",
+      "legenda": "Ela tinha 13 anos e gravou uma música no quarto."
+    },
+    {
+      "inicio": 3.9,
+      "fim": 8.4,
+      "texto": "Foi assim que a Bíli Áilish começou. Numa casinha em Los Ângeles.",
+      "legenda": "Foi assim que a Billie Eilish começou. Numa casinha em Los Angeles."
+    },
+    {
+      "inicio": 8.7,
+      "fim": 12.4,
+      "texto": "O irmão mais velho, Fínias, produzia música no próprio quarto.",
+      "legenda": "O irmão mais velho, Finneas, produzia música no próprio quarto."
+    },
+    {
+      "inicio": 12.6,
+      "fim": 17.7,
+      "texto": "Um microfone simples, um computador, e a voz dela.",
+      "legenda": "Um microfone simples, um computador, e a voz dela."
+    },
+    {
+      "inicio": 18.2,
+      "fim": 21.8,
+      "texto": "A música era pra aula de dança dela.",
+      "legenda": "A música era pra aula de dança dela."
+    },
+    {
+      "inicio": 22.0,
+      "fim": 24.9,
+      "texto": "A professora pediu, e eles gravaram Óushan Áis.",
+      "legenda": "A professora pediu, e eles gravaram Ocean Eyes."
+    },
+    {
+      "inicio": 25.2,
+      "fim": 30.8,
+      "texto": "Pra professora conseguir ouvir, eles subiram numa plataforma de música.",
+      "legenda": "Pra professora conseguir ouvir, eles subiram numa plataforma de música."
+    },
+    {
+      "inicio": 31.2,
+      "fim": 34.8,
+      "texto": "E aí, os plays começaram a subir.",
+      "legenda": "E aí, os plays começaram a subir."
+    },
+    {
+      "inicio": 35.0,
+      "fim": 39.3,
+      "texto": "Curtidas, comentários, mensagens de gente que ela nunca viu.",
+      "legenda": "Curtidas, comentários, mensagens de gente que ela nunca viu."
+    },
+    {
+      "inicio": 39.6,
+      "fim": 43.8,
+      "texto": "Até gravadoras começaram a ligar.",
+      "legenda": "Até gravadoras começaram a ligar."
+    },
+    {
+      "inicio": 44.4,
+      "fim": 47.6,
+      "texto": "Os dois mal conseguiam acreditar.",
+      "legenda": "Os dois mal conseguiam acreditar."
+    },
+    {
+      "inicio": 47.9,
+      "fim": 50.9,
+      "texto": "E aquele quarto virou o estúdio deles por anos.",
+      "legenda": "E aquele quarto virou o estúdio deles por anos."
+    },
+    {
+      "inicio": 51.3,
+      "fim": 54.6,
+      "texto": "Anos depois, a mesma garota...",
+      "legenda": "Anos depois, a mesma garota..."
+    },
+    {
+      "inicio": 54.9,
+      "fim": 58.6,
+      "texto": "cantando pra multidões enormes, no mundo inteiro.",
+      "legenda": "cantando pra multidões enormes, no mundo inteiro."
+    },
+    {
+      "inicio": 58.9,
+      "fim": 63.8,
+      "texto": "E o irmão continua do lado dela, no palco.",
+      "legenda": "E o irmão continua do lado dela, no palco."
+    },
+    {
+      "inicio": 64.3,
+      "fim": 68.4,
+      "texto": "Tudo começou com uma música pra aula de dança... Parte dois amanhã?",
+      "legenda": "Tudo começou com uma música pra aula de dança... Parte 2 amanhã?"
+    },
+    {
+      "inicio": 68.7,
+      "fim": 70.0,
+      "texto": "Lá no quarto.",
+      "legenda": "Lá no quarto."
+    }
+  ],
+  "humor": [
+    [
+      0,
+      0.6
+    ],
+    [
+      3.8,
+      0.5
+    ],
+    [
+      8.6,
+      0.7
+    ],
+    [
+      18,
+      0.9
+    ],
+    [
+      25,
+      0.6
+    ],
+    [
+      31,
+      1.0
+    ],
+    [
+      37,
+      1.5
+    ],
+    [
+      44,
+      1.8
+    ],
+    [
+      51,
+      1.2
+    ],
+    [
+      64.2,
+      1.0
+    ],
+    [
+      70,
+      0.6
+    ]
+  ],
+  "panico": [
+    [
+      0,
+      0.1
+    ],
+    [
+      39.6,
+      0.5
+    ],
+    [
+      44,
+      0.2
+    ],
+    [
+      70,
+      0.1
+    ]
+  ],
+  "balanca": [
+    [
+      0,
+      0
+    ],
+    [
+      44,
+      0
+    ],
+    [
+      44.4,
+      0.8
+    ],
+    [
+      50.8,
+      0.8
+    ],
+    [
+      51,
+      0
+    ],
+    [
+      70,
+      0
+    ]
+  ],
+  "abaixa": [
+    [
+      0,
+      0
+    ],
+    [
+      70,
+      0
+    ]
+  ],
+  "sustos": [
+    3.9,
+    29.2,
+    37.2,
+    39.6
+  ]
+}

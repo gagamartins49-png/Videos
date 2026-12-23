@@ -1,0 +1,12 @@
+{
+  "name": "projeto-e-se-short-billie-inicio",
+  "private": true,
+  "type": "module",
+  "description": "Renderiza o Short 9:16 'Como eles começaram: Billie Eilish (parte 1)' (low poly) (Playwright + FFmpeg via pipe).",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}

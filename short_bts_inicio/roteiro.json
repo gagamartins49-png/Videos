@@ -64,11 +64,11 @@
     {
       "inicio": 31.2,
       "fim": 35.0,
-      "texto": "De dia, aula. De noite, treino de dança até de madrugada.",
-      "legenda": "De dia, aula. De noite, treino de dança até de madrugada."
+      "texto": "De dia, aula. De noite, treino até de madrugada.",
+      "legenda": "De dia, aula. De noite, treino até de madrugada."
     },
     {
-      "inicio": 35.3,
+      "inicio": 35.6,
       "fim": 38.8,
       "texto": "Repetiam a mesma coreografia até ficar perfeita.",
       "legenda": "Repetiam a mesma coreografia até ficar perfeita."
@@ -110,10 +110,10 @@
       "legenda": "lotando estádios inteiros, pintados de roxo."
     },
     {
-      "inicio": 64.4,
+      "inicio": 64.3,
       "fim": 68.4,
-      "texto": "E pensar que quase não aconteceu... Quer a parte dois? Comenta aí!",
-      "legenda": "E pensar que quase não aconteceu... Quer a parte 2? Comenta aí!"
+      "texto": "E pensar que quase não aconteceu... Parte dois amanhã?",
+      "legenda": "E pensar que quase não aconteceu... Parte 2 amanhã?"
     },
     {
       "inicio": 68.7,

@@ -6,7 +6,7 @@
   "largura": 1080,
   "altura": 1920,
   "fps": 30,
-  "duracao": 70,
+  "duracao": 76,
   "qualidade3d": 1.5,
   "voz": "pt-BR-AntonioNeural",
   "velocidade": "+2%",
@@ -15,109 +15,109 @@
   "frases": [
     {
       "inicio": 0.0,
-      "fim": 3.6,
+      "fim": 4.0,
       "texto": "Sete desconhecidos. Um dormitório minúsculo.",
       "legenda": "7 desconhecidos. 1 dormitório minúsculo."
     },
     {
-      "inicio": 3.9,
-      "fim": 8.4,
-      "texto": "Assim começou o Bi Ti És. Numa empresinha quase falida de Seul.",
-      "legenda": "Assim começou o BTS. Numa empresinha quase falida de Seul."
+      "inicio": 4.4,
+      "fim": 10.1,
+      "texto": "Seul, dois mil e dez. Uma empresa pequena e cheia de dívidas decidiu montar um grupo.",
+      "legenda": "Seul, 2010. Uma empresa pequena e cheia de dívidas decidiu montar um grupo."
     },
     {
-      "inicio": 8.7,
-      "fim": 12.0,
-      "texto": "Primeiro chegou o érre ême, em dois mil e dez.",
-      "legenda": "Primeiro chegou o RM, em 2010."
+      "inicio": 10.5,
+      "fim": 13.8,
+      "texto": "O primeiro foi o Ár Émi, um garoto que escrevia rap.",
+      "legenda": "O primeiro foi o RM, um garoto que escrevia rap."
     },
     {
-      "inicio": 12.2,
-      "fim": 15.8,
-      "texto": "Depois o Suga, e o Jei Rôup, que dançava na rua.",
-      "legenda": "Depois o Suga, e o J-Hope, que dançava na rua."
+      "inicio": 14.0,
+      "fim": 17.0,
+      "texto": "Depois veio o Xúga, que fazia as próprias batidas.",
+      "legenda": "Depois veio o Suga, que fazia as próprias batidas."
     },
     {
-      "inicio": 16.0,
-      "fim": 19.6,
-      "texto": "Em dois mil e onze, Djin, Vi, e o caçula Djângkuk.",
-      "legenda": "Em 2011, Jin, V, e o caçula Jungkook."
+      "inicio": 17.2,
+      "fim": 19.9,
+      "texto": "E o Djêi Rôup, que dançava na rua.",
+      "legenda": "E o J-Hope, que dançava na rua."
     },
     {
-      "inicio": 19.8,
-      "fim": 22.4,
-      "texto": "Por último, em dois mil e doze, Djimín.",
-      "legenda": "Por último, em 2012, Jimin."
+      "inicio": 20.1,
+      "fim": 23.2,
+      "texto": "O Djin foi chamado na rua, por causa do visual.",
+      "legenda": "O Jin foi chamado na rua, por causa do visual."
     },
     {
-      "inicio": 22.7,
-      "fim": 26.6,
-      "texto": "Os sete dividiam um quarto apertado, com beliche e colchão no chão.",
-      "legenda": "Os 7 dividiam um quarto apertado, com beliche e colchão no chão."
+      "inicio": 23.4,
+      "fim": 25.8,
+      "texto": "O Vi ficou em segredo até a estreia.",
+      "legenda": "O V ficou em segredo até a estreia."
     },
     {
-      "inicio": 26.9,
-      "fim": 30.8,
-      "texto": "Sem espaço, sem privacidade, e quase sem dinheiro.",
-      "legenda": "Sem espaço, sem privacidade, e quase sem dinheiro."
+      "inicio": 26.0,
+      "fim": 28.5,
+      "texto": "O Djãngkúk chegou com só treze anos.",
+      "legenda": "O Jungkook chegou com só 13 anos."
     },
     {
-      "inicio": 31.2,
-      "fim": 35.0,
-      "texto": "De dia, aula. De noite, treino até de madrugada.",
-      "legenda": "De dia, aula. De noite, treino até de madrugada."
+      "inicio": 28.7,
+      "fim": 31.3,
+      "texto": "E por último, em dois mil e doze, o Djimín.",
+      "legenda": "E por último, em 2012, o Jimin."
     },
     {
-      "inicio": 35.6,
-      "fim": 38.8,
-      "texto": "Repetiam a mesma coreografia até ficar perfeita.",
-      "legenda": "Repetiam a mesma coreografia até ficar perfeita."
+      "inicio": 31.8,
+      "fim": 34.9,
+      "texto": "Os sete foram morar juntos, num quarto apertado.",
+      "legenda": "Os 7 foram morar juntos, num quarto apertado."
     },
     {
-      "inicio": 39.2,
-      "fim": 44.6,
-      "texto": "Comiam juntos numa mesinha minúscula, dividindo tudo entre os sete.",
-      "legenda": "Comiam juntos numa mesinha minúscula, dividindo tudo entre os 7."
+      "inicio": 35.3,
+      "fim": 40.6,
+      "texto": "Beliche, colchão no chão, e quase nenhuma privacidade.",
+      "legenda": "Beliche, colchão no chão, e quase nenhuma privacidade."
     },
     {
-      "inicio": 45.2,
-      "fim": 50.6,
-      "texto": "E à noite, olhando a cidade pela janela, sonhavam com um palco.",
-      "legenda": "E à noite, olhando a cidade pela janela, sonhavam com um palco."
+      "inicio": 41.3,
+      "fim": 44.9,
+      "texto": "De dia, escola. De noite, treino até de madrugada.",
+      "legenda": "De dia, escola. De noite, treino até de madrugada."
     },
     {
-      "inicio": 51.2,
-      "fim": 54.6,
-      "texto": "Treze de junho de dois mil e treze. A estreia.",
-      "legenda": "13 de junho de 2013. A estreia."
+      "inicio": 45.3,
+      "fim": 50.2,
+      "texto": "Muita gente desistiu no caminho. Eles não.",
+      "legenda": "Muita gente desistiu no caminho. Eles não."
     },
     {
-      "inicio": 54.9,
-      "fim": 57.9,
-      "texto": "Palco pequeno. Pouca gente na plateia.",
-      "legenda": "Palco pequeno. Pouca gente na plateia."
+      "inicio": 50.8,
+      "fim": 56.5,
+      "texto": "O dinheiro era contado. Eles dividiam tudo, até a comida.",
+      "legenda": "O dinheiro era contado. Eles dividiam tudo, até a comida."
     },
     {
-      "inicio": 58.3,
-      "fim": 61.0,
-      "texto": "Anos depois, os mesmos sete...",
-      "legenda": "Anos depois, os mesmos 7..."
+      "inicio": 57.1,
+      "fim": 63.1,
+      "texto": "E à noite, olhando a cidade, sonhavam com um palco só deles.",
+      "legenda": "E à noite, olhando a cidade, sonhavam com um palco só deles."
     },
     {
-      "inicio": 61.2,
-      "fim": 64.0,
-      "texto": "lotando estádios inteiros, pintados de roxo.",
-      "legenda": "lotando estádios inteiros, pintados de roxo."
+      "inicio": 63.7,
+      "fim": 69.2,
+      "texto": "Até que a data foi marcada: treze de junho de dois mil e treze.",
+      "legenda": "Até que a data foi marcada: 13 de junho de 2013."
     },
     {
-      "inicio": 64.3,
-      "fim": 68.4,
+      "inicio": 69.7,
+      "fim": 74.4,
       "texto": "E pensar que quase não aconteceu... Parte dois amanhã?",
       "legenda": "E pensar que quase não aconteceu... Parte 2 amanhã?"
     },
     {
-      "inicio": 68.7,
-      "fim": 70.0,
+      "inicio": 74.7,
+      "fim": 76.0,
       "texto": "Tudo começou assim.",
       "legenda": "Tudo começou assim."
     }
@@ -128,43 +128,43 @@
       0.6
     ],
     [
-      3.8,
+      4.2,
       0.5
     ],
     [
-      8.6,
+      10.4,
       1.0
     ],
     [
-      22,
+      31.6,
       0.5
     ],
     [
-      31,
+      41,
       0.9
     ],
     [
-      39,
-      0.7
-    ],
-    [
-      45,
+      45.3,
       0.4
     ],
     [
-      51,
-      0.8
+      50.5,
+      0.7
     ],
     [
-      58,
-      1.6
+      56.8,
+      0.5
     ],
     [
-      64.2,
+      63.4,
       1.2
     ],
     [
-      70,
+      69.4,
+      1.1
+    ],
+    [
+      76,
       0.6
     ]
   ],
@@ -174,27 +174,23 @@
       0.1
     ],
     [
-      3.8,
+      4.2,
       0.3
     ],
     [
-      22,
+      31.6,
       0.4
     ],
     [
-      31,
+      45.3,
+      0.5
+    ],
+    [
+      50.5,
       0.2
     ],
     [
-      51,
-      0.3
-    ],
-    [
-      58,
-      0.1
-    ],
-    [
-      70,
+      76,
       0.1
     ]
   ],
@@ -204,23 +200,23 @@
       0
     ],
     [
-      58,
+      65.4,
       0
     ],
     [
-      59.6,
+      65.8,
       0.8
     ],
     [
-      64,
+      69.2,
       0.8
     ],
     [
-      64.2,
+      69.4,
       0
     ],
     [
-      70,
+      76,
       0
     ]
   ],
@@ -230,14 +226,14 @@
       0
     ],
     [
-      70,
+      76,
       0
     ]
   ],
   "sustos": [
-    3.9,
-    8.8,
-    51.0,
-    59.6
+    4.3,
+    11.2,
+    45.3,
+    65.6
   ]
 }

@@ -11,23 +11,25 @@ export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 export const lerp = (a, b, t) => a + (b - a) * t;
 
-export const DUR = 70;
+export const DUR = 76;
 export const CENAS = [
-  ['gancho', 0, 3.8], ['empresa', 3.8, 8.6], ['chegada', 8.6, 22.0], ['dorm', 22.0, 31.0], ['treino', 31.0, 39.0], ['mesa', 39.0, 45.0],
-  ['janela', 45.0, 51.0], ['estreia', 51.0, 58.0], ['estadio', 58.0, 64.2], ['final', 64.2, 69.0], ['volta', 69.0, 70.01],
+  ['gancho', 0, 4.2], ['empresa', 4.2, 10.4], ['chegada', 10.4, 31.6], ['dorm', 31.6, 41.0], ['treino', 41.0, 50.5], ['mesa', 50.5, 56.8],
+  ['janela', 56.8, 63.4], ['vespera', 63.4, 69.4], ['final', 69.4, 75.0], ['volta', 75.0, 76.01],
 ];
 // ordem de chegada (fatos públicos): RM primeiro (2010) ... Jimin por último (2012)
 export const MEMBROS = [
   { nome: 'RM', ano: '2010', sub: 'O PRIMEIRO • ESCREVIA RAP' },
   { nome: 'SUGA', ano: '2010', sub: 'PRODUZIA AS PRÓPRIAS BATIDAS' },
   { nome: 'J-HOPE', ano: '2010', sub: 'DANÇARINO DE RUA' },
-  { nome: 'JIN', ano: '2011', sub: 'CHAMADO NA RUA' },
+  { nome: 'JIN', ano: '2011', sub: 'CHAMADO NA RUA PELO VISUAL' },
   { nome: 'V', ano: '2011', sub: 'MANTIDO EM SEGREDO' },
   { nome: 'JUNGKOOK', ano: '2011', sub: 'O CAÇULA, COM 13 ANOS' },
   { nome: 'JIMIN', ano: '2012', sub: 'O ÚLTIMO A ENTRAR' },
 ];
-export const CHEGA0 = 8.8, CHEGA_DT = 1.86;   // membro k chega em CHEGA0 + k * CHEGA_DT
-export const EV = { titulo: 0.05, empresa: 3.8, chegada: CHEGA0, dorm: 22.0, treino: 31.0, mesa: 39.0, janela: 45.0, estreia: 51.0, palmas: 53.2, vira: 58.0, estadio: 59.6, final: 64.2, enquete: 64.2, volta: 69.0 };
+// instante em que cada um chega ao seu lugar (sincronizado com a narração)
+export const CHEGA = [11.2, 14.6, 17.8, 20.6, 23.8, 26.4, 29.2];
+export const CHEGA0 = CHEGA[0], CHEGA_DT = 2.9;
+export const EV = { titulo: 0.05, empresa: 4.2, chegada: CHEGA[0], dorm: 31.6, treino: 41.0, desistem: 45.2, mesa: 50.5, janela: 56.8, vespera: 63.4, data: 64.0, final: 69.4, enquete: 69.4, volta: 75.0 };
 
 // ------------------------------------------------------------------ câmeras
 function camera(nome, t, t0, t1) {
@@ -35,15 +37,16 @@ function camera(nome, t, t0, t1) {
   switch (nome) {
     case 'gancho': return [[2.0 - 0.3 * k, 2.05 + 0.2 * k, 3.1 + 0.6 * k], [-0.7, 0.85, -0.4], 64, 3.4, 3];
     case 'volta': return [[2.0, 2.05, 3.1], [-0.7, 0.85, -0.4], 64, 3.4, 3];
-    case 'empresa': return [[100 + 6.5 - 2.5 * k, 2.2 + 1.2 * (1 - k), 11 - 3 * k], [100 - 0.5, 3.2, 0], 50, 9, 6];
-    case 'chegada': return [[100 + 1.2 - 0.6 * k, 1.75, 8.6 - 1.4 * k], [100 - 0.2, 1.45, 0.8], 44, 7.6 - 1.4 * k, 4];
+    case 'empresa': return [[100 + 6.5 - 5.3 * k, 2.2 + 1.2 * (1 - k) - 0.45 * k, 11 - 2.4 * k], [100 - 0.5 + 0.3 * k, 3.2 - 1.75 * k, 0.8 * k], 50 - 6 * k, 9 - 1.4 * k, 6 - 2 * k];
+    case 'chegada': return [[100 + 1.2 - 0.6 * k, 1.75 + 0.45 * k, 8.6 - 1.0 * k], [100 - 0.2, 1.45 - 0.05 * k, 0.8], 44, 7.6 - 1.0 * k, 4];
     case 'dorm': return [[1.9 - 0.5 * k, 1.85 - 0.2 * k, 3.4 - 0.5 * k], [-0.4, 0.95, -0.7], 60, 3.4, 2.6];
-    case 'treino': { const a = 0.35 * Math.sin(u * 2.2); return [[200 + 4.6 * Math.sin(a), 1.5, 5.8 * Math.cos(a)], [200, 1.0, -0.4], 52, 5.8, 3.5]; }
+    case 'treino': { if (t < 45.3) { const v = smooth(41, 45.3, t); return [[200 + 1.7 - 1.2 * v, 1.5, -2.45], [200 - 0.15, 1.05, 1.0], 62, 3.0, 3.5]; } const a = 0.3 * Math.sin((t - 45.3) * 0.5); return [[200 + 4.0 * Math.sin(a), 1.5, 5.6 * Math.cos(a)], [200, 1.1, -0.6], 50, 5.6, 3.5]; }
     case 'mesa': return [[1.25 + 0.3 * k, 2.45 - 0.15 * k, 2.55 - 0.2 * k], [0.1, 0.35, 0.25], 56, 2.8, 2.2];
     case 'janela': return [[1.2 - 0.15 * k, 1.55, 1.9 - 0.5 * k], [1.2, 1.45, -2.2], 58, 3.4, 3.0];
+    case 'vespera': return [[1.35 + 0.25 * k, 2.3 - 0.7 * k, 2.6 - 3.1 * k], [0.4 + 1.85 * k, 0.7 + 0.92 * k, -0.3 - 1.67 * k], 58 - 18 * k, 3.0 - 1.4 * k, 2.4 - 1.6 * k];
+    case 'final': return [[1.2 + 0.3 * k, 2.4 + 0.1 * k, 3.0 + 0.4 * k], [0.0, 0.7, -0.1], 58, 3.4, 3];
     case 'estreia': return [[300 + 1.8 - 0.8 * k, 2.7, 10.5 - 1.5 * k], [300, 1.7, -1.2], 46, 10, 5];
     case 'estadio': { const e = smooth(0, 1, u); return [[300 + 1.0 - 0.2 * e, 2.7 + 20.8 * e * e, 9 + 52 * e], [300, 1.7 + 2.8 * e, -1.2 - 0.8 * e], 46 + 10 * e, 0, 0]; }
-    case 'final': { const a = 0.15 * u; return [[300 + 6 * Math.sin(a) + 0.8, 23.5 - 1.5 * u, 61 - 4 * u], [300, 4.5, -2], 56, 0, 0]; }
   }
   return [[0, 2, 5], [0, 1, 0], 50];
 }

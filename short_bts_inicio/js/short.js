@@ -64,8 +64,9 @@ export async function createShort({ cfg, envelope = null }) {
     roundRect(x, y, w, 52, 26); ctx.fillStyle = 'rgba(30,14,54,0.72)'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(190,150,255,0.7)'; ctx.stroke();
     ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#ffffff'; ctx.fillText(txt1, x + 25, y + 28); ctx.fillStyle = '#c9a2ff'; ctx.fillText(txt2, x + 25 + w1, y + 28); ctx.restore(); }
   // ficha de chegada de cada membro
-  function ficha(t) { if (t < L.CHEGA0 || t > 22.2) return;
-    const k = Math.min(6, Math.floor((t - L.CHEGA0) / L.CHEGA_DT)), t0 = L.CHEGA0 + k * L.CHEGA_DT + 0.75, t1 = k === 6 ? 22.0 : t0 + L.CHEGA_DT, m = L.MEMBROS[k];
+  function ficha(t) { if (t < L.CHEGA[0] - 0.4 || t > 31.6) return;
+    let k = 0; for (let j = 0; j < 7; j++) if (t >= L.CHEGA[j] - 0.4) k = j;
+    const t0 = L.CHEGA[k] - 0.4, t1 = k === 6 ? 31.4 : L.CHEGA[k + 1] - 0.4, m = L.MEMBROS[k];
     const e = smooth(t0, t0 + 0.22, t) * (1 - smooth(t1 - 0.2, t1, t)); if (e <= 0) return;
     ctx.save(); ctx.globalAlpha = e; const x = 40 - 40 * (1 - e), y = 190, w = 620, h = 210; roundRect(x, y, w, h, 24); ctx.fillStyle = 'rgba(14,10,30,0.78)'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = k === 6 ? '#ffd27a' : '#b88aff'; ctx.stroke();
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.font = `800 26px ${F_MONO}`; ctx.fillStyle = 'rgba(232,224,255,0.85)'; ctx.fillText(`CHEGADA ${k + 1}/7  •  ${m.ano}`, x + 30, y + 46);
@@ -89,22 +90,21 @@ export async function createShort({ cfg, envelope = null }) {
     ctx.fillStyle = 'rgba(5,5,10,0.35)'; ctx.fill(); ctx.lineWidth = 14; ctx.strokeStyle = cor; ctx.stroke(); ctx.fillStyle = cor; ctx.fillText(txt, 0, 6); ctx.restore();
   }
   function drawCards(t, info) {
-    aviso('SEUL • 2010', 'EMPRESA PEQUENA E ENDIVIDADA', 3.95, 8.5, t, '#ffd27a');
-    aviso('7 GAROTOS • 1 QUARTO', 'BELICHES E COLCHÃO NO CHÃO', 22.6, 30.8, t, '#9ad8ff');
-    aviso('TREINO ATÉ DE MADRUGADA', 'A MESMA COREOGRAFIA, DE NOVO E DE NOVO', 31.2, 38.9, t, '#ff9ab8');
-    carimbo('3:00 DA MANHÃ', 33.0, 36.4, t, '#ff9ab8', 1560);
-    aviso('DINHEIRO CONTADO', 'TUDO DIVIDIDO POR 7', 39.2, 44.8, t, '#ffd27a');
-    aviso('O SONHO', 'UM PALCO SÓ DELES', 45.3, 50.8, t, '#c9a2ff');
-    carimbo('13/06/2013 • ESTREIA', 51.3, 54.8, t, '#ffffff', 440);
-    aviso('A ESTREIA', 'PALCO PEQUENO • POUCA PLATEIA', 54.9, 58.0, t, '#9ad8ff');
-    carimbo('ESTÁDIOS LOTADOS', 60.6, 64.0, t, '#c9a2ff', 440);
-    const c = smooth(L.EV.final, L.EV.final + 0.5, t) * (1 - smooth(68.6, 69.1, t));
+    aviso('SEUL • 2010', 'EMPRESA PEQUENA E ENDIVIDADA', 4.4, 10.2, t, '#ffd27a');
+    aviso('7 GAROTOS • 1 QUARTO', 'BELICHES E COLCHÃO NO CHÃO', 31.8, 40.8, t, '#9ad8ff');
+    aviso('TREINO ATÉ DE MADRUGADA', 'A MESMA COREOGRAFIA, DE NOVO E DE NOVO', 41.2, 50.3, t, '#ff9ab8');
+    carimbo('3:00 DA MANHÃ', 42.4, 45.0, t, '#ff9ab8', 1560);
+    carimbo('MUITOS DESISTIRAM', 45.3, 48.8, t, '#ffd27a', 1560);
+    aviso('DINHEIRO CONTADO', 'TUDO DIVIDIDO POR 7', 50.7, 56.6, t, '#ffd27a');
+    aviso('O SONHO', 'UM PALCO SÓ DELES', 57.0, 63.2, t, '#c9a2ff');
+    carimbo('13 DE JUNHO DE 2013', 65.6, 69.2, t, '#ff6a7a', 470);
+    const c = smooth(L.EV.final, L.EV.final + 0.5, t) * (1 - smooth(74.6, 75.1, t));
     if (c > 0) {
       ctx.save(); ctx.globalAlpha = c; ctx.translate(W / 2, 360); const s = 1 + 0.1 * Math.exp(-(t - L.EV.final) * 7); ctx.scale(s, s); ctx.rotate(-0.015);
       roundRect(-470, -170, 940, 420, 36); ctx.fillStyle = 'rgba(16,8,30,0.86)'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#c9a2ff'; ctx.stroke();
       ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#fff'; fitFont('E PENSAR QUE', 400, 74, F_TITLE, 860); ctx.fillText('E PENSAR QUE', 0, -82);
       ctx.fillStyle = '#c9a2ff'; fitFont('QUASE NÃO ACONTECEU...', 400, 96, F_TITLE, 880); ctx.fillText('QUASE NÃO ACONTECEU...', 0, 20);
-      ctx.fillStyle = '#ffd27a'; fitFont('PARTE 2 AMANHÃ?', 400, 84, F_TITLE, 860); ctx.fillText('PARTE 2 AMANHÃ?', 0, 128);
+      ctx.fillStyle = '#ffd27a'; fitFont('PARTE 2: A ESTREIA • AMANHÃ?', 400, 76, F_TITLE, 880); ctx.fillText('PARTE 2: A ESTREIA • AMANHÃ?', 0, 128);
       ctx.font = `800 32px ${F_MONO}`; ctx.fillStyle = '#ffffff'; ctx.fillText('ARMY, VOCÊ SABIA? COMENTA ⤵', 0, 200); ctx.restore();
     }
   }

@@ -2,16 +2,16 @@
 //  Cena 3D do Short "Como eles começaram: BTS — parte 1" (Projeto E se? #033)
 //  Estilo low poly polido e aconchegante: dormitório apertado com beliches e luz quente de abajur, rua de
 //  Seul ao entardecer com prédio pequeno da empresa, sala de treino com espelho (reflexo real dos
-//  dançarinos), mesinha baixa com lámen, janela com a cidade à noite, palco pequeno da estreia que vira um
-//  estádio lotado em roxo. Sete jovens estilizados e genéricos (sem rosto real, sem logo). Luz suave
+//  dançarinos), mesinha baixa com lámen, janela com a cidade à noite e a véspera da estreia (calendário de
+//  junho de 2013). Sete jovens estilizados e genéricos (sem rosto real, sem logo). Luz suave
 //  (PMREM), sombras, AO e profundidade de campo (pos.js).
 // ============================================================================
 import * as THREE from '../../vendor/three.module.min.js';
 import * as L from './linha.js';
 import { criarPos } from './pos.js';
-import { fabricaAtleta, parado, andar, danca, comemora } from './atleta.js';
+import { fabricaAtleta, parado, andar } from './atleta.js';
 
-const { clamp, smooth, lerp, EV, CHEGA0, CHEGA_DT } = L;
+const { clamp, smooth, lerp, EV, CHEGA } = L;
 const hash = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 function canvasTex(w, h, draw, rep) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; draw && draw(c.getContext('2d'), w, h);
@@ -153,6 +153,13 @@ export async function createScene({ width = 1080, height = 1920, quality = 1 }) 
     for (let k = 0; k < 12; k++) { const a = k * 0.52; const m = mesh(new THREE.TorusGeometry(0.05, 0.008, 6, 14), liso(0xf8e8a0), Math.cos(a) * 0.08, 0.505, Math.sin(a) * 0.08, mesinha, false); m.rotation.x = -Math.PI / 2; }
     for (let k = 0; k < 7; k++) { const a = k / 7 * Math.PI * 2; mesh(new THREE.CylinderGeometry(0.075, 0.05, 0.06, 18), liso(0xf4f0ea), Math.cos(a) * 0.42, 0.4, Math.sin(a) * 0.42, mesinha); const ch = mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.22, 4), liso(0xc8a070), Math.cos(a) * 0.5, 0.38, Math.sin(a) * 0.5, mesinha, false); ch.rotation.z = Math.PI / 2; ch.rotation.y = -a; }
     for (const [x, z, c] of [[0.25, -0.22, 0xd84a3a], [-0.26, 0.2, 0x6ab86a], [0.2, 0.26, 0xf4f0ea]]) mesh(new THREE.CylinderGeometry(0.07, 0.05, 0.04, 14), liso(c), x, 0.39, z, mesinha); }
+  // calendário de junho de 2013 com o dia 13 circulado (véspera da estreia)
+  const calTx = canvasTex(256, 300, (g, w, h) => { g.fillStyle = '#fbf8f2'; g.fillRect(0, 0, w, h); g.fillStyle = '#d84a5a'; g.fillRect(0, 0, w, 62); g.fillStyle = '#fff'; g.font = '800 34px "Roboto Mono", monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('JUNHO 2013', w / 2, 33);
+    g.fillStyle = '#8a8a96'; g.font = '700 16px "Roboto Mono", monospace'; ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].forEach((d, i) => g.fillText(d, 22 + i * 35, 80));
+    for (let d = 1; d <= 30; d++) { const c = (d + 5) % 7, r = Math.floor((d + 5) / 7); const x = 22 + c * 35, y = 112 + r * 36; g.fillStyle = d < 13 ? '#b8b8c0' : '#2a2a34'; g.font = '700 20px "Roboto Mono", monospace'; g.fillText(String(d), x, y);
+      if (d < 13) { g.strokeStyle = 'rgba(216,74,90,0.55)'; g.lineWidth = 2; g.beginPath(); g.moveTo(x - 10, y - 10); g.lineTo(x + 10, y + 10); g.stroke(); }
+      if (d === 13) { g.strokeStyle = '#d84a5a'; g.lineWidth = 4; g.beginPath(); g.ellipse(x, y, 19, 16, 0.1, 0, 7); g.stroke(); g.fillStyle = '#d84a5a'; g.font = '800 11px "Roboto Mono", monospace'; g.fillText('ESTREIA', x, y + 25); } } });
+  { const cal = mesh(caixaR(0.48, 0.56, 0.012, 0.004, 2), liso(0xffffff, { map: calTx, roughness: 0.7 }), 2.25, 1.62, -1.965, dorm, false); mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.02, 8), liso(0x8a8a92, { metalness: 0.6 }), 2.25, 1.93, -1.96, dorm, false).rotation.x = Math.PI / 2; }
   // cidade vista pela janela (atrás da parede do fundo)
   const cidJan = cidade(0, 0, lote(140, 3, (a, b, c) => { const x = (a - 0.5) * 120, z = -12 - b * 110; if (Math.abs(x) < 3 && z > -20) return null; return [x, z, 4 + c * 6, 6 + Math.pow(hash(a * 9 + b), 1.5) * 38, 4 + hash(c * 7) * 6]; }));
   { const ch = mesh(new THREE.PlaneGeometry(260, 260), liso(0x2a2a38), 0, -0.02, -100, scene, false); ch.rotation.x = -Math.PI / 2; }
@@ -260,71 +267,95 @@ export async function createScene({ width = 1080, height = 1920, quality = 1 }) 
   const poeira = criarPart(200), confete = criarPart(700), suor = criarPart(80), feixesP = criarPart(10);
   const feixes = [0, 1, 2, 3, 4, 5].map((k) => { const m = new THREE.Mesh(new THREE.ConeGeometry(2.2, 26, 24, 1, true).translate(0, -13, 0), new THREE.MeshBasicMaterial({ color: k % 2 ? 0xc89aff : 0x8a5aff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false })); m.position.set(-11 + k * 4.4, 15, -5); show.add(m); return m; });
 
-  // ---- poses
-  const deitado = (a, x, y, z, ry, t, i) => { a.root.position.set(x, y, z); a.root.rotation.set(-Math.PI / 2, ry, 0); a.blob.visible = false; a.pose({ aLz: 0.2, aRz: -0.2, eL: 0.3, eR: 0.3, head: -0.1 + 0.02 * Math.sin(t * 1.2 + i), headY: 0.3 * Math.sin(i * 2.1), lLz: 0.05, lRz: -0.05, torso: 0.01 * Math.sin(t * 1.6 + i) }); };
-  const sentado = (a, x, z, ry, alt, extra = {}) => { a.root.position.set(x, 0, z); a.root.rotation.set(0, ry, 0); a.blob.visible = alt < 0.1; a.pose(Object.assign({ y: -0.95 + alt + 0.1, lL: -1.5, lR: -1.5, kL: alt < 0.1 ? 2.3 : 1.5, kR: alt < 0.1 ? 2.3 : 1.5, lLz: alt < 0.1 ? 0.55 : 0.08, lRz: alt < 0.1 ? -0.55 : -0.08, aLz: 0.2, aRz: -0.2, eL: 0.5, eR: 0.5, torso: 0.1 }, extra)); };
+  // ---- poses (com braços sempre afastados do corpo: nada atravessa o moletom)
+  const seguro = (p) => { const q = { ...p }; const lz = q.aLz ?? 0.12, rz = q.aRz ?? -0.12; q.aLz = lz < 1.0 ? Math.max(lz, 0.3) : lz; q.aRz = rz > -1.0 ? Math.min(rz, -0.3) : rz; return q; };
+  M.forEach((a) => { const P0 = a.pose; a.pose = (p) => P0(seguro(p || {})); });
+  const mix = (p1, p2, k) => { const o = {}; for (const key of new Set([...Object.keys(p1), ...Object.keys(p2)])) { const d = key === 'aLz' ? 0.12 : key === 'aRz' ? -0.12 : key === 'eL' || key === 'eR' ? 0.15 : 0; o[key] = lerp(p1[key] ?? d, p2[key] ?? d, k); } return o; };
+  const respira = (t, ph) => ({ y: -0.006 * Math.sin(t * 1.9 + ph), torso: 0.02 + 0.012 * Math.sin(t * 1.9 + ph), aLz: 0.32, aRz: -0.32, eL: 0.22, eR: 0.22, headY: 0.08 * Math.sin(t * 0.6 + ph), head: 0.02 * Math.sin(t * 0.9 + ph) });
+  // caminhada sem escorregar: a fase do passo segue a distância percorrida (passo de 0,7 m)
+  const passo = (dist, ph) => { const w = dist * Math.PI / 0.7 + ph, s = Math.sin(w), c = Math.cos(w);
+    return { lL: 0.45 * s, lR: -0.45 * s, kL: 0.1 + 0.55 * Math.max(0, -c), kR: 0.1 + 0.55 * Math.max(0, c), fL: 0.15 * Math.max(0, s), fR: 0.15 * Math.max(0, -s), aLx: -0.32 * s, aRx: 0.32 * s, aLz: 0.33, aRz: -0.33, eL: 0.35 + 0.15 * Math.max(0, s), eR: 0.35 + 0.15 * Math.max(0, -s), y: -0.018 * Math.abs(c), torsoY: -0.07 * s, torso: 0.04, head: -0.02 * Math.abs(c) }; };
+  // coreografia original (8 tempos por passo, transições suaves): socos no ar, passo lateral, peito, aponta-e-inclina
+  function coreo(t, i) {
+    const b = t * 100 / 60 + 0.02 * i, frase = b / 8, m = Math.floor(frase) % 4, f = (frase % 1) * 8, ph = b * Math.PI, s = Math.sin(ph), up = Math.abs(s);
+    const mov = (m, s, up) => {
+      const pernas = { kL: 0.18 + 0.22 * up, kR: 0.18 + 0.22 * up, lL: -0.1 - 0.1 * up, lR: -0.1 - 0.1 * up, y: -0.04 - 0.05 * up };
+      if (m === 0) return { ...pernas, aRx: -0.5 - 1.5 * Math.max(0, s), eR: 1.5 - 1.2 * Math.max(0, s), aRz: -0.4, aLx: -0.5 - 1.5 * Math.max(0, -s), eL: 1.5 - 1.2 * Math.max(0, -s), aLz: 0.4, head: -0.1 * up, torsoY: 0.12 * s };
+      if (m === 1) return { ...pernas, dx: 0.16 * s, lLz: 0.12 + 0.1 * Math.max(0, -s), lRz: -0.12 - 0.1 * Math.max(0, s), aLz: 1.15 + 0.35 * s, aRz: -1.15 + 0.35 * s, eL: 0.35, eR: 0.35, rotY: 0.12 * s, headY: 0.25 * s, hipZ: 0.05 * s };
+      if (m === 2) { const c = Math.cos(ph * 0.5); return { ...pernas, torso: 0.12 * c, head: -0.14 * c, hipX: -0.05 * c, aLz: 2.3 + 0.2 * s, aRz: -2.3 + 0.2 * s, aLx: -0.15, aRx: -0.15, eL: 0.5 + 0.3 * up, eR: 0.5 + 0.3 * up, torsoZ: 0.08 * s, dx: 0.06 * s }; }
+      return { ...pernas, aRz: -1.85 - 0.2 * up, aRx: -0.55, eR: 0.15, aLz: 0.5, aLx: 0.1, eL: 0.6, torsoZ: -0.1 - 0.05 * up, hipZ: 0.05, headZ: -0.06, headY: -0.15, torsoY: 0.12, rotY: 0.1 * s, lRz: -0.18, lLz: 0.08 };
+    };
+    const p = mov(m, s, up), k = smooth(7.2, 8, f);
+    return k > 0 ? mix(p, mov((m + 1) % 4, s, up), k) : p;
+  }
+  const deitado = (a, x, y, z, ry, t, i, extra = {}) => { a.root.position.set(x, y, z); a.root.rotation.set(-Math.PI / 2, ry, 0); a.blob.visible = false; a.pose({ aLz: 0.32, aRz: -0.32, eL: 0.3, eR: 0.3, head: -0.1 + 0.02 * Math.sin(t * 1.2 + i), headY: 0.3 * Math.sin(i * 2.1), lLz: 0.05, lRz: -0.05, torso: 0.01 * Math.sin(t * 1.6 + i), ...extra }); };
+  const sentado = (a, x, z, ry, alt, extra = {}) => { a.root.position.set(x, 0, z); a.root.rotation.set(0, ry, 0); a.blob.visible = alt < 0.1; a.pose(Object.assign({ y: -0.95 + alt + 0.1, lL: -1.5, lR: -1.5, kL: alt < 0.1 ? 2.3 : 1.5, kR: alt < 0.1 ? 2.3 : 1.5, lLz: alt < 0.1 ? 0.55 : 0.08, lRz: alt < 0.1 ? -0.55 : -0.08, aLz: 0.34, aRz: -0.34, eL: 0.6, eR: 0.6, aLx: -0.35, aRx: -0.35, torso: 0.1 }, extra)); };
   const DEITA = [[-2.12, 0.42, 1.48, 0], [-2.12, 1.5, 1.48, 0], [-0.15, 0.42, -1.45, Math.PI / 2], [-0.15, 1.5, -1.45, Math.PI / 2], [2.12, 0.42, -0.6, Math.PI], [2.12, 1.5, -0.6, Math.PI], [-0.3, 0.01, 0.85, -Math.PI / 2 + 0.08]];
+  const SLOT = [[-0.95, 0.8], [-0.32, 0.8], [0.32, 0.8], [0.95, 0.8], [-0.62, 1.65], [0.0, 1.7], [0.62, 1.65]];
+  const X0 = 100 - 3.9, VEL = 1.25;
 
   function renderFrame(t) {
     const sh = L.shot(t), nome = sh.nome, cam = (typeof window !== 'undefined' && window.__camOv) || sh.cam;
-    const noDorm = ['gancho', 'volta', 'dorm', 'mesa', 'janela'].includes(nome), naRua = nome === 'empresa' || nome === 'chegada', noTreino = nome === 'treino', noShow = ['estreia', 'estadio', 'final'].includes(nome);
+    const noDorm = ['gancho', 'volta', 'dorm', 'mesa', 'janela', 'vespera', 'final'].includes(nome), naRua = nome === 'empresa' || nome === 'chegada', noTreino = nome === 'treino', noShow = false;
     const dormir = nome === 'gancho' || nome === 'volta';
     dorm.visible = noDorm; cidJan.visible = noDorm; ruasJan.visible = noDorm; rua.visible = naRua; cidRua.visible = naRua; treino.visible = noTreino; show.visible = noShow;
     for (const r of R) r.c.visible = noTreino;
     ladoM.color.setHex(naRua ? 0xffffff : 0x3e3a58); ladoM.emissiveIntensity = naRua ? 0.8 : 1.3;
     // ---- céu e luz por cenário
-    const vira = nome === 'estadio' ? smooth(58.2, 60.5, t) : nome === 'final' ? 1 : 0;
-    ceuM.uniforms.tt.value = t; ceuM.uniforms.noite.value = naRua ? 0.15 + 0.3 * smooth(3.8, 22, t) : 1; ceuM.uniforms.roxo.value = noShow ? vira : 0;
-    scene.fog.density = naRua ? 0.006 : noDorm ? 0.004 : noShow ? 0.004 + 0.004 * vira : 0.0;
-    scene.fog.color.setHex(naRua ? 0xd8a8b0 : noShow ? 0x2a1a48 : 0x2e2648);
-    hemi.intensity = naRua ? 0.75 : noDorm ? 0.32 : noTreino ? 0.7 : 0.25; hemi.color.setHex(naRua ? 0xffd8d0 : 0xc8c0ff);
-    sol.color.setHex(naRua ? 0xffc8a0 : noDorm ? 0x9ab0ff : noTreino ? 0xf4f8ff : 0xd8c8ff); sol.intensity = naRua ? 1.6 : noDorm ? 0.55 : noTreino ? 1.1 : 0.5;
-    const fx = naRua ? 100 : noTreino ? 200 : noShow ? 300 : 0;
+    const vira = 0;
+    ceuM.uniforms.tt.value = t; ceuM.uniforms.noite.value = naRua ? 0.15 + 0.3 * smooth(4.2, 31, t) : 1; ceuM.uniforms.roxo.value = 0;
+    scene.fog.density = naRua ? 0.006 : noDorm ? 0.004 : 0.0;
+    scene.fog.color.setHex(naRua ? 0xd8a8b0 : 0x2e2648);
+    hemi.intensity = naRua ? 0.75 : noDorm ? 0.32 : noTreino ? 0.5 : 0.25; hemi.color.setHex(naRua ? 0xffd8d0 : 0xc8c0ff);
+    sol.color.setHex(naRua ? 0xffc8a0 : noDorm ? 0x9ab0ff : 0xf4f8ff); sol.intensity = naRua ? 1.6 : noDorm ? 0.55 : 1.1;
+    const fx = naRua ? 100 : noTreino ? 200 : 0;
     if (naRua) { sol.position.set(fx - 14, 9, 12); sol.target.position.set(fx, 0, 0.5); }
     else if (noDorm) { sol.position.set(1.2, 4.5, -6); sol.target.position.set(0.3, 0, 0.6); }
-    else if (noTreino) { sol.position.set(fx + 1.5, 9, 2.5); sol.target.position.set(fx, 0, -0.5); }
-    else { sol.position.set(fx + 3, 12, 8); sol.target.position.set(fx, 0, -1); }
-    preench.position.set(cam[0][0] + 3, cam[0][1] + 4, cam[0][2] + 4); preench.target.position.set(...cam[1]); preench.intensity = noShow ? 0.15 : 0.3;
+    else { sol.position.set(fx + 1.5, 9, 2.5); sol.target.position.set(fx, 0, -0.5); }
+    preench.position.set(cam[0][0] + 3, cam[0][1] + 4, cam[0][2] + 4); preench.target.position.set(...cam[1]); preench.intensity = 0.3;
     luzes.forEach((l) => (l.intensity = 0));
     if (noDorm) { const pisc = 0.9 + 0.1 * Math.sin(t * 3); luzes[0].position.set(2.3, 1.0, -1.5); luzes[0].intensity = 9 * pisc; luzes[0].color.setHex(0xffc070); luzes[1].position.set(0, 2.3, -1.5); luzes[1].intensity = 2.5; luzes[1].color.setHex(0xffb8d0);
-      if (nome === 'mesa') { luzes[2].position.set(0.15, 1.6, 0.35); luzes[2].intensity = 5; luzes[2].color.setHex(0xffd8a0); }
+      if (nome === 'mesa' || nome === 'vespera' || nome === 'final') { luzes[2].position.set(0.15, 1.6, 0.35); luzes[2].intensity = 5; luzes[2].color.setHex(0xffd8a0); }
+      if (nome === 'vespera') { luzes[4].position.set(1.9, 1.7, -1.2); luzes[4].intensity = 2.5 * smooth(64, 67, t); luzes[4].color.setHex(0xfff0d8); }
       if (nome === 'dorm') { luzes[3].position.set(1.4, 1.1, 1.1); luzes[3].intensity = 1.5; luzes[3].color.setHex(0x9a8aff); } }
-    if (naRua) { luzes[0].position.set(103.2, 4.3, 3); luzes[0].intensity = 8 * smooth(10, 20, t); luzes[0].color.setHex(0xffd8a0); luzes[1].position.set(100, 1.6, 1.4); luzes[1].intensity = 3; luzes[1].color.setHex(0xffc890); }
-    if (noTreino) { luzes[0].position.set(200, 2.9, 0.5); luzes[0].intensity = 6; luzes[0].color.setHex(0xf0f4ff); luzes[1].position.set(200, 2.9, -2 * ZM - 2.6 + 0.5); }
+    if (naRua) { luzes[0].position.set(103.2, 4.3, 3); luzes[0].intensity = 8 * smooth(12, 24, t); luzes[0].color.setHex(0xffd8a0); luzes[1].position.set(100, 1.6, 1.4); luzes[1].intensity = 3; luzes[1].color.setHex(0xffc890); }
+    if (noTreino) { luzes[0].position.set(200, 2.9, 0.5); luzes[0].intensity = 6; luzes[0].color.setHex(0xf0f4ff); }
     spots.forEach((s) => (s.intensity = 0));
-    if (noShow) { const cores = [0xffe0c0, 0xc8a0ff, 0xffffff]; spots.forEach((s, k) => { s.position.set(300 + (k - 1) * 3, 7 + vira * 8, 5 + vira * 4); s.target.position.set(300 + (k - 1) * 0.8, PALCO_Y, -1); s.color.setHex(vira > 0.5 ? [0xb07aff, 0xe0c8ff, 0x9a6aff][k] : cores[k]); s.intensity = 60 + 260 * vira; s.angle = 0.32 + 0.1 * vira; }); }
     // ---- personagens
-    const ritmo = t * 1.0;
     M.forEach((a, i) => { a.root.visible = true; a.blob.visible = true; a.root.scale.setScalar(1); a.mats.camisa.color.copy(a.cor0[0]); a.mats.camisaLisa.color.copy(a.cor0[1]); });
-    if (dormir) { M.forEach((a, i) => { const [x, y, z, ry] = DEITA[i]; const ax = ry === 0 ? x : x, az = z; deitado(a, ax, y + 0.24, az, ry, t, i); }); }
+    if (dormir) { M.forEach((a, i) => { const [x, y, z, ry] = DEITA[i]; deitado(a, x, y + 0.24, z, ry, t, i); }); }
     else if (nome === 'dorm') {
-      const [x1, y1, z1, r1] = DEITA[1]; deitado(M[1], x1, y1 + 0.24, z1, r1, t, 1); M[1].pose({ aRx: -2.6, eR: 1.6, aLz: 0.3, head: -0.5, headY: 0.2 });   // no celular, beliche de cima
-      const [x5, y5, z5, r5] = DEITA[5]; deitado(M[5], x5, y5 + 0.24, z5, r5, t, 5); M[5].pose({ aLx: -2.4, aRx: -2.4, eL: 1.8, eR: 1.8, head: -0.3 });
-      sentado(M[0], 1.55, 1.0, Math.PI / 2 + 0.25, 0.48, { aLx: -1.0, aRx: -1.0, eL: 1.2, eR: 1.2, head: 0.35, headY: 0.08 * Math.sin(t * 5) }); // na escrivaninha (fones)
-      sentado(M[2], -1.6, 0.9, Math.PI / 2, 0.44, { aRx: -0.4 - 0.5 * Math.abs(Math.sin(t * 2.6)), aRz: -0.9, eR: 1.4, headY: 0.3, head: -0.05 }); // na beirada do beliche, conversando
-      sentado(M[3], -1.6, 0.0, Math.PI / 2 - 0.3, 0.44, { aLx: -0.6, eL: 1.4, headY: -0.3, head: 0.05 + 0.05 * Math.sin(t * 3) });
-      sentado(M[4], 0.1, 0.9, -0.3 + Math.PI, 0.0, { aLx: -0.9, aRx: -0.9, eL: 1.5, eR: 1.5, head: 0.35, torso: 0.25 });     // jogando no celular, no chão
-      sentado(M[6], 0.55, 0.15, -2.2, 0.0, { aLz: 1.2 + 0.2 * Math.sin(t * 4), aRz: -1.2 - 0.2 * Math.sin(t * 4), eL: 1.2, eR: 1.2, torso: 0.35 + 0.08 * Math.sin(t * 4) }); // alongando
+      const [x1, y1, z1, r1] = DEITA[1]; deitado(M[1], x1, y1 + 0.24, z1, r1, t, 1, { aRx: -2.0, aRz: -0.4, eR: 1.3, head: -0.35, headY: 0.15 });   // no celular, beliche de cima
+      const [x5, y5, z5, r5] = DEITA[5]; deitado(M[5], x5, y5 + 0.24, z5, r5, t, 5, { aLx: -1.8, aRx: -1.8, aLz: 0.4, aRz: -0.4, eL: 1.2, eR: 1.2, head: -0.3 });
+      sentado(M[0], 1.55, 1.0, Math.PI / 2 + 0.25, 0.48, { aLx: -0.95, aRx: -0.95, aLz: 0.36, aRz: -0.36, eL: 1.05, eR: 1.05, head: 0.3, headY: 0.06 * Math.sin(t * 5) }); // na escrivaninha
+      const fala = Math.abs(Math.sin(t * 2.6));
+      sentado(M[2], -1.6, 0.9, Math.PI / 2, 0.44, { aRx: -0.55 - 0.35 * fala, aRz: -0.55, eR: 1.1 + 0.2 * fala, headY: 0.35, head: -0.05 }); // conversando na beirada do beliche
+      sentado(M[3], -1.6, 0.0, Math.PI / 2 - 0.3, 0.44, { aLx: -0.4, eL: 0.9, headY: -0.3, head: 0.05 + 0.05 * Math.sin(t * 3) });
+      sentado(M[4], 0.1, 0.9, -0.3 + Math.PI, 0.0, { aLx: -0.85, aRx: -0.85, aLz: 0.38, aRz: -0.38, eL: 1.25, eR: 1.25, head: 0.35, torso: 0.22 });     // jogando no celular, no chão
+      const al = 0.5 + 0.5 * Math.sin(t * 1.6);
+      sentado(M[6], 0.55, 0.15, -2.2, 0.0, { aLz: 2.4 + 0.15 * al, aRz: -2.4 - 0.15 * al, aLx: 0, aRx: 0, eL: 0.3, eR: 0.3, torsoZ: 0.18 * Math.sin(t * 0.8), torso: 0.05 }); // alongando
     }
-    else if (nome === 'mesa') { M.forEach((a, i) => { const ang = i / 7 * Math.PI * 2 + 0.2, r = 0.95; const x = 0.15 + Math.cos(ang) * r, z = 0.35 + Math.sin(ang) * r; const ry = Math.atan2(0.15 - x, 0.35 - z);
-      const come = Math.max(0, Math.sin(t * 2.2 + i * 1.3)); sentado(a, x, z, ry, 0.0, { aRx: -0.8 - 0.9 * come, eR: 1.2 + 0.9 * come, aLx: -0.7, eL: 1.0, torso: 0.25 - 0.1 * come, head: 0.15 - 0.1 * come, headY: 0.2 * Math.sin(t * 0.9 + i) }); }); }
-    else if (nome === 'janela') { const pos_ = [[0.42, -1.35, 0.45], [1.98, -1.35, -0.45]]; [0, 6].forEach((idx, k) => { const a = M[idx]; a.root.position.set(pos_[k][0], 0, pos_[k][1]); a.root.rotation.set(0, Math.PI + pos_[k][2], 0); a.pose({ ...parado(t, idx), head: -0.12, headY: 0.1 * Math.sin(t * 0.5 + k), aLx: k === 0 ? -0.5 : 0, eL: k === 0 ? 1.8 : 0.2 }); });
-      sentado(M[4], 1.2, -1.45, Math.PI, 0.0, { head: -0.35, aLx: -0.6, aRx: -0.6, eL: 1.2, eR: 1.2 }); sentado(M[1], -1.0 + 0.6, -0.95, Math.PI + 0.1, 0.44, { head: -0.15 }); sentado(M[3], -1.0 - 0.3, -0.95, Math.PI - 0.1, 0.44, { head: -0.15 }); sentado(M[2], -1.6, 0.7, Math.PI / 2 + 0.8, 0.44, { head: -0.1 }); sentado(M[5], 0.25, 0.2, Math.PI, 0.0, { head: -0.2 }); }
+    else if (nome === 'mesa' || nome === 'vespera' || nome === 'final') { M.forEach((a, i) => { const ang = i / 7 * Math.PI * 2 + 0.2, r = 0.95; const x = 0.15 + Math.cos(ang) * r, z = 0.35 + Math.sin(ang) * r; const ry = Math.atan2(0.15 - x, 0.35 - z);
+      if (nome === 'mesa') { const come = smooth(0.35, 1, Math.max(0, Math.sin(t * 1.7 + i * 1.3))); sentado(a, x, z, ry, 0.0, { aRx: -0.75 - 0.55 * come, aRz: -0.38, eR: 1.25 + 0.65 * come, aLx: -0.6, aLz: 0.4, eL: 1.1, torso: 0.22 - 0.06 * come, head: 0.18 - 0.14 * come, headY: 0.15 * Math.sin(t * 0.9 + i) }); }
+      else { const olha = nome === 'vespera' ? smooth(64.5, 66, t) : 0; sentado(a, x, z, ry, 0.0, { aLx: -0.55, aRx: -0.55, eL: 0.9, eR: 0.9, torso: 0.12, head: -0.05 + 0.03 * Math.sin(t * 1.1 + i) - 0.15 * olha, headY: 0.25 * Math.sin(t * 0.5 + i * 1.7) * (1 - olha) }); } }); }
+    else if (nome === 'janela') { const pos_ = [[0.42, -1.35, 0.45], [1.98, -1.35, -0.45]]; [0, 6].forEach((idx, k) => { const a = M[idx]; a.root.position.set(pos_[k][0], 0, pos_[k][1]); a.root.rotation.set(0, Math.PI + pos_[k][2], 0); a.pose({ ...respira(t, idx), head: -0.12, headY: 0.1 * Math.sin(t * 0.5 + k), aLx: k === 0 ? -0.6 : 0, eL: k === 0 ? 1.3 : 0.22 }); });
+      sentado(M[4], 1.2, -1.45, Math.PI, 0.0, { head: -0.35, aLx: -0.55, aRx: -0.55, eL: 1.1, eR: 1.1 }); sentado(M[1], -0.4, -0.95, Math.PI + 0.1, 0.44, { head: -0.15 }); sentado(M[3], -1.3, -0.95, Math.PI - 0.1, 0.44, { head: -0.15 }); sentado(M[2], -1.6, 0.7, Math.PI / 2 + 0.8, 0.44, { head: -0.1 }); sentado(M[5], 0.25, 0.2, Math.PI, 0.0, { head: -0.2 }); }
     else if (naRua) {
-      // chegadas um a um: cada um caminha da esquerda até seu lugar na frente do prédio, vira e acena
-      const SLOT = [[-0.95, 0.8], [-0.32, 0.8], [0.32, 0.8], [0.95, 0.8], [-0.62, 1.65], [0.0, 1.7], [0.62, 1.65]];
-      M.forEach((a, i) => { const tc = CHEGA0 + i * CHEGA_DT; const sx = 100 + SLOT[i][0], sz = SLOT[i][1], y0 = sz < 1.3 ? 0.3 : 0.14;
-        if (nome === 'empresa' || t < tc - 0.05) { a.root.visible = false; return; }
-        const anda = clamp((t - tc) / 1.15), x = lerp(100 - 6.5, sx, anda), z = lerp(2.4, sz, smooth(0.55, 1, anda)), alt = lerp(0.14, y0, smooth(0.6, 1, anda));
+      // chegadas um a um: caminha (velocidade constante, sem escorregar), sobe no degrau, vira e acena; quem já chegou olha para o novato
+      let novatoX = null;
+      M.forEach((a, i) => { const sx = 100 + SLOT[i][0], sz = SLOT[i][1], y0 = sz < 1.3 ? 0.3 : 0.14; const dist = sx - X0, tc = CHEGA[i], ts = tc - dist / VEL;
+        if (nome === 'empresa' || t < ts) { a.root.visible = false; return; }
+        const d = Math.min(dist, (t - ts) * VEL), u = d / dist, x = X0 + d, z = lerp(2.45, sz, smooth(0.62, 1, u)), alt = lerp(0.14, y0, smooth(0.8, 0.97, u));
         a.root.position.set(x, alt, z);
-        if (anda < 1) { a.root.rotation.set(0, Math.PI / 2 - 0.4 * smooth(0.6, 1, anda), 0); a.pose(andar(t * 1.1, i)); }
-        else { const vir = smooth(tc + 1.15, tc + 1.5, t); a.root.rotation.set(0, lerp(Math.PI / 2 - 0.4, 0.12 * (i - 3) * (sz < 1.3 ? 1 : 0.6), vir), 0); const ac = smooth(tc + 1.3, tc + 1.6, t) * (1 - smooth(tc + 2.4, tc + 2.9, t)); a.pose({ ...parado(t, i), aRz: -0.14 - 2.2 * ac, eR: 0.2 + 0.8 * ac + 0.3 * Math.sin(t * 12) * ac, headY: 0.15 * Math.sin(t + i) * (1 - ac) }); } }); }
-    else if (noTreino) { const FORM = [[0, -0.6], [-1.1, 0.2], [1.1, 0.2], [-2.1, 1.0], [2.1, 1.0], [-0.55, 1.25], [0.55, 1.25]];
-      M.forEach((a, i) => { a.root.position.set(200 + FORM[i][0], 0, FORM[i][1]); a.root.rotation.set(0, Math.PI, 0); const p = danca(ritmo * 1.05 + 0.02 * i, 0, 1); p.torso = (p.torso || 0) + 0.04; a.pose(p); }); }
-    else if (noShow) { const FORM = [[0, -0.4], [-0.9, -0.9], [0.9, -0.9], [-1.8, -1.4], [1.8, -1.4], [-2.6, -1.9], [2.6, -1.9]];
-      const preto = nome === 'estreia'; M.forEach((a, i) => { a.root.position.set(300 + FORM[i][0], vira > 0.5 ? 1.4 : PALCO_Y, FORM[i][1] - 1.2 + (vira > 0.5 ? 0.6 : 0));
-        a.root.rotation.set(0, 0, 0); if (preto) { a.mats.camisa.color.setRGB(0.22, 0.22, 0.26); a.mats.camisaLisa.color.setHex(0x1a1a20); } else { a.mats.camisa.color.setRGB(1, 1, 1); a.mats.camisaLisa.color.setHex(0xf2eef8); }
-        const fim = t > 62.5; a.pose(fim ? comemora(t, i) : danca(ritmo * 1.1 + 0.02 * i, 0, 1)); }); }
+        const frente = 0.12 * (i - 3) * (sz < 1.3 ? 1 : 0.6), dirAnda = Math.PI / 2 - 0.55 * smooth(0.6, 0.95, u);
+        if (t < tc) { novatoX = x; a.root.rotation.set(0, dirAnda, 0); const pa = passo(d, i * 0.7); a.pose(u > 0.93 ? mix(pa, respira(t, i), smooth(0.93, 1, u)) : pa); }
+        else { const vir = smooth(tc, tc + 0.55, t); a.root.rotation.set(0, lerp(dirAnda, frente, vir), 0);
+          const ac = smooth(tc + 0.35, tc + 0.75, t) * (1 - smooth(tc + 1.9, tc + 2.4, t)), ab = Math.sin(t * 9) * ac;
+          const base = respira(t, i), aceno = { aRz: -2.35, aRx: -0.25, eR: 0.75 + 0.35 * ab, headY: 0, head: -0.05 };
+          a.pose(mix(base, aceno, ac)); a._x = x; } });
+      if (novatoX !== null) M.forEach((a, i) => { if (a.root.visible && t >= CHEGA[i] + 2.4) { const hy = clamp((novatoX - a.root.position.x) * 0.35, -0.7, 0.7); a.pose({ ...respira(t, i), headY: hy, torsoY: hy * 0.25 }); } }); }
+    else if (noTreino) { const FORM = [[0, -0.1], [-1.1, 0.6], [1.1, 0.6], [-2.1, 1.3], [2.1, 1.3], [-0.55, 1.6], [0.55, 1.6]];
+      M.forEach((a, i) => { a.root.position.set(200 + FORM[i][0], 0, FORM[i][1]); a.root.rotation.set(0, Math.PI, 0); a.pose(coreo(t, i)); }); }
     M.forEach((a) => a.root.updateMatrixWorld(true));
     // ---- reflexo no espelho: copia as transformações
     if (noTreino) for (const r of R) { for (let k = 0; k < r.src.length; k++) { const s = r.src[k], d = r.dst[k]; d.position.copy(s.position); d.quaternion.copy(s.quaternion); d.scale.copy(s.scale); d.visible = s.visible; } r.c.position.x -= 200; }
@@ -352,7 +383,7 @@ export async function createScene({ width = 1080, height = 1920, quality = 1 }) 
     camera.position.set(...cam[0]); camera.lookAt(...cam[1]); camera.fov = cam[2]; camera.updateProjectionMatrix();
     const esc = H * 0.5 / Math.tan(THREE.MathUtils.degToRad(cam[2]) / 2); for (const P_ of [poeira, confete, suor, pubLS, feixesP]) P_.mat.uniforms.esc.value = esc;
     ceu.position.copy(camera.position);
-    renderer.toneMappingExposure = noDorm ? (dormir ? 0.8 : nome === 'janela' ? 0.82 : 0.95) : noShow ? 0.95 : 1.0;
+    renderer.toneMappingExposure = noDorm ? (dormir ? 0.8 : nome === 'janela' ? 0.82 : 0.95) : noTreino ? 0.88 : 1.0;
     const dist = Math.hypot(cam[0][0] - cam[1][0], cam[0][1] - cam[1][1], cam[0][2] - cam[1][2]);
     const fd = cam[3] || dist;
     pos.render(scene, camera, { foco: fd, faixa: cam[4] || Math.max(6, fd * 1.5), maxBlur: 4.5 * (W / 1080) * (cam[3] ? 1 : 0.3), aoRaio: noDorm ? 0.3 : 0.45, aoForca: 0.5 });

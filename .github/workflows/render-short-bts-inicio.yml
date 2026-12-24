@@ -1,4 +1,4 @@
-name: "Renderizar Short — como eles começaram: BTS, parte 1 (low poly, 9:16, 70 s)"
+name: "Renderizar Short — como eles começaram: BTS, parte 1 (low poly, 9:16, 76 s)"
 
 # Projeto E se? • Experimento #033 • protagonista: O Interrogador.
 # Quadros JPEG vão direto (stdin/pipe) para o FFmpeg — nada é salvo em disco.
@@ -53,7 +53,7 @@ jobs:
         run: pip install edge-tts numpy scipy
       - name: Calcular instantes dos sons (mesma física do vídeo)
         run: mkdir -p short_bts_inicio/build && node short_bts_inicio/eventos.mjs > short_bts_inicio/build/eventos.json
-      - name: Gerar trilha (70 s, loop)
+      - name: Gerar trilha (76 s, loop)
         run: python short_bts_inicio/gerar_audio.py --out short_bts_inicio/build
       - uses: actions/upload-artifact@v4
         with:
@@ -154,7 +154,7 @@ jobs:
           for pair in "audio_short.wav:short_como_comecou_bts_parte1.mp4" "audio_short_sem_narracao.wav:short_como_comecou_bts_parte1_sem_narracao.mp4"; do
             a="${pair%%:*}"; o="${pair##*:}"
             ffmpeg -y -v error -i build/video_mudo.mp4 -i "build/audio/$a" -map 0:v:0 -map 1:a:0 -c:v copy \
-              -c:a aac -b:a 192k -ar 44100 -t 70 -movflags +faststart "$o"
+              -c:a aac -b:a 192k -ar 44100 -t 76 -movflags +faststart "$o"
             ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate -of compact "$o"
           done
       - name: Salvar MP4 como Artifact

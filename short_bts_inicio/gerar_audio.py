@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-Trilha do Short "Como eles começaram: BTS — parte 1" (70 s, loop) — Projeto E se? #033
+Trilha do Short "Como eles começaram: BTS — parte 1" (76 s, loop) — Projeto E se? #033
 
   * narração edge-tts (pt-BR-AntonioNeural, modo natural) e envelope da voz (boca do Interrogador);
   * música 100% procedural e original (nenhuma música do grupo): piano-celesta íntimo em Lá menor
     (vi-IV-I-V) no dormitório, batida pop que entra nas chegadas e no treino, quebra sonhadora na janela,
-    batida cheia e coro de estádio no final;
+    final emocionado na véspera da estreia;
   * efeitos: relógio do quarto, rua de Seul, passos e sininho de porta a cada chegada, tênis rangendo no
-    treino, hashis e tigelas, cidade à noite, aplausos tímidos na estreia, subida e multidão no estádio.
+    treino, hashis e tigelas, cidade à noite, calendário e virada de página.
 
 Uso: node short_bts_inicio/eventos.mjs > short_bts_inicio/build/eventos.json
      python short_bts_inicio/gerar_audio.py --out short_bts_inicio/build [--no-tts]
@@ -135,10 +135,10 @@ def music(dur):
             nota = mel[(b * 2 + h) % len(mel)]
             if nota: place(celL, celesta(hz(nota), 0.9), at + h * bt / 2, 0.6)
     P = lambda pts, vals: np.interp(t, pts, vals).astype(np.float32)
-    k_int = P([0, 3.8, 8.6, 9.0, 22, 23, 31, 31.2, 39, 45, 45.5, 51, 58, 59.6, 59.8, 64.2, 69, 70], [0, 0, 0, 0.7, 0.7, 0.35, 0.35, 1.0, 1.0, 0.6, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.4, 0.0])
-    a_int = P([0, 3.8, 8.6, 22, 31, 39, 45, 51, 58, 59.6, 64.2, 70], [0.6, 0.7, 0.8, 0.7, 1.0, 0.8, 0.9, 0.5, 0.6, 1.0, 0.9, 0.6])
-    c_int = P([0, 3.8, 22, 31, 39, 45, 51, 58, 59.6, 64.2, 70], [0.8, 0.8, 0.9, 0.7, 0.9, 1.0, 0.5, 0.4, 1.0, 0.9, 0.8])
-    p_int = P([0, 22, 45, 51, 58, 59.6, 70], [0.7, 0.8, 1.0, 0.7, 1.0, 1.2, 0.8])
+    k_int = P([0, 4.2, 10.4, 10.8, 31.6, 32.4, 41.0, 41.3, 50.5, 51.0, 56.8, 57.5, 63.4, 64.0, 69.4, 70.0, 75, 76], [0, 0, 0, 0.7, 0.7, 0.3, 0.3, 1.0, 1.0, 0.45, 0.45, 0.0, 0.0, 0.6, 0.6, 0.3, 0.3, 0.0])
+    a_int = P([0, 4.2, 10.4, 31.6, 41, 50.5, 56.8, 63.4, 69.4, 76], [0.6, 0.7, 0.8, 0.7, 1.0, 0.8, 0.9, 1.0, 0.8, 0.6])
+    c_int = P([0, 4.2, 31.6, 41, 50.5, 56.8, 63.4, 69.4, 76], [0.8, 0.8, 0.9, 0.7, 0.9, 1.0, 1.0, 0.9, 0.8])
+    p_int = P([0, 31.6, 56.8, 63.4, 69.4, 76], [0.7, 0.8, 1.0, 1.2, 1.0, 0.8])
     mono = kickL * k_int * 0.85 + clapL * k_int * 0.55 + hatL * k_int * 0.4 + basL * np.maximum(k_int, 0.35) * 0.8 + celL * c_int * 0.7 + arpL * a_int * 0.45 + padL * p_int
     return np.stack([reverb(mono, 1.8, 0.24, seed=1), reverb(np.roll(mono, 90), 1.8, 0.24, seed=2)])
 
@@ -353,31 +353,28 @@ def build_sfx(ev, dur):
     E = ev["eventos"]
     bus = Bus(dur)
     # quarto à noite: relógio e respiração da cidade
-    for k in range(4): bus.add(tique(), 0.3 + k * 0.9, 0.25)
-    bus.add(sussurro_pad(3.6, 110.0), 0.0, 0.25)
+    for k in range(5): bus.add(tique(), 0.3 + k * 0.9, 0.25)
+    bus.add(sussurro_pad(4.2, 110.0), 0.0, 0.25)
     bus.add(sfx_whoosh(0.8, 300, 4000), E["empresa"] - 0.2, 0.3)
-    # rua de Seul: ambiente, passos e sininho da porta a cada chegada
-    bus.add(estadio(18.4) * 0.35, 3.8, 0.35)
-    for i in range(7):
-        tc = E["chegada"] + i * 1.86
-        for k in range(4): bus.add(passo(i * 10 + k), tc + k * 0.27, 0.25)
-        bus.add(sininho(), tc + 1.15, 0.35)
+    # rua de Seul: ambiente, passos (no ritmo da caminhada) e sininho a cada chegada
+    bus.add(estadio(27.4) * 0.35, 4.2, 0.32)
+    for i, tc in enumerate((11.2, 14.6, 17.8, 20.6, 23.8, 26.4, 29.2)):
+        dist = 3.9 + (-0.95, -0.32, 0.32, 0.95, -0.62, 0.0, 0.62)[i]; ts = tc - dist / 1.25
+        k = 0
+        while ts + k * 0.56 < tc: bus.add(passo(i * 10 + k), ts + k * 0.56, 0.2); k += 1
+        bus.add(sininho(), tc + 0.1, 0.3)
     bus.add(sfx_whoosh(0.8, 300, 4000), E["dorm"] - 0.2, 0.3)
-    for k in range(10): bus.add(tique(), 22.4 + k * 0.85, 0.18)
+    for k in range(11): bus.add(tique(), 32.0 + k * 0.85, 0.16)
     # treino: tênis rangendo no piso
     bus.add(sfx_whoosh(0.8, 300, 4000), E["treino"] - 0.2, 0.3)
-    for k in range(26): bus.add(rangido(k), 31.3 + k * 0.29 + 0.05 * (k % 3), 0.25)
+    for k in range(30): bus.add(rangido(k), 41.3 + k * 0.3 + 0.05 * (k % 3), 0.22)
     # mesa: hashis e tigelas
-    for k in range(16): bus.add(tilim(k + 40), 39.4 + k * 0.33 + 0.07 * (k % 2), 0.2)
+    bus.add(sfx_whoosh(0.8, 300, 4000), E["mesa"] - 0.2, 0.25)
+    for k in range(17): bus.add(tilim(k + 40), 50.8 + k * 0.33 + 0.07 * (k % 2), 0.2)
     # janela: cidade à noite
-    bus.add(sussurro_pad(6.0, 98.0), 45.0, 0.35); bus.add(estadio(6.0) * 0.4, 45.0, 0.2)
-    # estreia: aplausos tímidos, palco pequeno
-    bus.add(sfx_boom(0.6, 90, 40, 1200, 1.0), E["estreia"], 0.35)
-    bus.add(palmas(4.0, 10, 3), E["palmas"], 0.4)
-    # virada para o estádio
-    bus.add(sfx_riser(1.8), E["vira"] - 0.2, 0.4); bus.add(sub_drop(), E["estadio"], 0.5)
-    bus.add(sfx_boom(1.6, 70, 30, 1500, 1.0), E["estadio"], 0.55)
-    bus.add(multidao(9.0, 1.0, 5), E["estadio"] - 0.3, 0.55); bus.add(cheer(3.0), E["estadio"], 0.4)
+    bus.add(sussurro_pad(6.6, 98.0), 56.8, 0.35); bus.add(estadio(6.6) * 0.4, 56.8, 0.2)
+    # véspera: o calendário, a data marcada
+    bus.add(sfx_riser(2.0), 63.6, 0.25); bus.add(sininho(), 65.6, 0.4); bus.add(sfx_boom(0.8, 80, 40, 1200, 1.0), 65.6, 0.3)
     bus.add(sfx_whoosh(0.9, 300, 4000), E["final"] - 0.2, 0.3)
     bus.add(sfx_riser(1.4), dur - 1.4, 0.2)
     return bus.buf

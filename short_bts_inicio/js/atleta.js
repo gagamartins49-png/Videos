@@ -60,7 +60,7 @@ export function fabricaAtleta(THREE) {
     // ================= tronco (peito > cintura), gola, faixas
     const torso = new THREE.Group(); torso.position.y = 0.1; hips.add(torso);
     const tronco = new THREE.Mesh(torno([[0.152, 0.02], [0.145, -0.06], [0.148, -0.14], [0.16, -0.22], [0.182, -0.31], [0.192, -0.38], [0.19, -0.44], [0.17, -0.48], [0.13, -0.515], [0.075, -0.54], [0.02, -0.548]], 32), Cam);
-    tronco.scale.z = 0.7; if (moletom) tronco.scale.set(1.13, 1.03, 0.84); torso.add(tronco);
+    tronco.scale.z = 0.7; if (moletom) tronco.scale.set(1.08, 1.03, 0.82); torso.add(tronco);
     const gola = anel(0.072, 0.016, moletom ? CamLisa : Det); gola.position.y = 0.53; gola.scale.y = 0.85; torso.add(gola);
     if (moletom) {
       const capuz = new THREE.Mesh(new THREE.TorusGeometry(0.105, 0.055, 14, 32, Math.PI * 1.3), CamLisa); capuz.position.set(0, 0.5, -0.085); capuz.rotation.set(-0.45, 0, Math.PI * 1.15); capuz.scale.set(1.15, 1, 1.25); torso.add(capuz);
@@ -120,7 +120,7 @@ export function fabricaAtleta(THREE) {
     }
     // ================= braços
     const braco = (sx) => {
-      const sh = new THREE.Group(); sh.position.set(sx * 0.2, 0.43, 0); torso.add(sh);
+      const sh = new THREE.Group(); sh.position.set(sx * (moletom ? 0.214 : 0.2), 0.43, 0); torso.add(sh);
       sh.add(membro([[0.056, 0.0], [0.06, 0.07], [0.058, 0.13], [0.05, 0.22], [0.045, 0.28]], moletom ? CamLisa : S));
       const manga = membro(moletom ? [[0.074, 0.0], [0.074, 0.15], [0.068, 0.3]] : [[0.07, 0.0], [0.069, 0.08], [0.066, 0.15]], CamLisa, 24); manga.position.y = 0.012; sh.add(manga);
       const barra = anel(moletom ? 0.067 : 0.065, 0.007, moletom ? CamLisa : Det); barra.position.y = moletom ? -0.29 : -0.14; sh.add(barra);

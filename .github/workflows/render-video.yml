@@ -71,6 +71,8 @@ on:
       - '.github/workflows/render-short-bts-estreia.yml'
       - 'short_billie_inicio/**'
       - '.github/workflows/render-short-billie-inicio.yml'
+      - 'short_billie_estreia/**'
+      - '.github/workflows/render-short-billie-estreia.yml'
       - 'short_sono/**'
       - '.github/workflows/render-short-sono.yml'
       - '.github/workflows/render-short-shopping.yml'

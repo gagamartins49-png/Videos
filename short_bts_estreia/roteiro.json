@@ -1,0 +1,275 @@
+{
+  "titulo": "Como eles começaram: BTS (parte 2)",
+  "projeto": "PROJETO E SE?",
+  "experimento": "035",
+  "arquivo": "short_como_comecou_bts_parte2",
+  "largura": 1080,
+  "altura": 1920,
+  "fps": 30,
+  "duracao": 76,
+  "qualidade3d": 1.5,
+  "voz": "pt-BR-AntonioNeural",
+  "velocidade": "+2%",
+  "tom": "+0Hz",
+  "narracao_natural": true,
+  "frases": [
+    {
+      "inicio": 0.0,
+      "fim": 3.7,
+      "texto": "Eles estrearam. Mas ninguém esperava nada deles.",
+      "legenda": "Eles estrearam. Mas ninguém esperava nada deles."
+    },
+    {
+      "inicio": 3.9,
+      "fim": 8.4,
+      "texto": "Treze de junho de dois mil e treze. A primeira apresentação na TV.",
+      "legenda": "13 de junho de 2013. A primeira apresentação na TV."
+    },
+    {
+      "inicio": 8.7,
+      "fim": 13.4,
+      "texto": "O público era pequeno, a empresa também. E muita gente duvidou deles.",
+      "legenda": "O público era pequeno, a empresa também. E muita gente duvidou deles."
+    },
+    {
+      "inicio": 13.8,
+      "fim": 17.6,
+      "texto": "Fora do palco, o desafio era outro: aprender a conviver.",
+      "legenda": "Fora do palco, o desafio era outro: aprender a conviver."
+    },
+    {
+      "inicio": 17.9,
+      "fim": 22.1,
+      "texto": "Sete garotos, de cidades e sotaques diferentes, dividindo tudo.",
+      "legenda": "7 garotos, de cidades e sotaques diferentes, dividindo tudo."
+    },
+    {
+      "inicio": 22.5,
+      "fim": 25.7,
+      "texto": "Teve briga por bobeira, teve choro de cansaço.",
+      "legenda": "Teve briga por bobeira, teve choro de cansaço."
+    },
+    {
+      "inicio": 26.0,
+      "fim": 29.8,
+      "texto": "Mas eles aprenderam a conversar e a cuidar um do outro.",
+      "legenda": "Mas eles aprenderam a conversar e a cuidar um do outro."
+    },
+    {
+      "inicio": 30.1,
+      "fim": 35.7,
+      "texto": "O caçula, o Djãngkúk, tinha só quinze anos. Ele praticamente cresceu com os outros.",
+      "legenda": "O caçula, Jungkook, tinha só 15 anos. Ele praticamente cresceu com os outros."
+    },
+    {
+      "inicio": 36.1,
+      "fim": 41.9,
+      "texto": "Pra ficar perto dos fãs, eles postavam vídeos e mensagens na internet, quase todo dia.",
+      "legenda": "Pra ficar perto dos fãs, eles postavam vídeos e mensagens na internet, quase todo dia."
+    },
+    {
+      "inicio": 42.3,
+      "fim": 47.5,
+      "texto": "No fim de dois mil e treze, veio o primeiro prêmio: artista revelação do ano.",
+      "legenda": "No fim de 2013, veio o primeiro prêmio: artista revelação do ano."
+    },
+    {
+      "inicio": 47.9,
+      "fim": 52.4,
+      "texto": "Mas o primeiro lugar num programa de música ainda não tinha vindo.",
+      "legenda": "Mas o 1º lugar num programa de música ainda não tinha vindo."
+    },
+    {
+      "inicio": 52.8,
+      "fim": 56.4,
+      "texto": "Eles continuaram treinando e conquistando fã por fã.",
+      "legenda": "Eles continuaram treinando e conquistando fã por fã."
+    },
+    {
+      "inicio": 56.8,
+      "fim": 62.8,
+      "texto": "Até que, em maio de dois mil e quinze, com a música Ai níd iú, veio a primeira vitória.",
+      "legenda": "Até que, em maio de 2015, com a música I Need U, veio a primeira vitória."
+    },
+    {
+      "inicio": 63.1,
+      "fim": 67.8,
+      "texto": "Eles se emocionaram no palco. Todo aquele esforço tinha valido a pena.",
+      "legenda": "Eles se emocionaram no palco. Todo aquele esforço tinha valido a pena."
+    },
+    {
+      "inicio": 68.3,
+      "fim": 72.6,
+      "texto": "E isso era só o começo. Quando você conheceu o Bi Ti És? Comenta aí.",
+      "legenda": "E isso era só o começo. Quando você conheceu o BTS? Comenta aí."
+    },
+    {
+      "inicio": 73.4,
+      "fim": 76.0,
+      "texto": "E tudo começou quando...",
+      "legenda": "E tudo começou quando..."
+    }
+  ],
+  "humor": [
+    [
+      0,
+      0.4
+    ],
+    [
+      3.9,
+      0.9
+    ],
+    [
+      8.6,
+      0.3
+    ],
+    [
+      13.6,
+      0.6
+    ],
+    [
+      22.3,
+      0.2
+    ],
+    [
+      25.9,
+      0.8
+    ],
+    [
+      30,
+      0.8
+    ],
+    [
+      35.9,
+      1.0
+    ],
+    [
+      42.1,
+      1.2
+    ],
+    [
+      47.7,
+      0.3
+    ],
+    [
+      52.6,
+      0.8
+    ],
+    [
+      56.6,
+      0.6
+    ],
+    [
+      61,
+      1.6
+    ],
+    [
+      63.1,
+      1.3
+    ],
+    [
+      68,
+      1.1
+    ],
+    [
+      76,
+      0.4
+    ]
+  ],
+  "panico": [
+    [
+      0,
+      0.2
+    ],
+    [
+      8.6,
+      0.4
+    ],
+    [
+      22.3,
+      0.6
+    ],
+    [
+      25.9,
+      0.2
+    ],
+    [
+      47.7,
+      0.4
+    ],
+    [
+      52.6,
+      0.2
+    ],
+    [
+      56.6,
+      0.5
+    ],
+    [
+      61,
+      0.1
+    ],
+    [
+      76,
+      0.1
+    ]
+  ],
+  "balanca": [
+    [
+      0,
+      0
+    ],
+    [
+      44.4,
+      0
+    ],
+    [
+      44.8,
+      0.8
+    ],
+    [
+      46.5,
+      0.8
+    ],
+    [
+      46.8,
+      0
+    ],
+    [
+      61.0,
+      0
+    ],
+    [
+      61.4,
+      0.9
+    ],
+    [
+      67.8,
+      0.9
+    ],
+    [
+      68.0,
+      0
+    ],
+    [
+      76,
+      0
+    ]
+  ],
+  "abaixa": [
+    [
+      0,
+      0
+    ],
+    [
+      76,
+      0
+    ]
+  ],
+  "sustos": [
+    3.95,
+    22.5,
+    44.6,
+    61.0
+  ]
+}

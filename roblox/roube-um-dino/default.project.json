@@ -1,0 +1,67 @@
+{
+  "name": "RoubeUmDino",
+  "tree": {
+    "$className": "DataModel",
+    "Workspace": {
+      "$className": "Workspace",
+      "$properties": { "StreamingEnabled": false, "FallenPartsDestroyHeight": -80, "Gravity": 196.2 }
+    },
+    "Lighting": {
+      "$className": "Lighting",
+      "$properties": {
+        "Technology": "ShadowMap",
+        "ClockTime": 14.2,
+        "GeographicLatitude": 25,
+        "Brightness": 2.4,
+        "ExposureCompensation": 0.1,
+        "Ambient": [0.4706, 0.4549, 0.549],
+        "OutdoorAmbient": [0.5882, 0.5961, 0.6902],
+        "ColorShift_Top": [1, 0.9333, 0.8392],
+        "ColorShift_Bottom": [0, 0, 0],
+        "EnvironmentDiffuseScale": 0.45,
+        "EnvironmentSpecularScale": 0.25,
+        "GlobalShadows": true,
+        "ShadowSoftness": 0.5
+      },
+      "Atmosphere": {
+        "$className": "Atmosphere",
+        "$properties": {
+          "Density": 0.26, "Offset": 0.2, "Haze": 1.2, "Glare": 0.15,
+          "Color": [0.8078, 0.8863, 1], "Decay": [1, 0.8706, 0.8]
+        }
+      },
+      "Bloom": { "$className": "BloomEffect", "$properties": { "Intensity": 0.45, "Size": 22, "Threshold": 1.15 } },
+      "Cor": {
+        "$className": "ColorCorrectionEffect",
+        "$properties": { "Brightness": 0.02, "Contrast": 0.06, "Saturation": 0.14, "TintColor": [1, 0.9804, 0.9569] }
+      },
+      "Raios": { "$className": "SunRaysEffect", "$properties": { "Intensity": 0.05, "Spread": 0.6 } }
+    },
+    "Players": { "$className": "Players", "$properties": { "MaxPlayersInternal": 6, "PreferredPlayersInternal": 6, "RespawnTime": 3 } },
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Shared": { "$path": "src/shared" },
+      "Dinos": { "$className": "Folder" },
+      "Jogo": { "$className": "Folder" },
+      "Remotos": {
+        "$className": "Folder",
+        "Comprar": { "$className": "RemoteEvent" },
+        "RouboInicio": { "$className": "RemoteEvent" },
+        "RouboFim": { "$className": "RemoteEvent" },
+        "Soltar": { "$className": "RemoteEvent" },
+        "Vender": { "$className": "RemoteEvent" },
+        "Renascer": { "$className": "RemoteEvent" },
+        "Aviso": { "$className": "RemoteEvent" },
+        "Impacto": { "$className": "RemoteEvent" }
+      }
+    },
+    "ServerScriptService": { "$className": "ServerScriptService", "Servidor": { "$path": "src/server" } },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "$properties": { "CharacterWalkSpeed": 16, "CharacterUseJumpPower": false, "CharacterJumpHeight": 7.2, "CameraMaxZoomDistance": 60 },
+      "StarterPlayerScripts": { "$className": "StarterPlayerScripts", "Cliente": { "$path": "src/client" } }
+    },
+    "StarterGui": { "$className": "StarterGui", "$properties": { "ScreenOrientation": "LandscapeSensor" } },
+    "SoundService": { "$className": "SoundService", "$properties": { "RespectFilteringEnabled": true } }
+  }
+}

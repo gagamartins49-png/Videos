@@ -1,0 +1,263 @@
+{
+  "titulo": "Como eles começaram: Billie Eilish (parte 2) — chibi 2D",
+  "projeto": "PROJETO E SE?",
+  "experimento": "036",
+  "arquivo": "short_como_comecou_billie_parte2_chibi2d",
+  "largura": 1080,
+  "altura": 1920,
+  "fps": 30,
+  "duracao": 75,
+  "qualidade3d": 1.5,
+  "voz": "pt-BR-AntonioNeural",
+  "velocidade": "+2%",
+  "tom": "+0Hz",
+  "narracao_natural": true,
+  "frases": [
+    {
+      "inicio": 0.0,
+      "fim": 4.2,
+      "texto": "Ela assinou com uma gravadora. E continuou gravando no quarto.",
+      "legenda": "Ela assinou com uma gravadora. E continuou gravando no quarto."
+    },
+    {
+      "inicio": 4.4,
+      "fim": 9.1,
+      "texto": "Em dois mil e dezesseis, depois de Óushan Áis, veio o primeiro contrato.",
+      "legenda": "Em 2016, depois de Ocean Eyes, veio o primeiro contrato."
+    },
+    {
+      "inicio": 9.4,
+      "fim": 13.6,
+      "texto": "Com só quinze anos, ela lançou o primeiro EP.",
+      "legenda": "Com só 15 anos, ela lançou o primeiro EP."
+    },
+    {
+      "inicio": 13.9,
+      "fim": 18.0,
+      "texto": "Os primeiros shows eram em lugares pequenos, pra pouca gente.",
+      "legenda": "Os primeiros shows eram em lugares pequenos, pra pouca gente."
+    },
+    {
+      "inicio": 18.3,
+      "fim": 21.3,
+      "texto": "Mas os fãs já sabiam todas as letras de cor.",
+      "legenda": "Mas os fãs já sabiam todas as letras de cor."
+    },
+    {
+      "inicio": 21.6,
+      "fim": 25.8,
+      "texto": "Tudo era novo: viagens, entrevistas, gente reconhecendo na rua.",
+      "legenda": "Tudo era novo: viagens, entrevistas, gente reconhecendo na rua."
+    },
+    {
+      "inicio": 26.1,
+      "fim": 29.0,
+      "texto": "E o irmão, Fínias, ia junto pra todo lado.",
+      "legenda": "E o irmão, Finneas, ia junto pra todo lado."
+    },
+    {
+      "inicio": 29.3,
+      "fim": 33.2,
+      "texto": "Entre um show e outro, os dois gravavam o primeiro álbum...",
+      "legenda": "Entre um show e outro, os dois gravavam o primeiro álbum..."
+    },
+    {
+      "inicio": 33.4,
+      "fim": 35.3,
+      "texto": "no mesmo quarto de sempre.",
+      "legenda": "no mesmo quarto de sempre."
+    },
+    {
+      "inicio": 35.6,
+      "fim": 40.8,
+      "texto": "Em março de dois mil e dezenove, o álbum saiu e foi direto pro primeiro lugar.",
+      "legenda": "Em março de 2019, o álbum saiu e foi direto pro 1º lugar."
+    },
+    {
+      "inicio": 41.1,
+      "fim": 45.5,
+      "texto": "Meses depois, a música Béd Gái chegou ao topo da parada americana.",
+      "legenda": "Meses depois, a música Bad Guy chegou ao topo da parada americana."
+    },
+    {
+      "inicio": 45.8,
+      "fim": 47.9,
+      "texto": "E ela tinha só dezessete anos.",
+      "legenda": "E ela tinha só 17 anos."
+    },
+    {
+      "inicio": 48.2,
+      "fim": 52.7,
+      "texto": "Em janeiro de dois mil e vinte, veio a maior noite da carreira dela.",
+      "legenda": "Em janeiro de 2020, veio a maior noite da carreira dela."
+    },
+    {
+      "inicio": 53.0,
+      "fim": 57.6,
+      "texto": "Ela ganhou os quatro prêmios principais da maior premiação da música.",
+      "legenda": "Ela ganhou os 4 prêmios principais da maior premiação da música."
+    },
+    {
+      "inicio": 57.9,
+      "fim": 61.8,
+      "texto": "A pessoa mais jovem a conseguir isso. Com dezoito anos.",
+      "legenda": "A pessoa mais jovem a conseguir isso. Com 18 anos."
+    },
+    {
+      "inicio": 62.1,
+      "fim": 66.4,
+      "texto": "E o irmão subiu no palco com ela, pra receber os prêmios juntos.",
+      "legenda": "E o irmão subiu no palco com ela, pra receber os prêmios juntos."
+    },
+    {
+      "inicio": 67.0,
+      "fim": 71.4,
+      "texto": "Tudo isso saiu de um quarto. Qual música dela é a sua favorita?",
+      "legenda": "Tudo isso saiu de um quarto. Qual música dela é a sua favorita?"
+    },
+    {
+      "inicio": 72.6,
+      "fim": 75.0,
+      "texto": "Mas antes de tudo isso...",
+      "legenda": "Mas antes de tudo isso..."
+    }
+  ],
+  "humor": [
+    [
+      0,
+      0.6
+    ],
+    [
+      4.2,
+      0.8
+    ],
+    [
+      7.3,
+      1.6
+    ],
+    [
+      9.3,
+      0.9
+    ],
+    [
+      13.8,
+      0.7
+    ],
+    [
+      18.3,
+      1.3
+    ],
+    [
+      21.5,
+      0.8
+    ],
+    [
+      29.2,
+      0.6
+    ],
+    [
+      38.4,
+      1.8
+    ],
+    [
+      41,
+      1.4
+    ],
+    [
+      48.1,
+      1.0
+    ],
+    [
+      53,
+      1.6
+    ],
+    [
+      57.9,
+      1.9
+    ],
+    [
+      66.8,
+      1.0
+    ],
+    [
+      75,
+      0.6
+    ]
+  ],
+  "panico": [
+    [
+      0,
+      0.1
+    ],
+    [
+      21.5,
+      0.35
+    ],
+    [
+      29,
+      0.1
+    ],
+    [
+      75,
+      0.1
+    ]
+  ],
+  "balanca": [
+    [
+      0,
+      0
+    ],
+    [
+      38.2,
+      0
+    ],
+    [
+      38.5,
+      0.8
+    ],
+    [
+      40.8,
+      0.8
+    ],
+    [
+      41,
+      0
+    ],
+    [
+      57.8,
+      0
+    ],
+    [
+      58.1,
+      0.8
+    ],
+    [
+      61.8,
+      0.8
+    ],
+    [
+      62,
+      0
+    ],
+    [
+      75,
+      0
+    ]
+  ],
+  "abaixa": [
+    [
+      0,
+      0
+    ],
+    [
+      75,
+      0
+    ]
+  ],
+  "sustos": [
+    7.3,
+    18.3,
+    38.4,
+    53.4
+  ]
+}

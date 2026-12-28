@@ -436,11 +436,9 @@ def main():
     print("Efeitos…", flush=True)
     sfx = build_sfx(ev, dur)
     sfx = np.tanh(normalize(sfx, 1.0) * 1.3) / np.tanh(1.3)
-    venv = sos_filter(np.abs(voice), "lowpass", 4, 1)
-    venv = np.clip(venv / (np.max(venv) + 1e-9) * 3, 0, 1)
     bed = sfx * 0.55 + mus * 0.45
-    mix = normalize(np.tanh((bed * (1 - 0.5 * venv) + np.stack([voice, voice])) * 1.1) / np.tanh(1.1), 0.97)
-    nonarr = normalize(np.tanh(bed * 1.1) / np.tanh(1.1), 0.97)
+    from mix_seguro import mix_seguro   # regra: nenhum som acima da narração
+    mix, nonarr = mix_seguro(voice, bed, SR)
     from scipy.io import wavfile
     wavfile.write(out / "audio_short.wav", SR, (mix.T * 32767).astype(np.int16))
     wavfile.write(out / "audio_short_sem_narracao.wav", SR, (nonarr.T * 32767).astype(np.int16))

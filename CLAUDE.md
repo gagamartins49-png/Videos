@@ -46,6 +46,9 @@ Ao receber um pedido de vídeo: confirmar em uma linha o pilar e o estilo (simul
 ## Regras de produção já combinadas
 - Voz pt-BR-AntonioNeural natural; nomes difíceis com grafia fonética em "texto", grafia correta em "legenda";
   números por extenso em "texto" e em dígitos na "legenda".
+- **Volume: nenhum som (música, aplausos, tambores, multidão, explosão) pode ficar mais alto que a narração**, nem nas
+  pausas. Toda trilha mistura com `audio/mix_seguro.py` (`mix_seguro(voice, bed, SR)`): fundo -14 dB durante a fala,
+  -8 dB nas pausas, picos limitados; o log mostra "Mix seguro: pior trecho…" e o job falha se passar de -6 dB.
 - Sempre conferir no log do job "Narração…" que início + duração final de cada fala < início da próxima; se não,
   cancelar o run, encurtar a fala e reenviar.
 - Push em main e no branch de desenvolvimento da sessão; sem PR. Não baixar de YouTube/TikTok.

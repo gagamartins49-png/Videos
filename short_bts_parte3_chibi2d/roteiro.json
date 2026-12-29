@@ -1,0 +1,269 @@
+{
+  "titulo": "Como eles começaram: BTS (parte 3) — chibi 2D",
+  "projeto": "PROJETO E SE?",
+  "experimento": "037",
+  "arquivo": "short_como_comecou_bts_parte3_chibi2d",
+  "largura": 1080,
+  "altura": 1920,
+  "fps": 30,
+  "duracao": 75,
+  "qualidade3d": 1.5,
+  "voz": "pt-BR-AntonioNeural",
+  "velocidade": "+2%",
+  "tom": "+0Hz",
+  "narracao_natural": true,
+  "frases": [
+    {
+      "inicio": 0.0,
+      "fim": 4.0,
+      "texto": "Dois anos, quatro discos, e nenhum primeiro lugar.",
+      "legenda": "2 anos, 4 discos, e nenhum 1º lugar."
+    },
+    {
+      "inicio": 4.1,
+      "fim": 8.8,
+      "texto": "Junho de dois mil e treze. O Bi Ti És estreia com um disco sobre a escola.",
+      "legenda": "Junho de 2013. O BTS estreia com um disco sobre a escola."
+    },
+    {
+      "inicio": 8.9,
+      "fim": 12.6,
+      "texto": "Menos de um mês depois, os fãs ganharam um nome: Ármi.",
+      "legenda": "Menos de 1 mês depois, os fãs ganharam um nome: ARMY."
+    },
+    {
+      "inicio": 12.8,
+      "fim": 16.4,
+      "texto": "Em menos de um ano, eles lançaram três discos seguidos.",
+      "legenda": "Em menos de 1 ano, eles lançaram 3 discos seguidos."
+    },
+    {
+      "inicio": 16.6,
+      "fim": 20.9,
+      "texto": "E escreviam muitas das próprias músicas, de madrugada, no estúdio.",
+      "legenda": "E escreviam muitas das próprias músicas, de madrugada, no estúdio."
+    },
+    {
+      "inicio": 21.1,
+      "fim": 25.9,
+      "texto": "Em junho de dois mil e catorze, estrearam no Japão. E entraram no top dez.",
+      "legenda": "Em junho de 2014, estrearam no Japão. E entraram no top 10."
+    },
+    {
+      "inicio": 26.1,
+      "fim": 31.1,
+      "texto": "No mesmo verão, foram pra Los Ângeles aprender sobre rip-róp num reality show.",
+      "legenda": "No mesmo verão, foram pra Los Angeles aprender sobre hip-hop num reality show."
+    },
+    {
+      "inicio": 31.3,
+      "fim": 35.7,
+      "texto": "Em agosto, o primeiro álbum completo. Segundo lugar na Coreia.",
+      "legenda": "Em agosto, o 1º álbum completo. 2º lugar na Coreia."
+    },
+    {
+      "inicio": 35.9,
+      "fim": 39.1,
+      "texto": "Em outubro, começou a primeira turnê só deles.",
+      "legenda": "Em outubro, começou a 1ª turnê só deles."
+    },
+    {
+      "inicio": 39.3,
+      "fim": 43.0,
+      "texto": "Mas nos programas de música, o primeiro lugar não vinha.",
+      "legenda": "Mas nos programas de música, o 1º lugar não vinha."
+    },
+    {
+      "inicio": 43.2,
+      "fim": 47.3,
+      "texto": "Eles ensaiavam até de madrugada e liam cada comentário dos fãs.",
+      "legenda": "Eles ensaiavam até de madrugada e liam cada comentário dos fãs."
+    },
+    {
+      "inicio": 47.5,
+      "fim": 52.2,
+      "texto": "Em abril de dois mil e quinze, lançaram uma música diferente: Ai níd iú.",
+      "legenda": "Em abril de 2015, lançaram uma música diferente: I Need U."
+    },
+    {
+      "inicio": 52.4,
+      "fim": 55.2,
+      "texto": "Seis dias depois, veio o primeiro lugar.",
+      "legenda": "6 dias depois, veio o 1º lugar."
+    },
+    {
+      "inicio": 55.4,
+      "fim": 59.3,
+      "texto": "Quase dois anos depois da estreia. Eles choraram no palco.",
+      "legenda": "Quase 2 anos depois da estreia. Eles choraram no palco."
+    },
+    {
+      "inicio": 59.5,
+      "fim": 63.8,
+      "texto": "Dois anos de ensaio, viagem e espera. E valeu cada segundo.",
+      "legenda": "2 anos de ensaio, viagem e espera. E valeu cada segundo."
+    },
+    {
+      "inicio": 64.0,
+      "fim": 66.9,
+      "texto": "Qual música dessa fase é a sua favorita?",
+      "legenda": "Qual música dessa fase é a sua favorita?"
+    },
+    {
+      "inicio": 67.1,
+      "fim": 72.3,
+      "texto": "Na parte quatro: o ano em que o mundo descobriu o Bi Ti És.",
+      "legenda": "Na parte 4: o ano em que o mundo descobriu o BTS."
+    },
+    {
+      "inicio": 72.6,
+      "fim": 75.0,
+      "texto": "Mas pra chegar lá, foram...",
+      "legenda": "Mas pra chegar lá, foram..."
+    }
+  ],
+  "humor": [
+    [
+      0,
+      0.4
+    ],
+    [
+      4.1,
+      0.9
+    ],
+    [
+      8.9,
+      1.1
+    ],
+    [
+      12.8,
+      0.9
+    ],
+    [
+      21.1,
+      1.0
+    ],
+    [
+      26.1,
+      1.1
+    ],
+    [
+      31.3,
+      0.8
+    ],
+    [
+      35.9,
+      1.0
+    ],
+    [
+      39.3,
+      0.3
+    ],
+    [
+      43.2,
+      0.6
+    ],
+    [
+      47.5,
+      0.5
+    ],
+    [
+      52.4,
+      1.6
+    ],
+    [
+      55.4,
+      1.3
+    ],
+    [
+      59.5,
+      1.1
+    ],
+    [
+      64,
+      1.0
+    ],
+    [
+      67.1,
+      1.2
+    ],
+    [
+      72.6,
+      0.6
+    ],
+    [
+      75,
+      0.4
+    ]
+  ],
+  "panico": [
+    [
+      0,
+      0.3
+    ],
+    [
+      4,
+      0.1
+    ],
+    [
+      39.3,
+      0.4
+    ],
+    [
+      47.5,
+      0.3
+    ],
+    [
+      52.4,
+      0.1
+    ],
+    [
+      72.6,
+      0.2
+    ],
+    [
+      75,
+      0.2
+    ]
+  ],
+  "balanca": [
+    [
+      0,
+      0
+    ],
+    [
+      52.3,
+      0
+    ],
+    [
+      52.6,
+      0.9
+    ],
+    [
+      59.2,
+      0.9
+    ],
+    [
+      59.4,
+      0
+    ],
+    [
+      75,
+      0
+    ]
+  ],
+  "abaixa": [
+    [
+      0,
+      0
+    ],
+    [
+      75,
+      0
+    ]
+  ],
+  "sustos": [
+    0.1,
+    52.4
+  ]
+}

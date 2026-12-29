@@ -81,6 +81,8 @@ on:
       - '.github/workflows/render-short-bts-parte3-chibi3d.yml'
       - 'short_bts_parte3_chibi2d/**'
       - '.github/workflows/render-short-bts-parte3-chibi2d.yml'
+      - 'short_billie_parte3/**'
+      - '.github/workflows/render-short-billie-parte3.yml'
       - 'audio/mix_seguro.py'
       - 'CLAUDE.md'
       - 'short_sono/**'

@@ -1,0 +1,181 @@
+{
+  "titulo": "Como eles começaram: Billie Eilish (parte 3) — chibi 3D",
+  "projeto": "PROJETO E SE?",
+  "experimento": "038",
+  "arquivo": "short_como_comecou_billie_parte3",
+  "largura": 1080,
+  "altura": 1920,
+  "fps": 30,
+  "duracao": 70,
+  "qualidade3d": 1.5,
+  "voz": "pt-BR-AntonioNeural",
+  "velocidade": "+2%",
+  "tom": "+0Hz",
+  "narracao_natural": true,
+  "frases": [
+    {
+      "inicio": 0.2,
+      "fim": 7.5,
+      "texto": "Antes dos vinte e três anos, ela já tinha dois Óscars. Mas o caminho até lá não foi só aplauso.",
+      "legenda": "Antes dos 23 anos, ela já tinha 2 Oscars. Mas o caminho até lá não foi só aplauso."
+    },
+    {
+      "inicio": 7.8,
+      "fim": 15.5,
+      "texto": "Quando ela explodiu, ainda adolescente, muita gente disse que ela era fabricada pela indústria.",
+      "legenda": "Quando ela explodiu, ainda adolescente, muita gente disse que ela era fabricada pela indústria."
+    },
+    {
+      "inicio": 15.8,
+      "fim": 24.5,
+      "texto": "O irmão, Fínias, respondeu: os pais não tinham contatos na indústria da música. Era só os dois, num quarto.",
+      "legenda": "O irmão, Finneas, respondeu: os pais não tinham contatos na indústria da música. Era só os dois, num quarto."
+    },
+    {
+      "inicio": 24.8,
+      "fim": 33.5,
+      "texto": "Também julgaram as roupas largas. Ela usava pra ninguém comentar do corpo dela. E comentavam do mesmo jeito.",
+      "legenda": "Também julgaram as roupas largas. Ela usava pra ninguém comentar do corpo dela. E comentavam do mesmo jeito."
+    },
+    {
+      "inicio": 33.8,
+      "fim": 41.5,
+      "texto": "Aos dezoito, ela respondeu num vídeo nos shows: o meu valor depende só da opinião de vocês?",
+      "legenda": "Aos 18, ela respondeu num vídeo nos shows: o meu valor depende só da opinião de vocês?"
+    },
+    {
+      "inicio": 41.8,
+      "fim": 50.9,
+      "texto": "Quando mudou o visual numa capa de revista, chamaram ela de vendida. Ela respondeu: vista o que te faz bem.",
+      "legenda": "Quando mudou o visual numa capa de revista, chamaram ela de vendida. Ela respondeu: vista o que te faz bem."
+    },
+    {
+      "inicio": 51.2,
+      "fim": 61.3,
+      "texto": "No fim, quem tentou diminuir ela ficou pra trás. Aos vinte e dois, ela virou a pessoa mais jovem da história a ganhar dois Óscars.",
+      "legenda": "No fim, quem tentou diminuir ela ficou pra trás. Aos 22, ela virou a pessoa mais jovem da história a ganhar 2 Oscars."
+    },
+    {
+      "inicio": 62.0,
+      "fim": 69.8,
+      "texto": "Ela venceu sendo ela mesma. Qual história eu conto na próxima série?",
+      "legenda": "Ela venceu sendo ela mesma. Qual história eu conto na próxima série?"
+    }
+  ],
+  "humor": [
+    [
+      0,
+      1.0
+    ],
+    [
+      7.6,
+      0.3
+    ],
+    [
+      15.6,
+      0.9
+    ],
+    [
+      24.6,
+      0.4
+    ],
+    [
+      33.6,
+      1.0
+    ],
+    [
+      41.6,
+      0.6
+    ],
+    [
+      47.5,
+      1.1
+    ],
+    [
+      51.0,
+      1.5
+    ],
+    [
+      61.4,
+      1.2
+    ],
+    [
+      70,
+      1.0
+    ]
+  ],
+  "panico": [
+    [
+      0,
+      0.1
+    ],
+    [
+      7.6,
+      0.4
+    ],
+    [
+      15.6,
+      0.1
+    ],
+    [
+      24.6,
+      0.4
+    ],
+    [
+      33.6,
+      0.1
+    ],
+    [
+      41.6,
+      0.3
+    ],
+    [
+      47.5,
+      0.1
+    ],
+    [
+      70,
+      0.1
+    ]
+  ],
+  "balanca": [
+    [
+      0,
+      0
+    ],
+    [
+      55.0,
+      0
+    ],
+    [
+      55.4,
+      0.9
+    ],
+    [
+      61.0,
+      0.9
+    ],
+    [
+      61.3,
+      0
+    ],
+    [
+      70,
+      0
+    ]
+  ],
+  "abaixa": [
+    [
+      0,
+      0
+    ],
+    [
+      70,
+      0
+    ]
+  ],
+  "sustos": [
+    0.1,
+    51.1
+  ]
+}

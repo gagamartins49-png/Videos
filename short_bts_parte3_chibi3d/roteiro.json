@@ -16,8 +16,8 @@
     {
       "inicio": 0.0,
       "fim": 4.0,
-      "texto": "Dois anos. Quatro discos. E nenhum primeiro lugar.",
-      "legenda": "2 anos. 4 discos. E nenhum 1º lugar."
+      "texto": "Dois anos, quatro discos, e nenhum primeiro lugar.",
+      "legenda": "2 anos, 4 discos, e nenhum 1º lugar."
     },
     {
       "inicio": 4.1,
@@ -58,8 +58,8 @@
     {
       "inicio": 31.3,
       "fim": 35.7,
-      "texto": "Em agosto, saiu o primeiro álbum completo. Segundo lugar na Coreia.",
-      "legenda": "Em agosto, saiu o 1º álbum completo. 2º lugar na Coreia."
+      "texto": "Em agosto, o primeiro álbum completo. Segundo lugar na Coreia.",
+      "legenda": "Em agosto, o 1º álbum completo. 2º lugar na Coreia."
     },
     {
       "inicio": 35.9,
@@ -100,8 +100,8 @@
     {
       "inicio": 59.5,
       "fim": 63.8,
-      "texto": "Foram dois anos de ensaio, viagem e espera. E valeu cada segundo.",
-      "legenda": "Foram 2 anos de ensaio, viagem e espera. E valeu cada segundo."
+      "texto": "Dois anos de ensaio, viagem e espera. E valeu cada segundo.",
+      "legenda": "2 anos de ensaio, viagem e espera. E valeu cada segundo."
     },
     {
       "inicio": 64.0,

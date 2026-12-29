@@ -52,4 +52,5 @@ Ao receber um pedido de vídeo: confirmar em uma linha o pilar e o estilo (simul
 - Sempre conferir no log do job "Narração…" que início + duração final de cada fala < início da próxima; se não,
   cancelar o run, encurtar a fala e reenviar.
 - Push em main e no branch de desenvolvimento da sessão; sem PR. Não baixar de YouTube/TikTok.
-- Entrega: prévia + link do branch `entrega-*` + legenda sugerida.
+- Entrega: prévia + link do branch `entrega-*` + legenda sugerida. **Só a versão com narração** (sem a cópia
+  "sem narração"), a não ser que o usuário peça as duas.

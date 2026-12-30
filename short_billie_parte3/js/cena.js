@@ -355,9 +355,12 @@ export async function createScene({ width = 1080, height = 1920, quality = 1 }) 
       else { const a = (k / n) * Math.PI * 2 + 0.4, r = raio * (0.85 + 0.3 * hash(k * 2.3)); sp_.position.set(cx + Math.cos(a) * r, cy + alt * (0.55 + 0.5 * hash(k * 5.1)) + 0.06 * Math.sin(t * 1.6 + k), cz - 0.25 + Math.sin(a) * 0.3); sp_.material.opacity = 0.92 * e; sp_.scale.setScalar(0.34 * (0.6 + 0.4 * e)); } } }
   // estatueta dourada genérica (figura estilizada sobre base)
   const ouroE = liso(0xf0c050, { metalness: 0.95, roughness: 0.22 });
+  // troféu genérico: estrela dourada fofa sobre base preta (silhueta de prêmio, sem figura alongada)
+  const estrelaB = (() => { const sh = new THREE.Shape(); for (let k = 0; k < 10; k++) { const r = k % 2 ? 0.05 : 0.115, a = Math.PI / 2 + k * Math.PI / 5; const x = Math.cos(a) * r, y = Math.sin(a) * r; k ? sh.lineTo(x, y) : sh.moveTo(x, y); } sh.closePath();
+    const g = new THREE.ExtrudeGeometry(sh, { depth: 0.03, bevelEnabled: true, bevelThickness: 0.022, bevelSize: 0.02, bevelSegments: 5, curveSegments: 4 }); g.translate(0, 0, -0.015); return g; })();
   function estatueta() { const g = new THREE.Group(); scene.add(g); g.visible = false;
-    mesh(new THREE.CylinderGeometry(0.075, 0.085, 0.07, 24), liso(0x1a1a20, { roughness: 0.3 }), 0, 0.035, 0, g); mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.04, 20), ouroE, 0, 0.09, 0, g);
-    mesh(new THREE.CapsuleGeometry(0.032, 0.16, 6, 14), ouroE, 0, 0.21, 0, g); mesh(new THREE.SphereGeometry(0.034, 16, 12), ouroE, 0, 0.33, 0, g); g.scale.setScalar(1.35); return g; }
+    mesh(caixaR(0.16, 0.08, 0.12, 0.02, 2), liso(0x1a1a20, { roughness: 0.3 }), 0, 0.04, 0, g); mesh(new THREE.CylinderGeometry(0.045, 0.055, 0.03, 20), ouroE, 0, 0.095, 0, g);
+    mesh(new THREE.CylinderGeometry(0.018, 0.026, 0.07, 14), ouroE, 0, 0.14, 0, g); mesh(estrelaB, ouroE, 0, 0.27, 0, g); g.scale.setScalar(1.35); return g; }
   const est = [estatueta(), estatueta(), estatueta()];
 
   // ============================================================ personagens CHIBI

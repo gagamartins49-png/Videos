@@ -46,12 +46,18 @@ export function fabricaChibi(THREE) {
     const bocaA = add(cab, S(0.05, 20, 14), new THREE.MeshBasicMaterial({ color: 0x7a2a34 }), 0, -0.215, 0.44, 0.9, 1, 0.35);
     const bocaR = add(cab, new THREE.CapsuleGeometry(0.012, 0.06, 4, 8).rotateZ(Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x8a3a3a }), 0, -0.21, 0.452);
     // cabelo
-    add(cab, new THREE.SphereGeometry(0.535, 48, 24, 0, Math.PI * 2, 0, Math.PI * 0.46), cabA, 0, 0.02, -0.02, 1.0, 0.95, 0.97);
-    // franja ondulada sobre a testa (sem linha reta de capacete)
-    for (let k = 0; k < 7; k++) { const u = k / 6 - 0.5, x = u * 0.78; const f = add(cab, S(0.12, 24, 16), cabA, x, 0.15 - Math.abs(u) * 0.12 + (k % 2) * 0.03, 0.4 - Math.abs(u) * 0.3, 1.05, 1.0, 0.5); f.rotation.set(-0.35, 0, -u * 0.9); }
+    const raiz = sp.estilo === 'longo';   // Billie: cabelo preto com RAIZ verde (não é touca)
+    add(cab, new THREE.SphereGeometry(0.535, 48, 24, 0, Math.PI * 2, 0, Math.PI * 0.46), raiz ? cabB : cabA, 0, 0.02, -0.02, 1.0, 0.95, 0.97);
+    if (raiz) { // raiz verde: calota com borda irregular (mechas de tinta descendo), colada no cabelo preto
+      const rg = new THREE.SphereGeometry(0.539, 64, 24, 0, Math.PI * 2, 0, Math.PI * 0.36), pa = rg.attributes.position, v = new THREE.Vector3();
+      for (let i = 0; i < pa.count; i++) { v.fromBufferAttribute(pa, i); const r = v.length(), th = Math.acos(v.y / r), ph = Math.atan2(v.x, v.z);
+        const f = 0.82 + 0.14 * Math.sin(ph * 7 + 0.5) + 0.07 * Math.sin(ph * 13 + 1.7), th2 = th * f; v.set(Math.sin(th2) * Math.sin(ph) * r, Math.cos(th2) * r, Math.sin(th2) * Math.cos(ph) * r); pa.setXYZ(i, v.x, v.y, v.z); }
+      rg.computeVertexNormals(); add(cab, rg, cabA, 0, 0.02, -0.02, 1.0, 0.95, 0.97);
+    }    // franja ondulada sobre a testa (sem linha reta de capacete)
+    for (let k = 0; k < 7; k++) { const u = k / 6 - 0.5, x = u * 0.78; const f = add(cab, S(0.12, 24, 16), raiz ? cabB : cabA, x, 0.15 - Math.abs(u) * 0.12 + (k % 2) * 0.03, 0.4 - Math.abs(u) * 0.3, 1.05, 1.0, 0.5); f.rotation.set(-0.35, 0, -u * 0.9); }
     if (sp.estilo === 'longo') {
       add(cab, S(0.46, 32, 24), cabB, 0, -0.3, -0.2, 1.0, 1.0, 0.6);
-      for (const s of [-1, 1]) { add(cab, CAP(0.1, 0.55), cabB, s * 0.42, -0.42, 0.06, 1, 1, 0.8).rotation.z = s * 0.08; add(cab, S(0.13, 20, 14), cabA, s * 0.4, 0.05, 0.12, 1, 1.3, 0.8); }
+      for (const s of [-1, 1]) { add(cab, CAP(0.1, 0.55), cabB, s * 0.42, -0.42, 0.06, 1, 1, 0.8).rotation.z = s * 0.08; add(cab, S(0.13, 20, 14), cabB, s * 0.4, 0.05, 0.12, 1, 1.3, 0.8); }
       
     } else {
       

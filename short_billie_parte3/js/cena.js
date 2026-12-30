@@ -118,18 +118,18 @@ export async function createScene({ width = 1080, height = 1920, quality = 1 }) 
     const tapete = mesh(new THREE.CircleGeometry(0.9, 40), pano(0xe8c8d8), -0.3, 0.005, 0.2, quarto, false); tapete.rotation.x = -Math.PI / 2;
     const pm = liso(0xd8d4e4, { roughness: 0.9 });
     // parede do fundo com janela à esquerda (x -1.7..-0.7, y 1.0..2.0)
-    mesh(new THREE.BoxGeometry(3.2, 2.8, 0.15), pm, 0.7, 1.4, -2.05, quarto); mesh(new THREE.BoxGeometry(0.6, 2.8, 0.15), pm, -2.0, 1.4, -2.05, quarto);
-    mesh(new THREE.BoxGeometry(1.0, 1.0, 0.15), pm, -1.2, 0.5, -2.05, quarto); mesh(new THREE.BoxGeometry(1.0, 0.8, 0.15), pm, -1.2, 2.4, -2.05, quarto);
+    mesh(new THREE.BoxGeometry(3.2, 5.0, 0.15), pm, 0.7, 2.5, -2.05, quarto); mesh(new THREE.BoxGeometry(0.6, 5.0, 0.15), pm, -2.0, 2.5, -2.05, quarto);
+    mesh(new THREE.BoxGeometry(1.0, 1.0, 0.15), pm, -1.2, 0.5, -2.05, quarto); mesh(new THREE.BoxGeometry(1.0, 3.0, 0.15), pm, -1.2, 3.5, -2.05, quarto);
     for (const [w, h, x, y] of [[1.1, 0.07, -1.2, 1.0], [1.1, 0.07, -1.2, 2.0], [0.07, 1.05, -1.72, 1.5], [0.07, 1.05, -0.68, 1.5], [0.04, 1.0, -1.2, 1.5]]) mesh(caixaR(w, h, 0.12, 0.02, 2), liso(0xf4f0ea), x, y, -1.98, quarto);
     mesh(new THREE.PlaneGeometry(1.0, 1.0), new THREE.MeshPhysicalMaterial({ color: 0xb8c8ff, transparent: true, opacity: 0.1, roughness: 0.05 }), -1.2, 1.5, -2.0, quarto, false);
     for (const s of [-1, 1]) mesh(caixaR(0.24, 1.3, 0.07, 0.03, 3), pano(0x5a6a8a), -1.2 + s * 0.68, 1.55, -1.92, quarto);
-    for (const s of [-1, 1]) mesh(new THREE.BoxGeometry(0.15, 2.8, 3.8), pm, s * 2.3, 1.4, -0.1, quarto);
+    for (const s of [-1, 1]) mesh(new THREE.BoxGeometry(0.15, 5.0, 3.8), pm, s * 2.3, 2.5, -0.1, quarto);
     // espuma acústica (pirâmides low poly) atrás do computador e na parede direita
     const espuma = liso(0x3a3a4a, { roughness: 1, flatShading: true }); const pir = new THREE.ConeGeometry(0.07, 0.07, 4).rotateX(Math.PI / 2).rotateZ(Math.PI / 4);
     const nEsp = 6 * 5 + 5 * 6, imE = new THREE.InstancedMesh(pir, espuma, nEsp); imE.castShadow = false; imE.receiveShadow = true; quarto.add(imE); let ie = 0;
     for (let i = 0; i < 6; i++) for (let j = 0; j < 5; j++) { dm.position.set(0.0 + i * 0.22, 1.35 + j * 0.22, -1.96); dm.rotation.set(0, 0, 0); dm.scale.set(1.5, 1.5, 1); dm.updateMatrix(); imE.setMatrixAt(ie++, dm.matrix); }
     for (let i = 0; i < 5; i++) for (let j = 0; j < 6; j++) { dm.position.set(2.21, 1.0 + j * 0.22, -1.6 + i * 0.22); dm.rotation.set(0, -Math.PI / 2, 0); dm.scale.set(1.5, 1.5, 1); dm.updateMatrix(); imE.setMatrixAt(ie++, dm.matrix); }
-    for (const [x, y, z, w, h, ry] of [[0.55, 1.79, -1.975, 1.36, 1.14, 0], [2.215, 1.55, -1.05, 1.14, 1.36, -Math.PI / 2]]) { const b = mesh(new THREE.PlaneGeometry(w, h), liso(0x2a2a36), x, y, z, quarto, false); b.rotation.y = ry; }
+    for (const [x, y, z, w, h, ry] of [[0.55, 1.79, -1.962, 1.36, 1.14, 0], [2.21, 1.55, -1.05, 1.14, 1.36, -Math.PI / 2]]) { const b = mesh(new THREE.PlaneGeometry(w, h), liso(0x2a2a36), x, y, z, quarto, false); b.rotation.y = ry; }
     // escrivaninha + computador + caixas de som + teclado de computador + celular
     const mesaE = new THREE.Group(); mesaE.position.set(0.55, 0, -1.68); quarto.add(mesaE);
     mesh(caixaR(1.5, 0.05, 0.62, 0.02, 2), madeira, 0, 0.74, 0, mesaE); for (const sx of [-0.7, 0.7]) mesh(caixaR(0.05, 0.74, 0.56, 0.02, 2), madeira, sx, 0.37, 0, mesaE);

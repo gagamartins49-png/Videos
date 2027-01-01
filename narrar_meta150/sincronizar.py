@@ -54,7 +54,7 @@ def main():
     vdur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(src)], capture_output=True, text=True, check=True).stdout)
     voice = np.zeros(int(vdur * SR), np.float32)
     print("Narração (edge-tts, sincronizada com a legenda)…", flush=True)
-    fim_ant, linhas = 0.0, 0
+    segs = []   # (instante da legenda, fim da janela, áudio natural do trecho, texto, nº da frase)
     for i, fr in enumerate(cfg["frases"]):
         texto = " ".join(t["texto"] for t in fr["trechos"]); mp3 = out / "voz" / f"{i:02d}.mp3"
         rate = ga._shift(cfg["velocidade"], "%", [0, 3, -2, 2, -3, 1, 4, -1, 0][i % 9])
@@ -67,34 +67,40 @@ def main():
         else:
             sys.exit(f"ERRO: edge-tts não gerou a frase {i}")
         x = ga.decode_mono(mp3); n_esp = sum(len(PAL(t["texto"])) for t in fr["trechos"])
-        # índice da 1ª palavra de cada trecho -> instante no áudio
         idx, k = [], 0
         for t in fr["trechos"]: idx.append(k); k += len(PAL(t["texto"]))
         if len(pal) == n_esp:
             cortes = [pal[j][0] for j in idx]
-        else:  # sem marcação de palavras confiável: divide pelo tamanho do texto
+        else:
             print(f"  aviso: frase {i} com {len(pal)} marcas de palavra (esperado {n_esp}); usando proporção de letras", flush=True)
-            xt = ga.trim_silence(x); x = xt; L = len(x) / SR; tot = sum(len(t["texto"]) for t in fr["trechos"]); acc, cortes = 0, []
+            x = ga.trim_silence(x); L = len(x) / SR; tot = sum(len(t["texto"]) for t in fr["trechos"]); acc, cortes = 0, []
             for t in fr["trechos"]: cortes.append(L * acc / tot); acc += len(t["texto"])
-        # fim da fala (último som acima do limiar)
-        nz = np.where(np.abs(x) > 0.01)[0]; fim_audio = (nz[-1] / SR + 0.08) if len(nz) else len(x) / SR
-        cortes[0] = max(0.0, cortes[0] - 0.03)
-        lims = cortes + [fim_audio]
+        cortes[0] = max(0.0, cortes[0] - 0.03); lims = cortes + [len(x) / SR]
         for j, t in enumerate(fr["trechos"]):
             seg = x[int(lims[j] * SR): int(lims[j + 1] * SR)].copy()
-            alvo_ini = t["t"]; prox = fr["trechos"][j + 1]["t"] if j + 1 < len(fr["trechos"]) else fr["fim"]
-            nat = len(seg) / SR; janela = prox - alvo_ini - (0.02 if j + 1 < len(fr["trechos"]) else 0.12)
-            fator = min(1.5, nat / max(janela, 0.1)) if nat > janela else 1.0   # só acelera quando não cabe; nunca arrasta a fala
-            seg = esticar(seg, fator)
-            f5 = min(len(seg) // 4, int(0.006 * SR)); seg[:f5] *= np.linspace(0, 1, f5); seg[len(seg) - f5:] *= np.linspace(1, 0, f5)
-            ini = max(alvo_ini, fim_ant)   # se atrasou no trecho anterior, encosta logo depois
-            i0 = int(ini * SR); m = min(len(seg), len(voice) - i0); voice[i0:i0 + m] += seg[:m]
-            fim_ant = ini + len(seg) / SR
-            atraso = ini - alvo_ini
-            print(f"  [{linhas:02d}] {ini:5.2f}s  {nat:4.2f}s -> {len(seg) / SR:4.2f}s (slot {prox - alvo_ini:.2f}s) x{fator:.2f}{f'  atraso {atraso:.2f}s' if atraso > 0.05 else ''}  {t['texto'][:40]}", flush=True)
-            linhas += 1
-        if fim_ant > fr["fim"] + 0.05:
-            print(f"  aviso: frase {i} termina {fim_ant - fr['fim']:.2f}s depois da última legenda dela", flush=True)
+            nz = np.where(np.abs(seg) > 0.01)[0]
+            if len(nz): seg = seg[: min(len(seg), nz[-1] + int(0.07 * SR))]   # tira a pausa do fim: quem dá a pausa é a legenda
+            prox = fr["trechos"][j + 1]["t"] if j + 1 < len(fr["trechos"]) else fr["fim"]
+            segs.append((t["t"], prox, seg, t["texto"], i))
+
+    def plano(cap):
+        fim_ant, res = 0.0, []
+        for t0, t1, seg, _, _ in segs:
+            nat = len(seg) / SR; ini = max(t0, fim_ant); janela = t1 - ini - 0.04
+            fator = min(cap, nat / max(janela, 0.1)) if nat > janela else 1.0
+            fim_ant = ini + nat / fator; res.append((ini, fator))
+        return res, max(r[0] - s_[0] for r, s_ in zip(res, segs)), fim_ant
+
+    # ritmo natural primeiro; só acelera (pouco) se a voz ficar muito atrás da legenda ou passar do fim do vídeo
+    for cap in (1.0, 1.04, 1.08, 1.12, 1.16, 1.2, 1.25, 1.3):
+        res, atraso_max, fim = plano(cap)
+        if atraso_max <= 0.7 and fim <= vdur - 0.2: break
+    print(f"  ritmo: aceleração máxima x{cap:.2f}, maior atraso em relação à legenda {atraso_max:.2f}s, fala termina em {fim:.2f}s", flush=True)
+    for n_, ((t0, t1, seg, txt, i), (ini, fator)) in enumerate(zip(segs, res)):
+        nat = len(seg) / SR; seg = esticar(seg, fator)
+        f5 = min(len(seg) // 4, int(0.006 * SR)); seg[:f5] *= np.linspace(0, 1, f5); seg[len(seg) - f5:] *= np.linspace(1, 0, f5)
+        i0 = int(ini * SR); m = min(len(seg), len(voice) - i0); voice[i0:i0 + m] += seg[:m]
+        print(f"  [{n_:02d}] {ini:5.2f}s  {nat:4.2f}s -> {len(seg) / SR:4.2f}s (slot {t1 - t0:.2f}s) x{fator:.2f}{f'  atraso {ini - t0:.2f}s' if ini - t0 > 0.05 else ''}  {txt[:40]}", flush=True)
     # tratamento de locução (igual aos outros vídeos)
     voice = sos_filter(voice, "highpass", 80, 2); voice = voice + sos_filter(voice, "lowpass", 200, 2) * 0.18
     env = np.sqrt(sos_filter(voice ** 2, "lowpass", 12, 1).clip(1e-10)); thr = np.percentile(env[env > 1e-4], 80)

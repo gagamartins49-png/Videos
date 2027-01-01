@@ -1,0 +1,57 @@
+{
+  "titulo": "Meta da virada: 150 seguidores (narração por IA sobre o vídeo do usuário)",
+  "arquivo": "meta_150_narrado",
+  "video": "meta_150_limpo.mp4",
+  "voz": "pt-BR-AntonioNeural",
+  "velocidade": "+8%",
+  "tom": "+0Hz",
+  "frases": [
+    {
+      "texto": "E se a Bíli Áilish pedisse pra você seguir esse perfil?",
+      "legenda": "E se a Billie Eilish pedisse pra você seguir esse perfil?"
+    },
+    {
+      "texto": "Calma. Ela não pediu... Ainda.",
+      "legenda": "Calma. Ela não pediu. Ainda."
+    },
+    {
+      "texto": "Mas imagina a cena: ela entra aqui, vê história de fandom, cultura pop, experimento maluco tipo: e se a gravidade desligasse por sessenta segundos? ... e pensa: esse perfil aqui merece uma chance.",
+      "legenda": "Mas imagina a cena: ela entra aqui, vê história de fandom, cultura pop, experimento maluco tipo “e se a gravidade desligasse por 60 segundos?”… e pensa: esse perfil aqui merece uma chance."
+    },
+    {
+      "texto": "Ármi, sem ciúme: Bi Ti És também tem casa aqui. Já contei como eles começaram, e tem mais vindo.",
+      "legenda": "ARMY, sem ciúme: BTS também tem casa aqui. Já contei como eles começaram, e tem mais vindo."
+    },
+    {
+      "texto": "Agora, rapidinho e sem vergonha: eu tô com cento e vinte e oito seguidores. Faltam só vinte e dois pra virar o ano com cento e cinquenta.",
+      "legenda": "Agora, rapidinho e sem vergonha: eu tô com 128 seguidores. Faltam só 22 pra virar o ano com 150."
+    },
+    {
+      "texto": "Cento e cinquenta pessoas que curtem Bíli, Bi Ti És, cultura pop e uns experimentos que ninguém pediu, mas todo mundo assiste até o fim.",
+      "legenda": "150 pessoas que curtem Billie, BTS, cultura pop e uns experimentos que ninguém pediu, mas todo mundo assiste até o fim."
+    },
+    {
+      "texto": "Então faz esse favor pra sua versão de dois mil e vinte e sete: segue aí, comenta seu fandom, e bora começar o ano junto.",
+      "legenda": "Então faz esse favor pra sua versão de 2027: segue aí, comenta seu fandom, e bora começar o ano junto."
+    },
+    {
+      "texto": "Se bater cento e cinquenta, o próximo vídeo é vocês que escolhem: Bíli, Bi Ti És, ou experimento.",
+      "legenda": "Se bater 150, o próximo vídeo é vocês que escolhem: Billie, BTS ou experimento."
+    },
+    {
+      "texto": "Feliz ano novo! E Bíli... se você tá vendo isso, a porta tá aberta.",
+      "legenda": "Feliz ano novo! E Billie… se você tá vendo isso, a porta tá aberta."
+    }
+  ],
+  "cortes": [
+    0.0,
+    4.0,
+    7.6,
+    19.1,
+    24.87,
+    32.9,
+    39.33,
+    46.7,
+    52.7
+  ]
+}

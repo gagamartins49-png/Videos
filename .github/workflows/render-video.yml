@@ -83,6 +83,8 @@ on:
       - '.github/workflows/render-short-bts-parte3-chibi2d.yml'
       - 'short_billie_parte3/**'
       - '.github/workflows/render-short-billie-parte3.yml'
+      - 'narrar_meta150/**'
+      - '.github/workflows/narrar-meta150.yml'
       - 'audio/mix_seguro.py'
       - 'CLAUDE.md'
       - 'short_sono/**'

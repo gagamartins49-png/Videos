@@ -1,0 +1,240 @@
+{
+ "titulo": "Meta 150 — narração sincronizada com a legenda já queimada no vídeo do usuário",
+ "arquivo": "meta_150_narrado",
+ "video": "meta_150_pronto.mp4",
+ "voz": "pt-BR-AntonioNeural",
+ "velocidade": "+8%",
+ "tom": "+0Hz",
+ "obs": "t = instante em que cada trecho de legenda aparece no vídeo (medido quadro a quadro)",
+ "frases": [
+  {
+   "trechos": [
+    {
+     "t": 0.1,
+     "texto": "E se a Bíli Áilish"
+    },
+    {
+     "t": 1.4,
+     "texto": "pedisse pra você"
+    },
+    {
+     "t": 2.6,
+     "texto": "seguir esse perfil?"
+    }
+   ],
+   "fim": 4.0
+  },
+  {
+   "trechos": [
+    {
+     "t": 4.0,
+     "texto": "Calma."
+    },
+    {
+     "t": 5.0,
+     "texto": "Ela não pediu..."
+    },
+    {
+     "t": 6.5,
+     "texto": "Ainda."
+    }
+   ],
+   "fim": 7.6
+  },
+  {
+   "trechos": [
+    {
+     "t": 7.6,
+     "texto": "Mas imagina a cena:"
+    },
+    {
+     "t": 8.7,
+     "texto": "ela entra aqui,"
+    },
+    {
+     "t": 9.6,
+     "texto": "vê história de fandom,"
+    },
+    {
+     "t": 10.7,
+     "texto": "cultura pop,"
+    },
+    {
+     "t": 11.7,
+     "texto": "experimento maluco tipo:"
+    },
+    {
+     "t": 13.1,
+     "texto": "e se a gravidade desligasse"
+    },
+    {
+     "t": 14.5,
+     "texto": "por sessenta segundos?"
+    },
+    {
+     "t": 15.8,
+     "texto": "e pensa:"
+    },
+    {
+     "t": 16.4,
+     "texto": "esse perfil aqui"
+    },
+    {
+     "t": 17.2,
+     "texto": "merece uma chance."
+    }
+   ],
+   "fim": 19.1
+  },
+  {
+   "trechos": [
+    {
+     "t": 19.1,
+     "texto": "Ármi, sem ciúme:"
+    },
+    {
+     "t": 20.4,
+     "texto": "Bi Ti És também tem casa aqui."
+    },
+    {
+     "t": 22.0,
+     "texto": "Já contei como eles começaram,"
+    },
+    {
+     "t": 24.0,
+     "texto": "e tem mais vindo."
+    }
+   ],
+   "fim": 25.3
+  },
+  {
+   "trechos": [
+    {
+     "t": 25.3,
+     "texto": "Agora, rapidinho"
+    },
+    {
+     "t": 26.7,
+     "texto": "e sem vergonha:"
+    },
+    {
+     "t": 28.0,
+     "texto": "eu tô com cento e vinte e oito seguidores."
+    },
+    {
+     "t": 29.8,
+     "texto": "Faltam só vinte e dois"
+    },
+    {
+     "t": 30.9,
+     "texto": "pra virar o ano com cento e cinquenta."
+    }
+   ],
+   "fim": 32.9
+  },
+  {
+   "trechos": [
+    {
+     "t": 32.9,
+     "texto": "Cento e cinquenta pessoas que curtem"
+    },
+    {
+     "t": 34.3,
+     "texto": "Bíli, Bi Ti És, cultura pop"
+    },
+    {
+     "t": 35.7,
+     "texto": "e uns experimentos"
+    },
+    {
+     "t": 36.6,
+     "texto": "que ninguém pediu,"
+    },
+    {
+     "t": 37.7,
+     "texto": "mas todo mundo assiste"
+    },
+    {
+     "t": 39.0,
+     "texto": "até o fim."
+    }
+   ],
+   "fim": 39.6
+  },
+  {
+   "trechos": [
+    {
+     "t": 39.7,
+     "texto": "Então faz esse favor"
+    },
+    {
+     "t": 41.2,
+     "texto": "pra sua versão de dois mil e vinte e sete:"
+    },
+    {
+     "t": 43.0,
+     "texto": "segue aí,"
+    },
+    {
+     "t": 43.5,
+     "texto": "comenta seu fandom,"
+    },
+    {
+     "t": 44.8,
+     "texto": "e bora começar o ano junto."
+    }
+   ],
+   "fim": 46.7
+  },
+  {
+   "trechos": [
+    {
+     "t": 46.7,
+     "texto": "Se bater cento e cinquenta,"
+    },
+    {
+     "t": 47.7,
+     "texto": "o próximo vídeo é"
+    },
+    {
+     "t": 48.6,
+     "texto": "vocês que escolhem:"
+    },
+    {
+     "t": 49.3,
+     "texto": "Bíli,"
+    },
+    {
+     "t": 49.8,
+     "texto": "Bi Ti És,"
+    },
+    {
+     "t": 50.6,
+     "texto": "ou experimento."
+    }
+   ],
+   "fim": 52.7
+  },
+  {
+   "trechos": [
+    {
+     "t": 52.8,
+     "texto": "Feliz ano novo!"
+    },
+    {
+     "t": 54.6,
+     "texto": "E Bíli..."
+    },
+    {
+     "t": 55.6,
+     "texto": "se você tá vendo isso,"
+    },
+    {
+     "t": 56.8,
+     "texto": "a porta tá aberta."
+    }
+   ],
+   "fim": 58.8
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-name: "Narrar vídeo do usuário — meta 150 seguidores (edge-tts + trilha original)"
+name: "Narrar vídeo do usuário — meta 150 seguidores (sincronizado com a legenda)"
 
 # Narração por IA (pt-BR-AntonioNeural) sobre o vídeo pronto narrar_meta150/meta_150_limpo.mp4.
 
@@ -44,13 +44,12 @@ jobs:
       - name: Instalar dependências Python
         run: pip install edge-tts numpy scipy
       - name: Narrar e montar
-        run: python narrar_meta150/narrar.py --out narrar_meta150/build
+        run: python narrar_meta150/sincronizar.py --out narrar_meta150/build
       - uses: actions/upload-artifact@v4
         with:
           name: meta_150_narrado
           path: |
             narrar_meta150/build/meta_150_narrado.mp4
-            narrar_meta150/build/meta_150_narrado.srt
           compression-level: 0
           retention-days: 30
       - name: Entregar no branch "entrega-meta150"
@@ -59,7 +58,7 @@ jobs:
         run: |
           set -e
           rm -rf entrega && mkdir entrega
-          cp narrar_meta150/build/meta_150_narrado.mp4 narrar_meta150/build/meta_150_narrado.srt entrega/
+          cp narrar_meta150/build/meta_150_narrado.mp4 entrega/
           ls -la entrega
           cd entrega && git init -q && git checkout -q -b entrega-meta150 && git add . && \
             git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Entrega meta 150 narrado" && \
